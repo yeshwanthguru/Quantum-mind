@@ -1,0 +1,279 @@
+"""Driver for one Dynamixel X-series servo (Protocol 2.0) behind :class:`~quantum_mind.embodied.runtime.MotorHardware`.
+
+Not validated on a real servo. The packet format, CRC and control-table addresses follow the published Protocol 2.0 and
+X-series (XM430/XL430) e-manuals; :class:`SerialStandIn` is a simulated servo that speaks the same protocol over a fake serial
+port, so the driver, the runtime and the safety layer can be tested end to end without hardware (hardware-in-the-loop with a
+stand-in). Before use on a real servo: check the addresses against your model's control table, set the servo to PWM control
+mode (operating mode 16) with the Dynamixel Wizard, start with a low ``pwm_limit``, and keep a hardware emergency stop that
+cuts power independently of this code.
+
+A Dynamixel has a position encoder but no accelerometer. :class:`~quantum_mind.embodied.agent.MotorAgent` needs one on the
+moving part, so pass a callable ``accel()`` that returns m/s^2 from an IMU mounted on the horn, or the runtime refuses to start.
+
+Usage with pyserial (not a dependency of this package)::
+
+    import serial
+    port = serial.Serial('/dev/ttyUSB0', 57600, timeout=0.02)
+    motor = DynamixelMotor(port, dxl_id=1, accel=imu.read_x)
+"""
+from __future__ import annotations
+
+import time
+
+import numpy as np
+
+__all__ = ['crc16', 'make_packet', 'parse_status', 'DynamixelError', 'DynamixelMotor', 'SerialStandIn', 'ADDR']
+
+#: X-series control-table addresses (address, size in bytes).
+ADDR = {'operating_mode': (11, 1), 'torque_enable': (64, 1), 'hardware_error': (70, 1), 'goal_pwm': (100, 2),
+        'present_velocity': (128, 4), 'present_position': (132, 4)}
+PING, READ, WRITE, STATUS = 0x01, 0x02, 0x03, 0x55
+HEADER = bytes([0xFF, 0xFF, 0xFD, 0x00])
+PWM_MODE = 16
+
+
+class DynamixelError(RuntimeError):
+    """Bad packet, timeout or an error reported by the servo."""
+
+
+def crc16(data: bytes) -> int:
+    """CRC-16 of Protocol 2.0 (polynomial 0x8005, initial value 0, not reflected)."""
+    crc = 0
+    for byte in data:
+        crc ^= byte << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x8005) if crc & 0x8000 else (crc << 1)
+            crc &= 0xFFFF
+    return crc
+
+
+def _stuff(body: bytes) -> bytes:
+    """Byte stuffing: 0xFF 0xFF 0xFD inside a packet gets an extra 0xFD."""
+    out, i = bytearray(), 0
+    while i < len(body):
+        out.append(body[i])
+        if body[i:i + 3] == b'\xff\xff\xfd':
+            out += b'\xff\xfd'
+            out.append(0xFD)
+            i += 3
+            continue
+        i += 1
+    return bytes(out)
+
+
+def _unstuff(body: bytes) -> bytes:
+    return body.replace(b'\xff\xff\xfd\xfd', b'\xff\xff\xfd')
+
+
+def make_packet(dxl_id: int, instruction: int, params: bytes = b'') -> bytes:
+    """Instruction (or status) packet: header, id, length, instruction, stuffed parameters, CRC."""
+    params = _stuff(bytes(params))
+    length = len(params) + 3                                          # instruction + 2 CRC bytes
+    body = HEADER + bytes([dxl_id, length & 0xFF, length >> 8, instruction]) + params
+    c = crc16(body)
+    return body + bytes([c & 0xFF, c >> 8])
+
+
+def _read_packet(port, timeout=0.05):
+    """Read one packet from ``port``; returns ``(id, instruction, params)``."""
+    buf, t0 = bytearray(), time.monotonic()
+    while True:
+        chunk = port.read(1)
+        if chunk:
+            buf += chunk
+            while buf and buf[:4] != HEADER[:len(buf[:4])]:          # resynchronise on the header
+                del buf[0]
+            if len(buf) >= 7:
+                need = 7 + (buf[5] | buf[6] << 8)
+                if len(buf) >= need:
+                    break
+        elif time.monotonic() - t0 > timeout:
+            raise DynamixelError('timeout waiting for a packet')
+    pkt = bytes(buf)
+    if crc16(pkt[:-2]) != (pkt[-2] | pkt[-1] << 8):
+        raise DynamixelError('CRC mismatch')
+    return pkt[4], pkt[7], _unstuff(pkt[8:-2])
+
+
+def parse_status(port, dxl_id, timeout=0.05):
+    """Read a status packet from servo ``dxl_id``; returns its parameters or raises on a reported error."""
+    pid, inst, params = _read_packet(port, timeout)
+    if inst != STATUS or pid != dxl_id:
+        raise DynamixelError('unexpected packet (id %d, instruction 0x%02x)' % (pid, inst))
+    if params[0] & 0x7F:
+        raise DynamixelError('servo reported error 0x%02x' % params[0])
+    return params[1:]
+
+
+def _le(value, size):
+    return int(value).to_bytes(size, 'little', signed=value < 0)
+
+
+class DynamixelMotor:
+    """One Dynamixel servo in PWM mode as :class:`~quantum_mind.embodied.runtime.MotorHardware`.
+
+    Parameters
+    ----------
+    port
+        Any object with ``write(bytes)`` and ``read(n) -> bytes`` (for example ``serial.Serial``).
+    dxl_id : int
+        Servo ID.
+    accel : callable, optional
+        Returns the acceleration of the moving part in m/s^2 (an IMU on the horn); without it ``a_mems`` is None.
+    center, half_range : int
+        Encoder ticks of workspace 0 and of one workspace unit (X-series: 4096 ticks per turn).
+    pwm_limit : int
+        Goal PWM sent for a command of 1 (X-series maximum 885; start low).
+    clock : callable
+        Time source for the ``t`` field (default :func:`time.monotonic`).
+    """
+
+    def __init__(self, port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=time.monotonic,
+                 timeout=0.05):
+        self.port, self.id, self.accel, self.clock, self.timeout = port, int(dxl_id), accel, clock, timeout
+        self.center, self.half_range, self.pwm_limit = int(center), float(half_range), int(pwm_limit)
+        self.errors, self.torque = 0, False
+        self._last = dict(t=-1.0, enc=None, a_mems=None, a_q=None)
+
+    def _txn(self, instruction, params=b''):
+        self.port.write(make_packet(self.id, instruction, params))
+        return parse_status(self.port, self.id, self.timeout)
+
+    def write_register(self, name, value):
+        addr, size = ADDR[name]
+        self._txn(WRITE, _le(addr, 2) + _le(value, size))
+
+    def read_register(self, name):
+        addr, size = ADDR[name]
+        data = self._txn(READ, _le(addr, 2) + _le(size, 2))
+        return int.from_bytes(data[:size], 'little', signed=True)
+
+    def ping(self):
+        """True if the servo answers."""
+        try:
+            self._txn(PING)
+            return True
+        except DynamixelError:
+            return False
+
+    def enable(self):
+        """Put the servo in PWM mode and enable torque."""
+        self.write_register('torque_enable', 0)                    # the mode can only change with torque off
+        self.write_register('operating_mode', PWM_MODE)
+        self.write_register('torque_enable', 1)
+        self.torque = True
+
+    def read(self):
+        """Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so
+        the runtime sees stale telemetry and the safety watchdog can trip."""
+        try:
+            pos = self.read_register('present_position')
+        except DynamixelError:
+            self.errors += 1
+            return dict(self._last)
+        self._last = dict(t=float(self.clock()), enc=float((pos - self.center) / self.half_range),
+                          a_mems=None if self.accel is None else float(self.accel()), a_q=None)
+        return dict(self._last)
+
+    def write(self, u):
+        """Send the command as goal PWM. A lost or corrupt reply is counted, not raised: one bad packet must not end the
+        loop, and persistent loss shows up as stale telemetry, which the safety watchdog catches."""
+        try:
+            if not self.torque:
+                self.enable()
+            self.write_register('goal_pwm', int(round(float(np.clip(u, -1, 1)) * self.pwm_limit)))
+        except DynamixelError:
+            self.errors += 1
+
+    def stop(self):
+        """Torque off. Never raises: a failure to reach the servo is counted, and the hardware e-stop must cover it."""
+        self.torque = False
+        try:
+            self.write_register('goal_pwm', 0)
+            self.write_register('torque_enable', 0)
+        except Exception:                                           # noqa: BLE001 - stop must be safe to call at any time
+            self.errors += 1
+
+
+class SerialStandIn:
+    """A simulated X-series servo on a fake serial port (for tests without hardware; simulated physics).
+
+    It parses instruction packets written to it, applies them to a :class:`~quantum_mind.embodied.state.SensedMotor` (goal PWM
+    becomes the normalised command, one control period per goal-PWM write) and queues status packets for :meth:`read`.
+    ``accel()`` gives the simulated accelerometer of the horn. ``drop_after`` stops answering after that many packets
+    (a cable pulled out); ``corrupt_every`` flips one byte of every n-th reply.
+    """
+
+    def __init__(self, dxl_id=1, pwm_limit=300, center=2048, half_range=1024, seed=0, theta0=0.0, drop_after=None,
+                 corrupt_every=None, **motor_kw):
+        from .state import SensedMotor
+        self.id, self.pwm_limit, self.center, self.half_range = dxl_id, pwm_limit, center, half_range
+        self.sm = SensedMotor(**motor_kw)
+        self.sm.reset(theta0, np.random.default_rng(seed))
+        self.regs = {'operating_mode': 3, 'torque_enable': 0, 'hardware_error': 0, 'goal_pwm': 0}
+        self.out, self.inbuf, self.n_packets, self.drop_after, self.corrupt_every = bytearray(), bytearray(), 0, drop_after, corrupt_every
+        self._a, self.writes = 0.0, []
+
+    @property
+    def theta(self):
+        return self.sm.m.theta
+
+    def accel(self):
+        return self._a
+
+    def write(self, data):
+        self.inbuf += data
+        while len(self.inbuf) >= 10:
+            if self.inbuf[:4] != HEADER:
+                del self.inbuf[0]
+                continue
+            need = 7 + (self.inbuf[5] | self.inbuf[6] << 8)
+            if len(self.inbuf) < need:
+                break
+            pkt, self.inbuf = bytes(self.inbuf[:need]), self.inbuf[need:]
+            self._handle(pkt)
+        return len(data)
+
+    def read(self, n=1):
+        chunk, self.out = bytes(self.out[:n]), self.out[n:]
+        return chunk
+
+    def _reply(self, params=b'', err=0):
+        self.n_packets += 1
+        if self.drop_after is not None and self.n_packets > self.drop_after:
+            return
+        pkt = bytearray(make_packet(self.id, STATUS, bytes([err]) + params))
+        if self.corrupt_every and self.n_packets % self.corrupt_every == 0:
+            pkt[-3] ^= 0x01
+        self.out += pkt
+
+    def _handle(self, pkt):
+        if crc16(pkt[:-2]) != (pkt[-2] | pkt[-1] << 8) or pkt[4] != self.id:
+            return                                                    # a real servo ignores these silently
+        inst, params = pkt[7], _unstuff(pkt[8:-2])
+        if inst == PING:
+            self._reply(bytes([0x06, 0x04, 0x26]))                    # model number and firmware (illustrative)
+        elif inst == READ:
+            addr, size = params[0] | params[1] << 8, params[2] | params[3] << 8
+            if addr == ADDR['present_position'][0]:
+                val = int(round(self.center + self.theta * self.half_range))
+            elif addr == ADDR['present_velocity'][0]:
+                val = int(round(self.sm.m.omega * self.half_range / 4096 * 60 / 0.229))
+            else:
+                val = next((self.regs[k] for k, (a, _) in ADDR.items() if a == addr and k in self.regs), 0)
+            self._reply(_le(val, size))
+        elif inst == WRITE:
+            addr = params[0] | params[1] << 8
+            name = next(k for k, (a, _) in ADDR.items() if a == addr)
+            size = ADDR[name][1]
+            val = int.from_bytes(params[2:2 + size], 'little', signed=True)
+            if name == 'operating_mode' and self.regs['torque_enable']:
+                self._reply(err=0x07)                                 # access error: mode change needs torque off
+                return
+            self.regs[name] = val
+            if name == 'goal_pwm':
+                on = self.regs['torque_enable'] and self.regs['operating_mode'] == PWM_MODE
+                u = val / self.pwm_limit if on else 0.0
+                self.writes.append(u)
+                self._a = float(self.sm.step(u)['a_mems'])
+            self._reply()

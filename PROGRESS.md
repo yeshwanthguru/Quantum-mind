@@ -114,3 +114,15 @@ what a person still has to do.
   1.158, last-turn logistic 1.201. Control (shuffled context): COBRA 1.370 vs last-turn 1.201. All Holm p ≤ 0.001.
   Reading: COBRA uses context but does not beat matched-capacity classical models on real dialogues.
 - #22 blocked: no public sequential-judgement data set with order manipulations is reachable from this environment.
+
+## 10. Real motor driver, watchdog and emergency stop — done (software); hardware validation needs a person
+
+- `src/quantum_mind/embodied/dynamixel.py`: Protocol 2.0 packets (CRC checked against the e-manual's ping example),
+  byte stuffing, `DynamixelMotor` (PWM mode, position read, idempotent torque-off stop, lost replies counted) and
+  `SerialStandIn` (simulated servo on a fake serial port, can go silent or corrupt replies).
+- `SafetyLayer(estop=..., watchdog=...)` with `check()`, `kick()`; `ControlRuntime` polls it every period, stops the
+  motor on a trip and keeps torque off while latched.
+- Tests: `tests/test_dynamixel.py` (7): protocol reference packet, stand-in drive, closed loop to target through the
+  protocol, refusal without accelerometer, corrupt replies, watchdog on a silent servo, e-stop latch and refused release.
+- For a person: run on a real X-series servo with an IMU on the horn, check control-table addresses for the model,
+  wire a physical e-stop (power cut) and a GPIO input for `estop`.

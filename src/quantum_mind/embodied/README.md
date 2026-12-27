@@ -93,3 +93,16 @@ What this does not show, stated plainly:
 * A first version of the agent raised false alarms on 4% of healthy episodes and cost 4 points of success there; the encoder check now needs three
   consecutive jumps with an acceleration-dependent threshold (0.3% false alarms). The thresholds were tuned on separate seeds but on this fault family.
 * The agent knows the nominal plant, handles five fault kinds one at a time, and its thresholds were tuned on this fault family. Nothing here was run on hardware.
+
+## Running on a servo
+
+`DynamixelMotor` (`dynamixel.py`) implements `MotorHardware` for one Dynamixel X-series servo in PWM mode (Protocol 2.0:
+packets, CRC-16, byte stuffing; X-series control-table addresses). The servo has no accelerometer, so pass `accel=` an IMU
+read on the horn, or `ControlRuntime` refuses to start. `SerialStandIn` is a simulated servo that speaks the same protocol over
+a fake serial port; `tests/test_dynamixel.py` runs the whole loop through it (hardware-in-the-loop with a stand-in), including a
+servo that goes silent and corrupt replies.
+
+`SafetyLayer(estop=..., watchdog=...)`: `estop()` is polled every period (for example a GPIO read) and a press latches the
+layer and stops the motor; `release()` is refused while it is still pressed. The watchdog latches if no fresh telemetry
+arrived for `watchdog` seconds; a lost reply is counted rather than raised, so persistent loss is caught by the watchdog.
+Neither has been run on a real servo, and neither replaces a hardware emergency stop that cuts power on its own.

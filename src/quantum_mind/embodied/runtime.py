@@ -16,6 +16,7 @@ optional, and no quantum accelerometer exists on a dev kit: it is simulated.
 """
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -76,10 +77,39 @@ class SafetyLimits:
 
 
 class SafetyLayer:
-    """Last line of defence between any command and the motor; independent of the AI."""
+    """Last line of defence between any command and the motor; independent of the AI.
 
-    def __init__(self, limits=None):
+    Parameters
+    ----------
+    limits : SafetyLimits, optional
+    estop : callable, optional
+        Emergency-stop input: returns True while the stop button is pressed (for example a GPIO read). A press latches
+        the layer at the next :meth:`check`; :meth:`release` is refused while it is still pressed.
+    watchdog : float, optional
+        Seconds without a :meth:`kick` (fresh telemetry from the drive) after which :meth:`check` latches the layer.
+    clock : callable, optional
+        Time source for the watchdog (default :func:`time.monotonic`).
+
+    This software layer does not replace a hardware emergency stop that cuts motor power on its own.
+    """
+
+    def __init__(self, limits=None, estop=None, watchdog=None, clock=time.monotonic):
         self.lim, self.u_prev, self.latched, self.log = limits or SafetyLimits(), 0.0, False, []
+        self.estop, self.watchdog, self.clock = estop, watchdog, clock
+        self.last_kick = None
+
+    def kick(self):
+        """Fresh telemetry arrived: reset the watchdog."""
+        self.last_kick = self.clock()
+
+    def check(self):
+        """Poll the emergency stop and the watchdog; latch if either trips. Returns True if the layer is latched."""
+        if not self.latched:
+            if self.estop is not None and self.estop():
+                self.latch('emergency stop')
+            elif self.watchdog is not None and self.last_kick is not None and self.clock() - self.last_kick > self.watchdog:
+                self.latch('watchdog: no telemetry for %.3f s' % (self.clock() - self.last_kick))
+        return self.latched
 
     def filter(self, u, position):
         if self.latched:
@@ -98,8 +128,13 @@ class SafetyLayer:
         self.log.append('latched: ' + reason)
 
     def release(self):
-        """Human action only."""
+        """Human action only. Refused (returns False) while the emergency stop is pressed."""
+        if self.estop is not None and self.estop():
+            self.log.append('release refused: emergency stop pressed')
+            return False
         self.latched, self.u_prev = False, 0.0
+        self.last_kick = None
+        return True
 
 
 class ControlRuntime:
@@ -117,6 +152,7 @@ class ControlRuntime:
                                'enc=%r, a_mems=%r' % (m.get('enc'), m.get('a_mems')))
         self.agent.reset(m['enc'])
         self.th, self.om, self.started = m['enc'], 0.0, True
+        self.safety.kick()
 
     def step(self, target=None):
         if target is not None:
@@ -124,16 +160,23 @@ class ControlRuntime:
         try:
             if not self.started:
                 self.start()
+            was = self.safety.latched
+            if self.safety.check() and not was:                        # e-stop pressed or watchdog expired
+                self.hw.stop()
             u = self.sup.limit(self.agent.control(float(self.act(self.target, self.th, self.om))))
             u = self.safety.filter(u, self.th)
             if self.sup.mode == Mode.SAFE_STOP and not self.safety.latched:
                 self.safety.latch('supervisor safe stop')
                 self.hw.stop()
-            self.hw.write(u)
+            if self.safety.latched:
+                self.hw.stop()                                         # keep torque off while latched (stop is idempotent)
+            else:
+                self.hw.write(u)
             m = self.hw.read()
             fresh = m['t'] > getattr(self, '_t_prev', -1.0)
             self._t_prev = m['t']
             if fresh:
+                self.safety.kick()
                 self.th, self.om = self.agent.step(dict(enc=m['enc'], a_mems=m['a_mems'], a_q=m['a_q']), u)
             self.sup.observe(dict(t=self.sup.k * self.dt + self.dt, agent=self.agent, a_q=m['a_q'], fresh=fresh))
             self.u = u

@@ -506,6 +506,14 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `start(self)`:
   - `step(self, target=None)`:
 - **class `Decision(action: 'str', reason: 'str' = '', source: 'str' = 'rules') -> None`**: Decision(action: 'str', reason: 'str' = '', source: 'str' = 'rules')
+- **class `DynamixelMotor(port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=<built-in function monotonic>, timeout=0.05)`**: One Dynamixel servo in PWM mode as :class:`~quantum_mind.embodied.runtime.MotorHardware`.
+  - `enable(self)`: Put the servo in PWM mode and enable torque.
+  - `ping(self)`: True if the servo answers.
+  - `read(self)`: Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so the runtime sees stale telemetry and the safety watchdog can trip.
+  - `read_register(self, name)`:
+  - `stop(self)`: Torque off. Never raises: a failure to reach the servo is counted, and the hardware e-stop must cover it.
+  - `write(self, u)`: Send the command as goal PWM. A lost or corrupt reply is counted, not raised: one bad packet must not end the loop, and persistent loss shows up as stale telemetry, which the safety watchdog catches.
+  - `write_register(self, name, value)`:
 - `expert_command(target, theta, omega, kp=3.0, kd=1.0)`: Saturated PD command toward ``target`` (used as the demonstrator; it sees the true target).
 - `fuse(g_first, g_answer, eps=1e-06)`: Classical belief update after an answer: product of the two groundings, renormalised (Bayes with independent evidence).
 - **class `Health`**: Health level a sub-agent reports, from fine (``OK``) to out of service (``FAILED``).
@@ -562,10 +570,12 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
 - `run_fault_episode(act, rng, faults=(), policy='agent', steps=80, switch_at=30, tol=0.0625)`: Two-leg move with faults injected: go to target A, then (at ``switch_at``) to target B, which is where the score is taken.
 - `run_sensed_episode(scene, rng, plan, mode, outage_at=1.0, disturbance=0.0, steps=60, tol=0.0625, n_cells=16)`: Like :func:`run_episode`, but the controller sees a state *estimate* (see :mod:`quantum_mind.embodied.state`).
 - `run_supervised_episode(act, rng, faults=(), brain=None, steps=100, switch_at=30, tol=0.0625, heal=True, dropped_telemetry_at=None)`: Two-leg move under the main brain. Returns the final error, the mode trace and the supervisor.
-- **class `SafetyLayer(limits=None)`**: Last line of defence between any command and the motor; independent of the AI.
+- **class `SafetyLayer(limits=None, estop=None, watchdog=None, clock=<built-in function monotonic>)`**: Last line of defence between any command and the motor; independent of the AI.
+  - `check(self)`: Poll the emergency stop and the watchdog; latch if either trips. Returns True if the layer is latched.
   - `filter(self, u, position)`:
+  - `kick(self)`: Fresh telemetry arrived: reset the watchdog.
   - `latch(self, reason)`:
-  - `release(self)`: Human action only.
+  - `release(self)`: Human action only. Refused (returns False) while the emergency stop is pressed.
 - **class `SafetyLimits(u_max: 'float' = 0.8, slew: 'float' = 0.25, soft_limit: 'float' = 0.95) -> None`**: SafetyLimits(u_max: 'float' = 0.8, slew: 'float' = 0.25, soft_limit: 'float' = 0.95)
 - `sample_scene(rng, n_cells=16, pixel_noise=0.1, kinds=('color', 'leftmost', 'rightmost', 'block'))`: Draw a scene with 2-3 objects, an instruction, and the intended target.
 - **class `Scene(image: 'np.ndarray', text: 'np.ndarray', cells: 'list', colors: 'list', valid: 'list', target: 'int', words: 'tuple') -> None`**: One episode: an image strip, an instruction, and the ground truth behind them.
@@ -576,6 +586,10 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
 - **class `SensorSubAgent(quantum_timeout=3.0, bias_limit=0.15)`**: Encoder, MEMS and quantum accelerometer health.
   - `update(self, ctx)`:
 - `sequence_batch(model, scenes, rng, person=<function person_answers>, **kw)`: Turn scenes into the arrays the slots use: instruction belief, answer likelihoods, contexts, mask, target index.
+- **class `SerialStandIn(dxl_id=1, pwm_limit=300, center=2048, half_range=1024, seed=0, theta0=0.0, drop_after=None, corrupt_every=None, **motor_kw)`**: A simulated X-series servo on a fake serial port (for tests without hardware; simulated physics).
+  - `accel(self)`:
+  - `read(self, n=1)`:
+  - `write(self, data)`:
 - **class `SimulatedHardware(faults=(), seed=0, theta0=0.0, drop_telemetry_at=None, **kw)`**: The simulator behind the :class:`MotorHardware` interface.
   - `read(self)`:
   - `stop(self)`:

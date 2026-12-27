@@ -7,6 +7,12 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Dynamixel driver (`quantum_mind.embodied.DynamixelMotor`): one X-series servo over Protocol 2.0 behind
+  `MotorHardware`, with `SerialStandIn`, a simulated servo on a fake serial port, for hardware-in-the-loop tests
+  without hardware. Not yet run on a real servo.
+- `SafetyLayer` watchdog and emergency-stop input: `SafetyLayer(estop=callable, watchdog=seconds)` latches the motor
+  off when the stop is pressed or telemetry goes stale, and refuses release while the stop is still pressed.
+  `ControlRuntime` keeps torque off while the layer is latched.
 - MultiWOZ 2.2 loader (`quantum_mind.data.multiwoz`, issue 18-20 groundwork and issue 21): reads a local clone or
   downloads one split from GitHub at a pinned commit (MIT licence, not bundled), turns user turns into 4-number
   features (hashed TF-IDF + principal axes fitted on training turns) and builds intent sequences with an optional
