@@ -13,13 +13,15 @@ import atlas  # noqa: E402
 
 MODEL_MODULES = (['quantum_mind.families.%s' % f for f in ('order_effects', 'qlbn', 'dynamics', 'perception')]
                  + ['quantum_mind.applications.%s' % a for a in ('robotics', 'intent', 'calibration', 'orchestration',
-                                                                 'questioning', 'personalisation', 'handover', 'fusion', 'allocation')]
+                                                                 'questioning', 'personalisation', 'handover', 'fusion', 'allocation',
+                                                                 'ccqdf', 'perception_dexterity')]
                  + ['quantum_mind.belief', 'quantum_mind.computing', 'quantum_mind.sensing', 'quantum_mind.envs',
                     'quantum_mind.quantum', 'quantum_mind.problems'])
 
 #: Public classes that are results, settings or helpers rather than models.
 NOT_MODELS = {'Module', 'RoutingTask', 'X', 'W', 'XX', 'BeliefTrace', 'DeadReckoningData', 'SolverResult', 'BayesNet',
-              'ProjectiveQuestionModel'}
+              'ProjectiveQuestionModel',
+              'DecisionResult', 'HandoverProfile', 'Prediction'}
 
 
 def test_every_public_model_has_an_atlas_entry():

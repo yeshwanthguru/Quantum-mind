@@ -25,6 +25,8 @@ MODULES = [
     'quantum_mind.applications.personalisation',
     'quantum_mind.applications.handover',
     'quantum_mind.applications.fusion',
+    'quantum_mind.applications.ccqdf',
+    'quantum_mind.applications.perception_dexterity',
     'quantum_mind.belief',
     'quantum_mind.cognition',
     'quantum_mind.chat',

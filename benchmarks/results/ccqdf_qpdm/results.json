@@ -1,0 +1,225 @@
+{
+  "ccqdf": {
+    "task": {
+      "oracle": {
+        "mean_cost": 0.8467922018969655,
+        "actions": {
+          "handover": 0.237,
+          "slow_handover": 0.085,
+          "ask": 0.678,
+          "wait": 0.0
+        }
+      },
+      "classical expected cost": {
+        "mean_cost": 0.8538112882066278,
+        "actions": {
+          "handover": 0.1925,
+          "slow_handover": 0.0885,
+          "ask": 0.719,
+          "wait": 0.0
+        }
+      },
+      "CCQDF": {
+        "mean_cost": 1.572,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 0.428,
+          "wait": 0.572
+        },
+        "vs_classical": {
+          "diff": 0.7181887117933724,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.000999750062484379
+        }
+      },
+      "CCQDF, no interference": {
+        "mean_cost": 1.4635,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 0.5365,
+          "wait": 0.4635
+        },
+        "vs_classical": {
+          "diff": 0.6096887117933724,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.000999750062484379
+        }
+      },
+      "CCQDF, channels reversed": {
+        "mean_cost": 1.581,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 0.419,
+          "wait": 0.581
+        },
+        "vs_classical": {
+          "diff": 0.7271887117933724,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.000999750062484379
+        }
+      },
+      "always ask": {
+        "mean_cost": 1.0,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 1.0,
+          "wait": 0.0
+        },
+        "vs_classical": {
+          "diff": 0.14618871179337234,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.000999750062484379
+        }
+      }
+    },
+    "control": {
+      "oracle": {
+        "mean_cost": 1.0,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 1.0,
+          "wait": 0.0
+        }
+      },
+      "classical expected cost": {
+        "mean_cost": 1.0,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 1.0,
+          "wait": 0.0
+        }
+      },
+      "CCQDF": {
+        "mean_cost": 1.572,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 0.428,
+          "wait": 0.572
+        },
+        "vs_classical": {
+          "diff": 0.572,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.000999750062484379
+        }
+      },
+      "CCQDF, no interference": {
+        "mean_cost": 1.4635,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 0.5365,
+          "wait": 0.4635
+        },
+        "vs_classical": {
+          "diff": 0.4635,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.000999750062484379
+        }
+      },
+      "CCQDF, channels reversed": {
+        "mean_cost": 1.581,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 0.419,
+          "wait": 0.581
+        },
+        "vs_classical": {
+          "diff": 0.581,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.000999750062484379
+        }
+      },
+      "always ask": {
+        "mean_cost": 1.0,
+        "actions": {
+          "handover": 0.0,
+          "slow_handover": 0.0,
+          "ask": 1.0,
+          "wait": 0.0
+        },
+        "vs_classical": {
+          "diff": 0.0,
+          "p": 1.0,
+          "holm_p": 1.0
+        }
+      }
+    }
+  },
+  "qpdm": {
+    "task": {
+      "logistic regression (raw readings)": {
+        "log_loss": 0.7009712273097807,
+        "accuracy": 0.58,
+        "vs_quadratic_logistic": {
+          "diff": 0.643808554778419,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.0007498125468632842
+        }
+      },
+      "logistic regression (quadratic features)": {
+        "log_loss": 0.05716267253136171,
+        "accuracy": 0.98
+      },
+      "QPDM classical features": {
+        "log_loss": 0.16939944600955195,
+        "accuracy": 0.9166666666666666,
+        "vs_quadratic_logistic": {
+          "diff": 0.11223677347819025,
+          "p": 0.00024993751562109475,
+          "holm_p": 0.0007498125468632842
+        }
+      },
+      "QPDM qiskit features": {
+        "log_loss": 0.09828377866707916,
+        "accuracy": 0.98,
+        "vs_quadratic_logistic": {
+          "diff": 0.04112110613571745,
+          "p": 0.030242439390152462,
+          "holm_p": 0.030242439390152462
+        }
+      }
+    },
+    "control": {
+      "logistic regression (raw readings)": {
+        "log_loss": 0.6994713060683821,
+        "accuracy": 0.47333333333333333,
+        "vs_quadratic_logistic": {
+          "diff": -0.0019469878517167501,
+          "p": 0.741314671332167,
+          "holm_p": 1.0
+        }
+      },
+      "logistic regression (quadratic features)": {
+        "log_loss": 0.701418293920099,
+        "accuracy": 0.48333333333333334
+      },
+      "QPDM classical features": {
+        "log_loss": 0.7039843362840948,
+        "accuracy": 0.4866666666666667,
+        "vs_quadratic_logistic": {
+          "diff": 0.002566042363995805,
+          "p": 0.791552111972007,
+          "holm_p": 1.0
+        }
+      },
+      "QPDM qiskit features": {
+        "log_loss": 0.7127984717873566,
+        "accuracy": 0.4666666666666667,
+        "vs_quadratic_logistic": {
+          "diff": 0.01138017786725755,
+          "p": 0.17795551112221944,
+          "holm_p": 0.5338665333666583
+        }
+      }
+    }
+  },
+  "note": "simulated data only"
+}

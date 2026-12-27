@@ -40,3 +40,8 @@ __all__ += ['Mode', 'Health', 'Status', 'Decision', 'StateMachine', 'TRANSITIONS
 from .runtime import ControlRuntime, MotorHardware, SafetyLayer, SafetyLimits, SimulatedHardware   # noqa: E402
 
 __all__ += ['MotorHardware', 'SimulatedHardware', 'SafetyLimits', 'SafetyLayer', 'ControlRuntime']
+from .pid_supervisor import (MotorContext, MotorSafetyLimits, OperatingEnvelope, PIDGains, PIDProfile,   # noqa: E402
+                             PIDRecommendation, QuantumCognitivePIDSupervisor)
+
+__all__ += ['PIDGains', 'MotorContext', 'MotorSafetyLimits', 'OperatingEnvelope', 'PIDProfile', 'PIDRecommendation',
+            'QuantumCognitivePIDSupervisor']

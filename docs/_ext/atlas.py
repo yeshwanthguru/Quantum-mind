@@ -400,6 +400,21 @@ PAGES['robotics'] = ('Robot decision layer',
     mk["Markov-based policy · always hand over"]:::base -.-> a''',
       'Markov-based policy, always hand over', 'Hancock, P. A., et al. (2011). Human Factors, 53(5), 517-527.',
       '03_trust_on_a_qubit'),
+    M('CCQDF hand-over decisions (prototype)', ['quantum_mind.applications.ccqdf.CCQDFModel'],
+      'Ordered context channels rotate a complex decision field; each action gets a counterfactual rotation, and hand-set utility, interference, risk and information terms pass a hard risk gate before a softmax choice. Nothing is fitted to outcomes; in the simulated benchmark it costs more than a fitted expected-cost policy.',
+      '''flowchart LR
+    c["ordered context channels"]:::in --> u["unitary per channel"]:::op --> f["decision field"]:::hum
+    f --> cf["counterfactual rotation per action"]:::op --> s["utility + interference − risk + ask gain"]:::op
+    s --> g["risk gate"]:::op --> a["chosen action"]:::out
+    ec["expected cost with fitted logistic p"]:::base -.-> a''',
+      'expected-cost policy with a fitted logistic success model, always ask, the same model without interference or with the channel order reversed', None, None),
+    M('PID profile supervisor (prototype)', ['quantum_mind.embodied.QuantumCognitivePIDSupervisor'],
+      'Recommends one of several engineer-tuned PID profiles from the motor state: hard limits request a stop, operating envelopes decide which profiles are eligible, CCQDF scores the eligible ones, and a minimum dwell time prevents chattering. It never commands the motor.',
+      '''flowchart LR
+    m["motor state"]:::in --> h{"hard limits?"}:::op -- exceeded --> st["stop · safe gains"]:::out
+    h -- ok --> e["eligible profiles by envelope"]:::op --> q["CCQDF score"]:::op --> d["dwell-time hold"]:::op --> r["recommended gains"]:::out
+    fx["fixed safe profile"]:::base -.-> r''',
+      'a fixed safe profile', None, None),
 ])
 
 # ---------------------------------------------------------------------------------------- perception
@@ -440,6 +455,14 @@ PAGES['perception'] = ('Perception and fusion',
     r["rate λ"]:::in --> ex["exponential dwell times"]:::base --> d["dwell-time histogram"]:::out
     ks["shape k, scale θ"]:::in --> ga["gamma dwell times"]:::base --> d''',
       None, 'Brascamp, J. W., et al. (2006). Journal of Vision, 6, 1244-1256.', '09_bistable_perception'),
+    M('Perception-dexterity classifier (QPDM, prototype)', ['quantum_mind.applications.perception_dexterity.QuantumPerceptionDexterityModel'],
+      'Sensor frames or short sequences become angles, then either trigonometric features or Pauli-Z expectations of a small entangling circuit (exact statevector), with the same softmax readout. In the simulated benchmark a tuned quadratic logistic regression beats both feature maps.',
+      '''flowchart LR
+    x["sensor frames"]:::in --> a["latest · mean · change → angles"]:::op
+    a --> t["sin / cos features"]:::op --> r["softmax readout"]:::op --> y["label probabilities"]:::out
+    a --> q["RY·RZ + CX ring → ⟨Z⟩"]:::op --> r
+    lr["logistic regression, raw and quadratic features"]:::base -.-> y''',
+      'logistic regression on raw readings and on quadratic features', None, None),
 ])
 
 # ------------------------------------------------------------------------------------------ learning
@@ -593,6 +616,10 @@ ORIGIN = {
     'Circuits for the quantum-like families': ('unique', None),
     'Back ends': ('tool', None),
     'Bloch-sphere viewer': ('tool', None),
+    # ported from the quantum-cognition branch
+    'CCQDF hand-over decisions (prototype)': ('unique', None),
+    'PID profile supervisor (prototype)': ('unique', None),
+    'Perception-dexterity classifier (QPDM, prototype)': ('unique', None),
 }
 
 
@@ -681,6 +708,10 @@ CATEGORY = {
     'Circuits for the quantum-like families': 'quantum',
     'Back ends': 'quantum',
     'Bloch-sphere viewer': 'quantum',
+    # ported from the quantum-cognition branch
+    'CCQDF hand-over decisions (prototype)': 'quantum-like',
+    'PID profile supervisor (prototype)': 'mixed',
+    'Perception-dexterity classifier (QPDM, prototype)': 'mixed',
 }
 
 

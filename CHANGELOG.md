@@ -7,6 +7,14 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Ported from the `quantum-cognition` branch, with tests, atlas entries, mathematics and a benchmark
+  (`benchmarks/ccqdf_qpdm_benchmark.py`, results in `benchmarks/results/ccqdf_qpdm/`, simulated data only):
+  `quantum_mind.applications.ccqdf.CCQDFModel` (hand-over decisions from ordered context channels with counterfactual
+  rotations and a risk gate), `quantum_mind.applications.perception_dexterity.QuantumPerceptionDexterityModel` (QPDM:
+  sensor-frame classifier with trigonometric or circuit features) and `quantum_mind.embodied.QuantumCognitivePIDSupervisor`
+  (recommends one of several pre-tuned PID profiles; never commands the motor). Measured: CCQDF, whose weights are hand-set,
+  costs 1.57 per decision against 0.85 for a fitted expected-cost policy (oracle 0.85) and never hands over; a tuned quadratic
+  logistic regression beats both QPDM feature maps on log loss (0.057 against 0.098 and 0.169). Nothing helps on the controls.
 - `quantum_mind.cognition` (optional extra `cognition`: JAX and Optax): `QuantumCognitionCore`, a density-matrix belief updated by
   context-dependent generalised measurements and trained by gradients, with its classical competitors on the same interface (`BayesCore`,
   `ContextWeightedCore`, `MarkovContextCore`, `GRUCore`). With zero rotations it is exactly a Bayes filter (tested), projective measurements

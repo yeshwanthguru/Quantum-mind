@@ -198,3 +198,29 @@ $\lambda$ times the sum of squared loads. (`trust_aware_allocation`, `expected_c
 References: Gibbs, I., & Candès, E. (2021). Adaptive conformal inference under distribution shift.
 *Advances in Neural Information Processing Systems*, 34. Lucas, A. (2014). Ising formulations of many NP
 problems. *Frontiers in Physics*, 2, 5.
+
+## CCQDF hand-over decisions (prototype)
+
+A complex field $\psi\in\mathbb C^{K}$ over $K$ actions starts uniform. Each ordered context channel $c_j$ is resized
+to $z_j\in\mathbb R^K$ (unit length) and gives a Hermitian generator
+$G_j = \mathrm{diag}(z_j) + \tfrac12\bigl(O_j + O_j^\dagger\bigr)$ with $O_j = z_j\,(\mathrm{roll}_j z_j)^\top \mathrm{diag}(e^{i\phi_k + ij\pi/5})$;
+the field is $\psi \leftarrow e^{-iG_J}\cdots e^{-iG_1}\psi$, so channel order matters when the generators do not
+commute. For each action $k$ a counterfactual field $\psi^{(k)} = e^{-0.45\,H_k}\psi$ with
+$H_k = e_k\Re\psi^\top + \Re\psi\,e_k^\top + \mathrm{diag}(e_k(1+|\psi|))$ gives $p_k \propto |\psi^{(k)}_k|^2$, a risk
+$r_k = 0.55(1-p_k) + 0.30\,H(|\psi^{(k)}|^2)/\log K + 0.15\,|\arg\psi^{(k)}_k|/\pi$ and an ask gain $g_k$. The score
+
+$$
+s_k = u_k p_k + \lambda\,\Re\bigl(\bar\psi_k\,\psi^{(k)}_k\bigr) - w\,r_k + 0.25\,g_k - \eta\,[k\neq k_{\text{prev}}]
+$$
+
+is set to $-\infty$ when $r_k$ exceeds the action's limit, and the action is the arg max of $\mathrm{softmax}(s/T)$ (ask
+if every action is unsafe). The field carries over between decisions as $\psi \leftarrow \delta\psi_{\text{old}} + (1-\delta)\psi$.
+All weights are hand-set; $\lambda = 0$ is the no-interference ablation. (`CCQDFModel`)
+
+## PID profile supervisor (prototype)
+
+Given profiles $(K_p, K_i, K_d)_m$ with operating envelopes $E_m$, a motor state $x$ first faces hard limits (speed,
+current, temperature): if any is exceeded the safe profile is returned with a stop request. Otherwise the eligible set is
+$\{m : x\in E_m\}$; with two or more, the context channels $(\tanh(e/s_e), \tanh(\dot e/s_{\dot e}))$,
+$(\tanh(v/s_v), \tanh(L/s_L))$, $(\tanh(I/s_I), \tanh(\Theta/s_\Theta))$ and the profile preferences go to CCQDF, and a switch is
+held back until the minimum dwell time has passed. (`QuantumCognitivePIDSupervisor`)

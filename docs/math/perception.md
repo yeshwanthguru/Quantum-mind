@@ -93,3 +93,12 @@ The quantum Zeno model and its baselines are on the
 
 References: Fisher (1953) and Mardia & Jupp (2000) for the von Mises-Fisher distribution; Shafer (1976);
 Smets & Kennes (1994) for the pignistic transform; Busemeyer & Bruza (2024), chapter 4.
+
+## Perception-dexterity classifier (QPDM, prototype)
+
+A frame or sequence of named readings gives, per sensor, the latest value, the mean and the first-to-last change, each
+divided by a scale. These are folded into $n$ angles $\theta_q = \pi\tanh\bigl(\sum_{i\equiv q}\, x_i/(1+\lfloor i/n\rfloor)\bigr)$.
+The classical feature map is $\phi = (\sin\theta, \cos\theta)$; the circuit feature map prepares
+$\prod_q R_Z(\theta_q/2)R_Y(\theta_q)|0\rangle^{\otimes n}$, applies a ring of CNOTs and returns $\phi_q = \langle Z_q\rangle$
+(exact statevector). Both feed the same readout $P(y\mid x) = \mathrm{softmax}(W^\top\phi + b)$ trained by stochastic gradient
+descent on the log loss. (`QuantumPerceptionDexterityModel`)

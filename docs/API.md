@@ -328,6 +328,26 @@ Multimodal fusion for robots: from detector scores, speech and gaze to one belie
 - `direction_likelihood(direction, targets, hypotheses, kappa=5.0, floor=0.001)`: Likelihood over hypotheses from a gaze or pointing direction (von Mises-Fisher).
 - `fit_incompatibility(resolver_cls, intents, cue_likelihoods, trials, prior=None, bounds=(0.0, 1.5707963267948966))`: Fit the incompatibility angle of each cue of a quantum-like resolver from logged choices.
 
+## `quantum_mind.applications.ccqdf`
+
+Contextual Counterfactual Quantum Decision Field (CCQDF).
+
+- **class `CCQDFModel(actions: 'Sequence[str] | None' = None, decay: 'float' = 0.75, temperature: 'float' = 0.18, interference: 'float' = 0.35, risk_weight: 'float' = 1.0, inertia: 'float' = 0.12, seed: 'int' = 7)`**: Contextual Counterfactual Quantum Decision Field.
+  - `decide(self, context: 'Mapping[str, Sequence[float]] | Sequence[Sequence[float]]', utilities: 'Sequence[float] | None' = None, risk_limits: 'Sequence[float] | None' = None) -> 'DecisionResult'`: Make one context-sensitive, counterfactual robot decision.
+  - `reset(self) -> 'None'`: Reset the temporal cognitive field.
+- **class `DecisionResult(action: 'str', probabilities: 'dict[str, float]', scores: 'dict[str, float]', risk: 'dict[str, float]', uncertainty: 'float', counterfactual_gain: 'dict[str, float]', safety_margin: 'dict[str, float]', reason: 'str') -> None`**: Result of one CCQDF decision.
+- **class `HandoverProfile(actions: 'tuple[str, ...]' = ('handover', 'slow_handover', 'ask', 'wait'), utility: 'tuple[float, ...]' = (1.0, 0.82, 0.42, 0.1), risk_limit: 'tuple[float, ...]' = (0.3, 0.42, 0.8, 0.95)) -> None`**: Engineering-prior profile for the first robot use case.
+
+## `quantum_mind.applications.perception_dexterity`
+
+Quantum Perception–Dexterity Model (QPDM) research prototype.
+
+- **class `Prediction(label: 'str', probabilities: 'dict[str, float]') -> None`**: Prediction(label: 'str', probabilities: 'dict[str, float]')
+- **class `QuantumPerceptionDexterityModel(labels: 'Sequence[str]', *, mode: 'str', backend: 'str' = 'classical', n_qubits: 'int' = 4, input_scales: 'Mapping[str, float] | None' = None, learning_rate: 'float' = 0.05, epochs: 'int' = 250, seed: 'int' = 7) -> 'None'`**: Trainable sensor-sequence classifier with classical or Qiskit features.
+  - `fit(self, examples: 'Sequence[SensorFrame | SensorSequence]', targets: 'Sequence[str]') -> "'QuantumPerceptionDexterityModel'"`: Fit the common supervised readout from application-labeled examples.
+  - `predict(self, value: 'SensorFrame | SensorSequence') -> 'Prediction'`:
+  - `predict_proba(self, value: 'SensorFrame | SensorSequence') -> 'dict[str, float]'`: Return a normalized probability for each configured application label.
+
 ## `quantum_mind.belief`
 
 Belief filters that keep a robot's belief about a person as a density matrix.
@@ -457,10 +477,13 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `control(self, u_pd)`: Turn the controller's command into the one sent to the motor (identity unless healing and a plant fault is diagnosed).
   - `reset(self, z0)`:
   - `step(self, meas, u)`: Feed one set of measurements (and the command that produced them). Returns the state estimate ``(theta, omega)``.
+- **class `MotorContext(error: 'float', error_rate: 'float', speed: 'float', load: 'float', current: 'float', temperature: 'float') -> None`**: Measured state in consistent, caller-defined units.
 - **class `MotorHardware`**: What a dev-kit driver must provide.
   - `read(self) -> 'dict'`: ``{'t': seconds, 'enc': position in -1..1 or None, 'a_mems': m/s^2 or None, 'a_q': m/s^2 or None}`` (latest values).
   - `stop(self) -> 'None'`: Cut torque / apply the brake. Must be safe to call at any time, repeatedly.
   - `write(self, u: 'float') -> 'None'`: Send a normalised command in [-1, 1] (the driver maps it to voltage, PWM or current).
+- **class `MotorSafetyLimits(max_abs_speed: 'float', max_current: 'float', max_temperature: 'float') -> None`**: Hard limits; exceeding any one requests an emergency stop.
+  - `exceeded_by(self, context: 'MotorContext') -> 'bool'`:
 - **class `MotorSubAgent()`**: Reports the motor agent's view: healing a fault, failed (safe stop) or fine.
   - `update(self, ctx)`:
 - `ollama_generate(model='llama3.2', host='http://localhost:11434', timeout=30.0)`: A ``generate`` function for a local Ollama server (needs Ollama running on this machine; not exercised in the test suite).
@@ -468,10 +491,17 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `measure(self, first=False)`: Noisy ``(theta, omega)`` as the controller sees them.
   - `reset(self, theta0, rng)`:
   - `step(self, u)`:
+- **class `OperatingEnvelope(max_abs_speed: 'float', max_current: 'float', max_temperature: 'float', max_abs_load: 'float') -> None`**: Validated state region in which a PID profile may be recommended.
+  - `contains(self, context: 'MotorContext') -> 'bool'`:
 - `oracle_plan(scene, rng)`:
 - **class `PerceptionSubAgent()`**: Grounding confidence: WARN while the instruction is ambiguous (the gate would ask).
   - `update(self, ctx)`:
 - `person_answers(scene, rng, e_first=0.05, e_same=0.1, e_switch=0.35, n_answers=2)`: Simulated person who answers ``n_answers`` clarifying questions about the intended object.
+- **class `PIDGains(kp: 'float', ki: 'float', kd: 'float') -> None`**: PIDGains(kp: 'float', ki: 'float', kd: 'float')
+- **class `PIDProfile(name: 'str', gains: 'PIDGains', envelope: 'OperatingEnvelope', preference: 'float' = 0.5) -> None`**: Engineer-supplied gains, operating envelope, and relative preference.
+- **class `PIDRecommendation(profile_name: 'str', gains: 'PIDGains', emergency_stop: 'bool', eligible_profiles: 'tuple[str, ...]', uncertainty: 'float | None', reason: 'str') -> None`**: PIDRecommendation(profile_name: 'str', gains: 'PIDGains', emergency_stop: 'bool', eligible_profiles: 'tuple[str, ...]', uncertainty: 'float | None', reason: 'str')
+- **class `QuantumCognitivePIDSupervisor(profiles: 'Sequence[PIDProfile]', *, safe_profile: 'str', hard_limits: 'MotorSafetyLimits', feature_scales: 'Mapping[str, float]', minimum_dwell_s: 'float' = 0.0, interference: 'float' = 0.15, risk_weight: 'float' = 0.5, temperature: 'float' = 0.25, seed: 'int' = 7) -> 'None'`**: Recommend among pre-tuned PID profiles using CCQDF context scoring.
+  - `recommend(self, context: 'MotorContext', *, now_s: 'float') -> 'PIDRecommendation'`: Return a profile recommendation only; never send a motor command.
 - **class `QuantumRobotVLA(vla: 'TinyVLA', gate: 'object' = None, slot: 'object' = <factory>, state_mode: 'str' = 'kalman + MEMS + quantum', solver: 'str' = 'exact') -> None`**: Quantum-robotics VLA (QR-VLA): one grounding model and three slots.
   - `assign(self, motor_positions, target_positions, **kw)`: Which motor goes to which target (computing strand).
   - `plan(self, person=<function person_answers>, n_questions=2)`: Closed-loop plan: ground, ask through the conformal gate when ambiguous, fuse the answers with the belief slot.
