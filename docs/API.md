@@ -843,11 +843,15 @@ Trust ratings from the Drapebot human-robot collaboration study (real data, CC B
 - `DRAPEBOT_CITATION` (constant)
 - `DRAPEBOT_SHA256` (constant)
 - `DRAPEBOT_URL` (constant)
+- `load_drapebot_phases(task, path=None, cache_dir=None, download=True, verify=True)`: Phase segments of every participant from the frame-by-frame annotation of the motion-capture recordings.
 - `load_drapebot_trust(path=None, cache_dir=None, download=True, verify=True)`: Per-person, per-task trust ratings.
+- `PHASE_FILES` (constant)
+- `PHASES` (constant)
 - `read_xlsx(path, sheet=1)`: Rows of one worksheet of an .xlsx file as lists of strings (``None`` for empty cells), standard library only.
 - `reverse_scored(items)`: Scale total with :data:`REVERSED_ITEMS` reversed (``1 - x``), the scoring of Schaefer (2016).
 - `REVERSED_ITEMS` (constant)
 - `TPS_ITEMS` (constant)
+- `trials(segments, task)`: Group one participant's phase segments into trials.
 
 ## `quantum_mind.data.uci_har`
 

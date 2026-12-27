@@ -1,0 +1,71 @@
+{
+ "source": "Rehm, M., & Hald, K. (2023). Benchmark movement data set for trust assessment in human robot collaboration [Data set]. Zenodo. https://doi.org/10.5281/zenodo.8224067 (CC BY 4.0)",
+ "tasks": {
+  "Transport": {
+   "trials": 479,
+   "incomplete_trials": 20,
+   "phases": {
+    "pick": {
+     "median_s_fast": 6.333333333333333,
+     "median_s_slow": 8.3,
+     "median_within_person_cv": 0.0010115844876491943
+    },
+    "transport": {
+     "median_s_fast": 4.533333333333333,
+     "median_s_slow": 9.066666666666666,
+     "median_within_person_cv": 0.0011048299579851767
+    },
+    "drop": {
+     "median_s_fast": 3.5,
+     "median_s_slow": 3.35,
+     "median_within_person_cv": 0.0023385229185966
+    },
+    "return": {
+     "median_s_fast": 6.279166666666667,
+     "median_s_slow": 11.316666666666666,
+     "median_within_person_cv": 0.06028593759146204
+    }
+   }
+  },
+  "Draping": {
+   "trials": 459,
+   "incomplete_trials": 38,
+   "phases": {
+    "approach": {
+     "median_s_fast": 4.991666666666667,
+     "median_s_slow": 5.0,
+     "median_within_person_cv": 0.0015498275641679105
+    },
+    "draping": {
+     "median_s_fast": 16.929166666666667,
+     "median_s_slow": 18.183333333333334,
+     "median_within_person_cv": 0.19287220338239947
+    },
+    "return": {
+     "median_s_fast": 1.9833333333333334,
+     "median_s_slow": 1.9833333333333334,
+     "median_within_person_cv": 0.0040773893142134286
+    }
+   }
+  }
+ },
+ "manipulation_check": {
+  "transport_trial_s_fast": 20.645833333333332,
+  "transport_trial_s_slow": 32.04166666666667,
+  "overlap": false,
+  "p_exact": 1.082508822446903e-05
+ },
+ "draping": {
+  "median_draping_s_fast": 16.929166666666667,
+  "median_draping_s_slow": 18.183333333333334,
+  "p_speed": 0.9260213470739787,
+  "spearman_draping_time_vs_trust": 0.0631578947368421,
+  "p_trust": 0.7930020699793002,
+  "median_slope_s_per_trial": -0.20491714864083294,
+  "people_getting_faster": 16,
+  "p_learning": 0.00028228759765625,
+  "holm_p_speed": 1.0,
+  "holm_p_trust": 1.0,
+  "holm_p_learning": 0.00084686279296875
+ }
+}

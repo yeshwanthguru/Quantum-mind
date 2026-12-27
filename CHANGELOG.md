@@ -7,6 +7,10 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Drapebot task-phase logs (`quantum_mind.data.drapebot.load_drapebot_phases`, `trials`; issue 20) and
+  `benchmarks/drapebot_phases_benchmark.py`: transport phases are paced by the robot and only confirm the speed
+  manipulation; in the worker-paced draping phase people got faster over trials (16 of 20, Holm p < 0.001), with no
+  relation to robot speed or to their trust rating.
 - A small real question-order experiment bundled as `quantum_mind.data.privacy_order` (Gotawat & Bhansali, 2026,
   CC BY 4.0, 96 people) and `benchmarks/privacy_order_benchmark.py` (issue 18, partial): no order effect is
   detectable; the order-free Bayes model has the lowest AIC and BIC and no order model predicts held-out people

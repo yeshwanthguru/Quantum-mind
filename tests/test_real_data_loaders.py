@@ -80,3 +80,25 @@ def test_uci_har_loader_and_stitching(tmp_path):
         uci_har.load_uci_har('val', path=p, verify=False)
     with pytest.raises(ValueError):
         uci_har.load_uci_har('train', path=p)                           # checksum is pinned
+
+
+def test_drapebot_phase_annotations_become_trials(tmp_path):
+    # frame, P01, P02 (P02's recording is shorter); P01 has a stray 'drop' before its first trial
+    lab1 = ['drop'] * 2 + ['pick'] * 3 + ['transport'] * 2 + ['drop'] * 1 + ['return'] * 2 + ['pick'] * 2 + [None] * 2
+    lab2 = ['pick'] * 4 + ['transport'] * 4 + ['drop'] * 2 + ['return'] * 2 + [None] * 2
+    rows = [['Frame', 'P01', 'P02']] + [[k, a, b] for k, (a, b) in enumerate(zip(lab1, lab2))]
+    rows = [[v for v in r if v is not None] if r[2] is None and r[1] is None else r for r in rows]
+    p = tmp_path / 'sorted_transport.xlsx'
+    _xlsx(p, [[c if c is not None else '' for c in r] for r in rows])
+    with pytest.raises(ValueError):
+        drapebot.load_drapebot_phases('Transport', p)                 # checksum is pinned
+    with pytest.raises(ValueError):
+        drapebot.load_drapebot_phases('Welding', p, verify=False)
+    seg = drapebot.load_drapebot_phases('Transport', p, verify=False)
+    assert seg[1][:2] == [('drop', 0, 1), ('pick', 2, 4)] and seg[2][0] == ('pick', 0, 3)
+    tr = drapebot.trials(seg[1], 'Transport')
+    assert len(tr) == 2                                                   # the stray 'drop' is not a trial
+    assert tr[0]['pick'] == pytest.approx(3 / 60) and tr[0]['return'] == pytest.approx(2 / 60)
+    assert tr[0]['total_s'] == pytest.approx(8 / 60) and np.isnan(tr[1]['transport'])    # the last trial is incomplete
+    assert all(ph for ph, _, _ in seg[1] + seg[2])                        # empty cells are not phases
+    assert seg[1][-1] == ('pick', 10, 11)

@@ -51,7 +51,8 @@ available yet. Nothing here is bundled unless its licence allows it and it is sm
 | Licence | CC BY 4.0 (not bundled; downloaded on first use) |
 | Use here | Classical comparisons in `benchmarks/drapebot_trust_benchmark.py` (issue 19) |
 | Known issues | Task order is not recorded; one rating per task; no binary answers, so the question-order, QQ and trust-dynamics models cannot be tested. The file's TrustScore is the plain item mean, without the reverse scoring of the three negative items that the scale specifies (both are reported). Cronbach's alpha is low (0.52 raw, 0.60 reverse-scored) and "Reliable" correlates negatively with the other items, which should be checked with the authors |
-| Also available | 60 Hz full-body motion capture of every trial (about 19 GB) and phase annotations, not loaded here (issue 20) |
+| Phase annotations | `load_drapebot_phases` and `trials` read `sorted_transport.xlsx` and `sorted_draping.xlsx` (2.6 MB each, checksums pinned): a task-phase label for every 60 Hz motion frame, turned into per-trial phase durations; analysed in `benchmarks/drapebot_phases_benchmark.py` (issue 20). Transport phases are paced by the robot; only the draping phase is paced by the worker |
+| Not loaded | The full-body motion capture of every trial (about 19 GB of xlsx in two zip files) |
 | Citation | Rehm, M., & Hald, K. (2023). Benchmark movement data set for trust assessment in human robot collaboration [Data set]. Zenodo. https://doi.org/10.5281/zenodo.8224067 |
 
 ## UCI HAR smartphone IMU — loader available
@@ -81,6 +82,6 @@ original source, with its licence checked.
 |---|---|---|
 | 18 | Published order-effect aggregates (for example the 70 national surveys of Wang, Solloway, Shiffrin & Busemeyer, 2014) | a small open order experiment was added (privacy questions, above); the large-survey aggregates are on the publisher's site and still need the files and permission to redistribute the counts |
 | 19 | Trust-in-automation data with repeated ratings | Drapebot added (above), but it has one rating per task and no order record; a data set with repeated trust ratings over a session is still needed to test the dynamics models |
-| 20 | Public HRI interaction logs | Drapebot motion capture and phase annotations are public (CC BY 4.0, about 19 GB); a loader for them is future work |
+| 20 | Public HRI interaction logs | Drapebot phase annotations added (above); the motion capture itself (about 19 GB) still has no loader |
 | 22 | Public sequential-judgement data for the cognition core | Yearsley & Pothos (2016) added (above): repeated judgements, but no question-order manipulation; an open order-effect data set is still needed |
 | 23 | Public IMU data | UCI HAR added (above); it is filtered activity data and cannot calibrate sensor noise; a raw static IMU log is still needed |

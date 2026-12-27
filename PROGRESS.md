@@ -115,8 +115,13 @@ what a person still has to do.
   (reproduces the authors' value); Bayes AIC 239.0 / BIC 246.7 lowest; leave-one-out log loss Bayes 1.246, quantum 4D
   1.260, anchoring 1.264, quantum 3D 1.318 (all Holm p ≥ 0.25); shuffled-order control: 4D beats Bayes by AIC in
   28.5% of shuffles by chance. Reading: no detectable order effect at this sample size.
-- Still open: #18 large-survey aggregates (publisher supplements not reachable; OSF returns 403), #20 (Drapebot motion capture is public but
-  about 19 GB; loader not written), repeated-rating trust data for the dynamics models.
+- Done (#20, logs): `load_drapebot_phases` / `trials` read the Drapebot phase annotations (checksums pinned; 479
+  transport and 459 draping trials). `benchmarks/drapebot_phases_benchmark.py`: transport phases robot-paced
+  (within-person CV ≤ 0.002 except return 0.06; fast 20.6 s vs slow 32.0 s per trial, no overlap, exact p = 1.1e-5);
+  draping (worker-paced): 16 of 20 got faster, median −0.21 s per trial (Holm p = 0.00085); no relation to speed
+  (Holm p = 1.0) or trust (Spearman +0.06, Holm p = 1.0).
+- Still open: #18 large-survey aggregates (publisher supplements not reachable; OSF returns 403), the Drapebot
+  motion capture itself (about 19 GB; no loader), repeated-rating trust data for the dynamics models.
 - Tests: `tests/test_multiwoz.py`, `tests/test_real_data_loaders.py` (offline fixtures in the published formats).
 - For a person: obtain the order-effect supplements with redistribution permission; ask the Drapebot authors about the
   scoring and the negative item correlations; record a raw static IMU log for Allan calibration.
