@@ -7,6 +7,12 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Pilot-study tooling (`quantum_mind.study`, issue 16): a CSV schema for the trust and order blocks, a loader that
+  reports every invalid row with its line number, a simulator that writes the same schema (rows marked simulated), and
+  `analyse` / `report_markdown`: trust-model and order-model fits with BIC, `qq_test`, question and order effects with
+  confidence intervals and permutation tests, cross-validated paired permutation tests of quantum-like against
+  classical predictions, and Holm correction over all tests. One command: `quantum-mind-pilot report answers.csv`
+  (or `python -m quantum_mind.study`). CI runs it on simulated data. Documentation: `docs/help/pilot_study.md`.
 - Full hierarchical Bayesian inference for per-person models (`quantum_mind.applications.hierarchical`):
   `fit_hierarchical` samples the joint posterior of person parameters and the population mean and covariance
   (Metropolis-within-Gibbs with exact normal-inverse-Wishart draws, adaptive proposals, angles kept on the copy

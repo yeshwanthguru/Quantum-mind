@@ -30,6 +30,13 @@ Installation, hardware, robots, citing, and how the documentation is checked.
 
 What is validated, what is not, and a protocol for a pilot study with real people.
 :::
+
+:::{grid-item-card} {fas}`table` Pilot-study data and report
+:link: pilot_study
+:link-type: doc
+
+CSV schema, validated loader and one command from answers to a Markdown report.
+:::
 ::::
 
 ```{toctree}
@@ -39,4 +46,5 @@ which_model
 glossary
 faq
 validation
+pilot_study
 ```

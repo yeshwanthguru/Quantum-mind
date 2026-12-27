@@ -50,3 +50,14 @@ what a person still has to do.
 - Docs: atlas entry, math section (robotics page), API reference, CHANGELOG.
 - For a person: decide whether a JAX/NumPyro back end (NUTS) is worth adding for the order-effects model, whose
   posterior is multimodal; better designs (more conditions) would also identify more parameters.
+
+## 4. Pilot-study tooling (issue #16) — done
+
+- `quantum_mind.study`: `COLUMNS` (schema), `load_pilot_csv` (all problems with line numbers, rejects identifying
+  codes), `simulate_pilot`, `write_pilot_csv`, `analyse`, `report_markdown`, CLI `quantum-mind-pilot` /
+  `python -m quantum_mind.study` with `simulate` and `report`.
+- CI step in `.github/workflows/tests.yml`: simulate 48 participants, write the report, check it is labelled simulated.
+- Tests: `tests/test_study.py` (round trip, count conventions, every validation error, analysis, CLI, a large
+  simulated question effect is detected).
+- Docs: `docs/help/pilot_study.md`, linked from the help index and the validation page.
+- For a person: nothing for the tooling; the study itself needs ethics approval and participants (see item 6).

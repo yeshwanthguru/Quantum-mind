@@ -41,7 +41,8 @@ changes trust, and that question order changes answers in human-robot interactio
    the clarification answers with `quantum_mind.compare`; run `qq_test`; report the question effect
    with a confidence interval. Use `quantum_mind.core.recovery` beforehand to check that the planned
    sample size can tell the models apart (tutorial 2 shows how).
-5. **Report.** Whatever the result, including a null result for the quantum-like model.
+5. **Report.** Whatever the result, including a null result for the quantum-like model. The
+   [pilot-study tooling](pilot_study.md) validates the answers and writes the report in one command.
 
 Data from such a study (anonymised aggregates) can be added to `quantum_mind.data` with a citation.
 

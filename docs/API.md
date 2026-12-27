@@ -321,6 +321,22 @@ Full hierarchical Bayesian inference for per-person quantum-like (and classical)
 - `posterior_predictive_check(post, data_by_person, n_rep=200, seed=0)`: Posterior predictive check with the chi-square discrepancy (Gelman, Meng & Stern, 1996).
 - `split_rhat(chains)`: Split-:math:`\hat R` (Gelman et al., 2013) of draws shaped (chains, draws).
 
+## `quantum_mind.study`
+
+Pilot-study tooling: from a CSV of answers to a Markdown report in one command.
+
+- `analyse(data, restarts=6, seed=0)`: Fit the models, run the tests and correct for multiplicity.
+- `COLUMNS` (constant)
+- `load_pilot_csv(path)`: Read and validate a pilot-study CSV.
+- **class `PilotData(trust: 'list' = <factory>, order: 'list' = <factory>, simulated: 'bool' = False) -> None`**: Validated pilot-study answers.
+  - `domains(self)`: Domains with order-block answers.
+  - `order_counts(self, domain)`: ``{'AB': [yy, yn, ny, nn], 'BA': [...]}`` for one domain (answers in the order asked).
+  - `trust_counts(self)`: Counts in the design format of the trust models: ``{'end_only': [yes, no], 'also_midway': [yy, yn, ny, nn]}``.
+- **class `PilotDataError(problems)`**: Raised when a pilot-study CSV does not follow the schema; ``problems`` lists every issue.
+- `report_markdown(res, source='answers')`: Markdown report of :func:`analyse` results.
+- `simulate_pilot(n_participants=48, seed=0, trust_model=None, domains=None)`: Simulated answers in the pilot-study schema (every row is marked ``simulated=true``).
+- `write_pilot_csv(rows, path)`: Write rows (dicts with the :data:`COLUMNS` keys) as a pilot-study CSV.
+
 ## `quantum_mind.applications.handover`
 
 Trust-aware hand-over: a robot policy built on the trust qubit.

@@ -29,6 +29,11 @@ jobs:
         run: python docs/make_api.py --check
       - name: Unit tests with coverage
         run: pytest -q --cov=quantum_mind --cov-report=term --cov-fail-under=80
+      - name: Pilot-study report on simulated data (issue 16)
+        run: |
+          python -m quantum_mind.study simulate -n 48 -o "$RUNNER_TEMP/pilot.csv"
+          python -m quantum_mind.study report "$RUNNER_TEMP/pilot.csv" -o "$RUNNER_TEMP/pilot_report.md"
+          grep -q "SIMULATED DATA" "$RUNNER_TEMP/pilot_report.md"
       - name: Docstring examples
         run: pytest -q --doctest-modules src/quantum_mind
       - name: Examples (smoke test)
