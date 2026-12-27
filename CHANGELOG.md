@@ -7,6 +7,10 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- A small real question-order experiment bundled as `quantum_mind.data.privacy_order` (Gotawat & Bhansali, 2026,
+  CC BY 4.0, 96 people) and `benchmarks/privacy_order_benchmark.py` (issue 18, partial): no order effect is
+  detectable; the order-free Bayes model has the lowest AIC and BIC and no order model predicts held-out people
+  better; the QQ equality is not rejected (q = 0.083, p = 0.41).
 - Quantum Zeno models of repeated judgements (`ZenoJudgement`, `PartialZenoJudgement`) with classical baselines
   (`ConstantJudgement`, `CommitmentJudgement`) in the dynamics family, the real data of Yearsley & Pothos (2016)
   bundled as `quantum_mind.data.zeno_judgements` (CC0, 940 people), and `benchmarks/zeno_judgement_benchmark.py`

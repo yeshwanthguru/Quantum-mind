@@ -1,0 +1,136 @@
+{
+ "source": "Gotawat, A., & Bhansali, H. (2026). Data and analysis code for \"Order Effects and Structural Symmetry in Privacy-Related Economic Judgments: An Experimental Test of a Quantum-Like Account\" [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25315960 (CC BY 4.0)",
+ "people": 96,
+ "counts": {
+  "AB": [
+   2.0,
+   9.0,
+   15.0,
+   22.0
+  ],
+  "BA": [
+   5.0,
+   11.0,
+   9.0,
+   23.0
+  ]
+ },
+ "qq": {
+  "q": 0.08333333333333331,
+  "z": 0.8222264517930379,
+  "p": 0.4109480267103225
+ },
+ "rates": {
+  "AB": {
+   "first_yes": 0.22916666666666666,
+   "second_yes": 0.3541666666666667
+  },
+  "BA": {
+   "first_yes": 0.3333333333333333,
+   "second_yes": 0.2916666666666667
+  }
+ },
+ "fits": {
+  "BayesOrderModel": {
+   "k": 3,
+   "loglik": -116.5190416671712,
+   "aic": 239.0380833343424,
+   "bic": 246.7311279087459,
+   "params": {
+    "pA": 0.2604166681212035,
+    "pB": 0.34374999822436625,
+    "rho": -0.1854545771508781
+   }
+  },
+  "QuantumOrderModel": {
+   "k": 3,
+   "loglik": -120.82904830411107,
+   "aic": 247.65809660822214,
+   "bic": 255.35114118262564,
+   "params": {
+    "a": 1.941524974313035,
+    "b": 1.0726152691092599,
+    "g": 0.7810965532733263
+   }
+  },
+  "QuantumOrderModel4D": {
+   "k": 4,
+   "loglik": -116.39626368415352,
+   "aic": 240.79252736830705,
+   "bic": 251.0499201341784,
+   "params": {
+    "t1": 5.18749671497009,
+    "t2": 1.740888056023691,
+    "t3": 0.46019831348150436,
+    "phi": 2.0620110895964188
+   }
+  },
+  "AnchoringOrderModel": {
+   "k": 4,
+   "loglik": -116.02688365026646,
+   "aic": 240.0537673005329,
+   "bic": 250.31116006640426,
+   "params": {
+    "pA": 0.25838487923395786,
+    "pB": 0.30908542706027775,
+    "wA": 0.03901024347572024,
+    "wB": -0.15846662487328367
+   }
+  },
+  "SaturatedOrderModel": {
+   "k": 6,
+   "loglik": -115.53486877424655,
+   "aic": 243.0697375484931,
+   "bic": 258.4558266973001,
+   "params": {
+    "x0": -2.397895259133965,
+    "x1": -0.8938178632415983,
+    "x2": -0.38299225257561975,
+    "x3": -1.526056305966535,
+    "x4": -0.7375989466193746,
+    "x5": -0.9382696320137989
+   }
+  }
+ },
+ "loo_log_loss": {
+  "BayesOrderModel": 1.2463825015933,
+  "QuantumOrderModel": 1.317634508978395,
+  "QuantumOrderModel4D": 1.2603331927873178,
+  "AnchoringOrderModel": 1.2634757263813226,
+  "SaturatedOrderModel": 1.2735935843632402
+ },
+ "loo_tests": {
+  "QuantumOrderModel - BayesOrderModel": {
+   "difference": 0.07125200738509485,
+   "p_value": 0.0613877224555089,
+   "n_permutations": 5000,
+   "holm_p": 0.2455508898220356
+  },
+  "QuantumOrderModel4D - BayesOrderModel": {
+   "difference": 0.013950691194017706,
+   "p_value": 0.26554689062187564,
+   "n_permutations": 5000,
+   "holm_p": 0.4469106178764247
+  },
+  "AnchoringOrderModel - BayesOrderModel": {
+   "difference": 0.017093224788022443,
+   "p_value": 0.14897020595880825,
+   "n_permutations": 5000,
+   "holm_p": 0.4469106178764247
+  },
+  "SaturatedOrderModel - BayesOrderModel": {
+   "difference": 0.02721108276994011,
+   "p_value": 0.1897620475904819,
+   "n_permutations": 5000,
+   "holm_p": 0.4469106178764247
+  }
+ },
+ "control_shuffled_order": {
+  "shuffles": 200,
+  "fraction_beating_bayes_by_aic": {
+   "QuantumOrderModel": 0.095,
+   "QuantumOrderModel4D": 0.285,
+   "AnchoringOrderModel": 0.175
+  }
+ }
+}

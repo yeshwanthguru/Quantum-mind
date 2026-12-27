@@ -48,6 +48,7 @@ MODULES = [
     'quantum_mind.data.drapebot',
     'quantum_mind.data.uci_har',
     'quantum_mind.data.zeno_judgements',
+    'quantum_mind.data.privacy_order',
 ]
 
 

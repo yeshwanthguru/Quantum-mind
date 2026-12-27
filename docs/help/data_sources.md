@@ -17,6 +17,18 @@ available yet. Nothing here is bundled unless its licence allows it and it is sm
 | Known issues | Annotation errors remain in 2.2; the feature vectors used here (4 numbers per turn) throw away most of the text, so absolute accuracies are far below dialogue-state trackers |
 | Citation | Budzianowski, P., et al. (2018). MultiWOZ: A large-scale multi-domain Wizard-of-Oz dataset for task-oriented dialogue modelling. *EMNLP*. Zang, X., et al. (2020). MultiWOZ 2.2: A dialogue dataset with additional annotation corrections and state tracking baselines. *NLP for ConvAI workshop, ACL*. |
 
+## Privacy question order (Gotawat & Bhansali, 2026) — bundled
+
+| | |
+|---|---|
+| What | 96 students, 48 per order, answered two yes/no questions in either order: trust in technology companies with personal data, and willingness to pay for a privacy-guaranteeing platform |
+| Loader | `quantum_mind.data.privacy_order.load_privacy_order` and `order_counts` (the format of the order-effects family) |
+| Source | Zenodo record 25315960 (`data_anonymised.csv`, bundled unchanged; SHA-256 checked by a test) |
+| Licence | CC BY 4.0; attribution in the module, this card and the benchmark |
+| Use here | `benchmarks/privacy_order_benchmark.py` (issue 18, partial) |
+| Known issues | Small sample from one university (an M.Sc. dissertation); only large order effects are detectable |
+| Citation | Gotawat, A., & Bhansali, H. (2026). Data and analysis code for "Order Effects and Structural Symmetry in Privacy-Related Economic Judgments: An Experimental Test of a Quantum-Like Account" [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25315960 |
+
 ## Repeated guilt judgements (Yearsley & Pothos, 2016) — bundled
 
 | | |
@@ -67,7 +79,7 @@ original source, with its licence checked.
 
 | Issue | Data | Status and what is needed |
 |---|---|---|
-| 18 | Published order-effect aggregates (for example the 70 national surveys of Wang, Solloway, Shiffrin & Busemeyer, 2014) | not available: the supplementary tables are on the publisher's site; needs the files and permission to redistribute the aggregate counts |
+| 18 | Published order-effect aggregates (for example the 70 national surveys of Wang, Solloway, Shiffrin & Busemeyer, 2014) | a small open order experiment was added (privacy questions, above); the large-survey aggregates are on the publisher's site and still need the files and permission to redistribute the counts |
 | 19 | Trust-in-automation data with repeated ratings | Drapebot added (above), but it has one rating per task and no order record; a data set with repeated trust ratings over a session is still needed to test the dynamics models |
 | 20 | Public HRI interaction logs | Drapebot motion capture and phase annotations are public (CC BY 4.0, about 19 GB); a loader for them is future work |
 | 22 | Public sequential-judgement data for the cognition core | Yearsley & Pothos (2016) added (above): repeated judgements, but no question-order manipulation; an open order-effect data set is still needed |

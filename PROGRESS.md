@@ -110,7 +110,12 @@ what a person still has to do.
   (95% of same-activity neighbours stitch). `benchmarks/uci_har_imu_benchmark.py`: 120 resting recordings, 2,642 s;
   Allan deviation rises with tau (slope +0.22 acc, +0.34 gyro), 7–288× the MEMS white-noise line: unusable for noise
   calibration (filtered data, body motion).
-- Still open: #18 (publisher supplements not reachable; OSF returns 403), #20 (Drapebot motion capture is public but
+- Partial (#18): a small open order experiment, `quantum_mind.data.privacy_order` (Zenodo 25315960, CC BY 4.0, 96
+  people, bundled unchanged with checksum test). `benchmarks/privacy_order_benchmark.py`: QQ q = 0.083, p = 0.41
+  (reproduces the authors' value); Bayes AIC 239.0 / BIC 246.7 lowest; leave-one-out log loss Bayes 1.246, quantum 4D
+  1.260, anchoring 1.264, quantum 3D 1.318 (all Holm p ≥ 0.25); shuffled-order control: 4D beats Bayes by AIC in
+  28.5% of shuffles by chance. Reading: no detectable order effect at this sample size.
+- Still open: #18 large-survey aggregates (publisher supplements not reachable; OSF returns 403), #20 (Drapebot motion capture is public but
   about 19 GB; loader not written), repeated-rating trust data for the dynamics models.
 - Tests: `tests/test_multiwoz.py`, `tests/test_real_data_loaders.py` (offline fixtures in the published formats).
 - For a person: obtain the order-effect supplements with redistribution permission; ask the Drapebot authors about the

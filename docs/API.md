@@ -872,3 +872,13 @@ Repeated guilt judgements from Yearsley and Pothos (2016), "Zeno's paradox in de
 - `switch_counts(records, experiment=None)`: ``{'J=<n>': [guilty, innocent]}`` counts, the data format of the judgement models in the dynamics family.
 - `ZENO_CITATION` (constant)
 - `ZENO_FILES` (constant)
+
+## `quantum_mind.data.privacy_order`
+
+Question order in two privacy judgements (Gotawat & Bhansali, 2026; real data, CC BY 4.0, bundled).
+
+- `load_privacy_order(path=None)`: Participant records: ``id``, ``order`` ('AB' = trust question first, 'BA'), ``A`` and ``B`` answers (1 = yes), ``age_band``, ``gender``.
+- `order_counts(records)`: ``{'AB': [yy, yn, ny, nn], 'BA': [...]}``, the first letter being the answer to the question asked first (the data format of :mod:`quantum_mind.families.order_effects`).
+- `PRIVACY_ORDER_CITATION` (constant)
+- `PRIVACY_ORDER_SHA256` (constant)
+- `QUESTIONS` (constant)
