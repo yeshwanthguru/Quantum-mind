@@ -122,7 +122,14 @@ what a person still has to do.
   sequences). Log loss: MLP 0.989, logistic (flattened, 68 params) 1.047, COBRA (105 params) 1.076, Bayes filter
   1.158, last-turn logistic 1.201. Control (shuffled context): COBRA 1.370 vs last-turn 1.201. All Holm p ≤ 0.001.
   Reading: COBRA uses context but does not beat matched-capacity classical models on real dialogues.
-- #22 blocked: no public sequential-judgement data set with order manipulations is reachable from this environment.
+- #22 partial (second pass): real repeated-judgement data found and bundled (Yearsley & Pothos, 2016, CC0, 940
+  people; `quantum_mind.data.zeno_judgements`) with new models `ZenoJudgement`, `PartialZenoJudgement` and classical
+  `ConstantJudgement`, `CommitmentJudgement` (dynamics family; atlas entry, math section, README, tests
+  `tests/test_zeno_judgement.py`). `benchmarks/zeno_judgement_benchmark.py`: trend p = 0.010 / 0.018 (one-sided);
+  projective Zeno AIC 641.6 vs constant 567.9 (exp. 1) and 779.6 vs 678.9 (exp. 2), worse in cross-experiment
+  prediction (Holm p = 0.003, 0.008); partial Zeno (eta 0.13) and classical commitment within 0.7 AIC, no
+  cross-experiment difference (Holm p = 1.0); shuffled-J control: projective Zeno never beats the baseline, the
+  two-parameter models in 8% of shuffles. Still open: an open data set with a question-order manipulation.
 
 ## 10. Real motor driver, watchdog and emergency stop — done (software); hardware validation needs a person
 

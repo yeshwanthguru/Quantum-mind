@@ -69,6 +69,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "*" = ["README.md"]
+"quantum_mind.data" = ["*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

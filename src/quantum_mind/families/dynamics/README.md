@@ -16,6 +16,10 @@ assistants, customer satisfaction over a service episode, opinion change during 
 | `OpenSystemWalk` | mu, sigma, lam (dephasing) | yes, less with larger lam | Lindblad master equation |
 | `MarkovBelief` | p0, up, down | no | Yes/no belief over discrete events |
 | `OpenSystemBelief` | phi0, a_pos, a_neg, gamma | yes for gamma < 1 | Qubit with dephasing |
+| `ZenoJudgement` | theta | yes (fewer switches with more judgements) | Projective judgements during evidence (Yearsley & Pothos, 2016) |
+| `PartialZenoJudgement` | theta, eta | yes for eta > 0 | Each judgement keeps 1 − eta of the coherence |
+| `ConstantJudgement` | p | no | Classical baseline |
+| `CommitmentJudgement` | r, kappa | yes (classical) | Each stated answer reduces responsiveness to later evidence |
 
 Options for walks: `n_states` (default 21), `n_categories` (3), `initial_width` (0.15).
 
@@ -26,6 +30,13 @@ walk_design = {'t2_only': ('single', 1.5), 'both': ('joint', 0.5, 1.5)}   # K or
 belief_design = {'end_only': ((1, 1, 0, 1), (3,)), 'twice': ((1, 1, 0, 1), (1, 3))}   # events, query indices
 ```
 Outcome order for beliefs: answer sequences in `itertools.product((1, 0), repeat=k)` order (yes = 1).
+
+```python
+zeno_design = {'J=1': 1, 'J=4': 4, 'J=12': 12}       # number of judgements; outcome [switched, did not switch]
+```
+Real data for the judgement models ship with the package: `quantum_mind.data.zeno_judgements` (Yearsley & Pothos,
+2016, CC0); results in `benchmarks/results/zeno_judgement/`. The projective model is rejected there; the
+partial-collapse model ties the classical commitment model.
 
 ## Quick start
 
@@ -48,4 +59,5 @@ Walk circuits measure a single time point; two-time judgements on hardware need 
 ## References
 
 Busemeyer, Wang and Townsend (2006) *J. Math. Psych.* 50. Kvam, Pleskac, Yu and Busemeyer (2015)
-*PNAS* 112(34). Busemeyer, Kvam and Pleskac (2019) *Scientific Reports* 9.
+*PNAS* 112(34). Busemeyer, Kvam and Pleskac (2019) *Scientific Reports* 9. Yearsley and Pothos (2016) *Proc. R. Soc.
+B* 283, 20160291.

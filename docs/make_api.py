@@ -47,6 +47,7 @@ MODULES = [
     'quantum_mind.data.multiwoz',
     'quantum_mind.data.drapebot',
     'quantum_mind.data.uci_har',
+    'quantum_mind.data.zeno_judgements',
 ]
 
 

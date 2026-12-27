@@ -29,6 +29,25 @@ its successes and failures).
 The design is ``{condition: (events, queries)}``, with ``events`` a tuple of 1/0 and ``queries`` the
 event indices after which the question is asked. The prediction is a distribution over the
 :math:`2^k` answer sequences (yes = 1), in :func:`itertools.product` order with 1 first.
+
+**3. Repeated judgements while evidence accumulates** (the quantum Zeno effect in judgement; Yearsley and
+Pothos, Proc. R. Soc. B 283, 20160291, 2016). A person starts certain of one answer (for example "innocent")
+and reads evidence that would, judged once at the end, move them to the other answer with probability
+:math:`\sin^2\theta`. They are asked for a judgement :math:`J` times at equal spacing, the last at the end.
+
+* :class:`ZenoJudgement`: each judgement projects a qubit, and the evidence rotates it by
+  :math:`\theta / J` between judgements, so a switch happens at each with :math:`q = \sin^2(\theta/J)` and
+  :math:`P(\text{other answer at the end}) = (1 - (1 - 2q)^J) / 2`, which falls towards 0 as :math:`J` grows.
+* :class:`PartialZenoJudgement`: a judgement removes only a fraction :math:`\eta` of the coherence (the
+  Bloch vector's component off the answer axis is multiplied by :math:`1 - \eta`); :math:`\eta = 1` is
+  :class:`ZenoJudgement`, :math:`\eta = 0` makes asking irrelevant (the ablation: final switch probability
+  :math:`\sin^2\theta` for every :math:`J`).
+* :class:`ConstantJudgement`: classical baseline. A Markov chain or a Bayesian update driven by the same
+  evidence, read without disturbance, ends in the same distribution however often it is read.
+* :class:`CommitmentJudgement`: classical rival that also predicts fewer switches with more judgements:
+  each stated answer makes the person less responsive to later evidence (by a factor :math:`1 - \kappa`).
+
+The design is ``{condition: J}``; the prediction is ``[P(other answer), P(initial answer)]`` at the end.
 """
 from __future__ import annotations
 
@@ -472,3 +491,108 @@ def question_effect(model, events, last, intermediate):
         :class:`MarkovBelief` on average; generally non-zero for :class:`OpenSystemBelief`.
     """
     return final_yes(model, events, (intermediate, last)) - final_yes(model, events, (last,))
+
+
+# ------------------------------------------------------------------------------------- repeated judgements
+_ZENO_DESIGN = {'J=%d' % j: j for j in (1, 2, 3, 4, 6, 12)}
+
+
+class ZenoJudgement(Model):
+    """Quantum Zeno model of repeated judgements during evidence accumulation.
+
+    Parameters
+    ----------
+    theta : float
+        Total rotation produced by the evidence, in (0, pi/2); one judgement at the end gives the other answer
+        with probability :math:`\\sin^2\\theta`. The bound keeps the evidence from rotating the belief past the
+        other answer, which would make a single late judgement less likely to switch than an earlier one.
+    """
+    PARAMS = [Param('theta', 'bounded', 0.7, 0.0, np.pi / 2)]
+    name = 'Quantum Zeno judgement'
+
+    def p_switch(self, J):
+        """Probability that the final answer differs from the initial one after ``J`` judgements.
+
+        Parameters
+        ----------
+        J : int
+            Number of judgements, the last at the end of the evidence.
+
+        Returns
+        -------
+        float
+        """
+        q = np.sin(self.theta / J) ** 2
+        return float((1 - (1 - 2 * q) ** J) / 2)
+
+    def predict(self, design=None):
+        """``[P(other answer), P(initial answer)]`` at the end for each condition ``{name: J}``."""
+        design = design or _ZENO_DESIGN
+        return {c: np.array([self.p_switch(J), 1 - self.p_switch(J)]) for c, J in design.items()}
+
+
+class PartialZenoJudgement(ZenoJudgement):
+    """Zeno model with partial collapse: each intermediate judgement keeps a fraction ``1 - eta`` of the coherence.
+
+    Parameters
+    ----------
+    theta : float
+        Total rotation produced by the evidence, in (0, pi/2).
+    eta : float
+        Strength of a judgement as a measurement, in (0, 1); 1 is a projective judgement.
+    """
+    PARAMS = [Param('theta', 'bounded', 0.7, 0.0, np.pi / 2), Param('eta', 'prob', 0.5)]
+    name = 'Quantum Zeno judgement (partial collapse)'
+
+    def p_switch(self, J):
+        a = 2 * self.theta / J                      # Bloch-sphere rotation per block
+        c, s = np.cos(a), np.sin(a)
+        x, z = 0.0, 1.0                             # certain of the initial answer
+        for m in range(J):
+            x, z = c * x + s * z, -s * x + c * z
+            if m < J - 1:                           # intermediate judgement; the last one is the readout
+                x *= 1 - self.eta
+        return float((1 - z) / 2)
+
+
+class ConstantJudgement(ZenoJudgement):
+    """Classical baseline: the final answer does not depend on how often the person was asked.
+
+    Parameters
+    ----------
+    p : float
+        Probability that the final answer differs from the initial one.
+    """
+    PARAMS = [Param('p', 'prob', 0.4)]
+    name = 'Classical (asking does not change the belief)'
+
+    def p_switch(self, J):
+        return float(self.p)
+
+
+class CommitmentJudgement(ZenoJudgement):
+    """Classical rival: each stated answer makes the person less responsive to the evidence that follows.
+
+    A two-state Markov chain over the evidence, cut into :math:`J` equal blocks. Within block :math:`m`
+    (after :math:`m - 1` stated judgements) the evidence moves the belief to the other answer with probability
+    :math:`r (1 - \\kappa)^{m-1}` and back with the same probability; reading the answer does not change it.
+    :math:`\\kappa = 0` is :class:`ConstantJudgement` with :math:`p = r`.
+
+    Parameters
+    ----------
+    r : float
+        Switch probability over all the evidence without commitment, in (0, 0.5).
+    kappa : float
+        Loss of responsiveness per stated answer, in (0, 1).
+    """
+    PARAMS = [Param('r', 'bounded', 0.3, 0.0, 0.5), Param('kappa', 'prob', 0.1)]
+    name = 'Classical commitment'
+
+    def p_switch(self, J):
+        # a block of 1/J of the evidence flips with s such that J blocks without commitment give r overall
+        s = (1 - (1 - 2 * self.r) ** (1.0 / J)) / 2
+        p = 0.0
+        for m in range(J):
+            f = s * (1 - self.kappa) ** m
+            p = p * (1 - f) + (1 - p) * f
+        return float(p)

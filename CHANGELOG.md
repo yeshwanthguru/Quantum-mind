@@ -7,6 +7,11 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Quantum Zeno models of repeated judgements (`ZenoJudgement`, `PartialZenoJudgement`) with classical baselines
+  (`ConstantJudgement`, `CommitmentJudgement`) in the dynamics family, the real data of Yearsley & Pothos (2016)
+  bundled as `quantum_mind.data.zeno_judgements` (CC0, 940 people), and `benchmarks/zeno_judgement_benchmark.py`
+  (issue 22). More judgements did mean fewer switches; the projective Zeno model fits far worse than the classical
+  baseline, and the partial-collapse model ties a classical commitment model of equal size.
 - Real trust ratings from a human-robot collaboration study (`quantum_mind.data.drapebot`, Zenodo 8224067, CC BY 4.0,
   issue 19) and `benchmarks/drapebot_trust_benchmark.py`: no effect of robot speed or task survives correction; the
   file's trust score omits the scale's reverse scoring, and the scale's internal consistency is low. The data have no

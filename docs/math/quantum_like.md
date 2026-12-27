@@ -107,6 +107,27 @@ a failure; a query reads $p$ without changing it.
 The **question effect** is $P(\text{yes at } t \mid \text{asked at } t' < t) - P(\text{yes at } t \mid \text{not asked})$,
 marginalised over the intermediate answer; it is zero for the Markov belief.
 
+## Repeated judgements (quantum Zeno)
+
+A person starts certain of one answer, $\lvert 0\rangle$, and reads evidence that rotates the belief by a total
+angle $\theta \in (0, \pi/2)$. They give $J$ judgements at equal spacing, the last at the end. Between judgements
+the state rotates by $\theta / J$. A projective judgement collapses it, so a switch happens at each judgement with
+$q = \sin^2(\theta/J)$ and, by the two-state Markov chain of answers,
+
+$$
+P_J(\text{other answer at the end}) = \tfrac12\bigl(1 - (1 - 2q)^J\bigr), \qquad
+P_J \approx \tfrac12\bigl(1 - e^{-2\theta^2/J}\bigr) \to 0 \ \ (J \to \infty).
+$$
+
+*Partial collapse* (`PartialZenoJudgement`): on the Bloch circle $(x, z)$, starting at $(0, 1)$, each block rotates
+by $2\theta/J$ and each intermediate judgement multiplies $x$ by $1 - \eta$; the readout gives $P_J = (1 - z_J)/2$.
+$\eta = 1$ is the projective model and $\eta = 0$ gives $\sin^2\theta$ for every $J$.
+
+Baselines. *Constant* (`ConstantJudgement`): a Markov chain or Bayesian update over the same evidence, read
+without disturbance, gives the same final distribution for every $J$. *Commitment* (`CommitmentJudgement`): a
+symmetric two-state chain over $J$ blocks; block $m$ flips with $s_J (1-\kappa)^{m-1}$, where
+$s_J = \tfrac12\bigl(1 - (1 - 2r)^{1/J}\bigr)$ makes $J$ uncommitted blocks give $r$.
+
 ## Bistable perception (quantum Zeno)
 
 The percept is a qubit whose basis states are the two interpretations. Between observations, every

@@ -147,6 +147,18 @@ PAGES['quantum_like'] = ('Quantum-like families',
     mk["Markov switching · gamma renewal"]:::base -.-> d''',
       'MarkovSwitchingModel, GammaRenewalModel', 'Atmanspacher, H., Filk, T., & Römer, H. (2004). Biological Cybernetics, 90, 33-40.',
       '09_bistable_perception'),
+    M('Repeated judgements (quantum Zeno)', ['quantum_mind.families.dynamics.models.ZenoJudgement',
+                                              'quantum_mind.families.dynamics.models.PartialZenoJudgement'],
+      'Evidence rotates a belief qubit by θ/J between J judgements, each of which (fully or partly) collapses it; more '
+      'judgements, fewer switches. Tested on real data (Yearsley & Pothos, 2016): the projective version is rejected and the '
+      'partial-collapse version ties a classical commitment model.',
+      '''flowchart LR
+    s0["belief: initial answer"]:::hum --> R["evidence rotates by θ/J"]:::op --> Q{"judgement"}:::op
+    Q -->|"collapse (strength η)"| R
+    Q -->|last| out["final answer"]:::out
+    mk["constant · commitment (classical)"]:::base -.-> out''',
+      'ConstantJudgement, CommitmentJudgement', 'Yearsley, J. M., & Pothos, E. M. (2016). Zeno\'s paradox in decision-making. '
+      'Proc. R. Soc. B, 283, 20160291.', None),
 ])
 
 # ------------------------------------------------------------------------------------------- belief
@@ -591,6 +603,7 @@ ORIGIN = {
     'Belief dynamics: quantum and Markov walks': ('extended', _ALL),
     'Trust belief (open system)': ('extended', _ALL + '; used for robot hand-over decisions'),
     'Bistable perception (quantum Zeno)': ('extended', _ALL),
+    'Repeated judgements (quantum Zeno)': ('published', None),
     # COBRA belief filter
     'Context-rotated belief filter (COBRA)': ('unique', None),
     'Online belief': ('unique', None),
@@ -688,6 +701,7 @@ CATEGORY = {
     'Belief dynamics: quantum and Markov walks': 'mixed',
     'Trust belief (open system)': 'quantum-like',
     'Bistable perception (quantum Zeno)': 'quantum-like',
+    'Repeated judgements (quantum Zeno)': 'quantum-like',
     # COBRA belief filter
     'Context-rotated belief filter (COBRA)': 'quantum-like',
     'Online belief': 'quantum-like',

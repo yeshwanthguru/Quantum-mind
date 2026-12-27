@@ -1,7 +1,7 @@
 """Published aggregate data used in the examples and tests.
 
-These are the only human data shipped with the package; every value is taken from the source named
-and was checked against secondary reports.
+These, and the per-participant table of :mod:`quantum_mind.data.zeno_judgements` (Yearsley and Pothos, 2016,
+CC0), are the only human data shipped with the package; every value is taken from the source named.
 
 * :data:`CLINTON_GORE`: Gallup poll, 6-7 September 1997 (Moore, 2002; analysed by Wang and Busemeyer,
   2013): "Do you generally think [Bill Clinton / Al Gore] is honest and trustworthy?" Proportion yes:

@@ -17,6 +17,18 @@ available yet. Nothing here is bundled unless its licence allows it and it is sm
 | Known issues | Annotation errors remain in 2.2; the feature vectors used here (4 numbers per turn) throw away most of the text, so absolute accuracies are far below dialogue-state trackers |
 | Citation | Budzianowski, P., et al. (2018). MultiWOZ: A large-scale multi-domain Wizard-of-Oz dataset for task-oriented dialogue modelling. *EMNLP*. Zang, X., et al. (2020). MultiWOZ 2.2: A dialogue dataset with additional annotation corrections and state tracking baselines. *NLP for ConvAI workshop, ACL*. |
 
+## Repeated guilt judgements (Yearsley & Pothos, 2016) — bundled
+
+| | |
+|---|---|
+| What | 940 online participants in two experiments judged a defendant 1, 2, 3, 4, 6 or 12 times (between subjects) while reading 12 pieces of incriminating evidence |
+| Loader | `quantum_mind.data.zeno_judgements.load_zeno_judgements` (bundled table) or with `paths=` from the original spreadsheets (`download_zeno_judgements`, checksums pinned) |
+| Source | Dryad doi:10.5061/dryad.n0k69, mirrored as Zenodo record 5008603 |
+| Licence | CC0 (public domain); a derived table of one row per participant (experiment, number of judgements, final judgement, comprehension check) is bundled |
+| Use here | `benchmarks/zeno_judgement_benchmark.py` (issue 22): quantum Zeno versus classical models |
+| Known issues | The spreadsheets contain per-condition "Averages" rows and blank rows, which the loader skips (the bundled table reproduces those averages exactly). Each participant contributes one final judgement; the intermediate judgements are not used |
+| Citation | Yearsley, J. M., & Pothos, E. M. (2016). Zeno's paradox in decision-making. Proceedings of the Royal Society B, 283, 20160291 |
+
 ## Drapebot trust ratings (human-robot collaboration) — loader available
 
 | | |
@@ -58,5 +70,5 @@ original source, with its licence checked.
 | 18 | Published order-effect aggregates (for example the 70 national surveys of Wang, Solloway, Shiffrin & Busemeyer, 2014) | not available: the supplementary tables are on the publisher's site; needs the files and permission to redistribute the aggregate counts |
 | 19 | Trust-in-automation data with repeated ratings | Drapebot added (above), but it has one rating per task and no order record; a data set with repeated trust ratings over a session is still needed to test the dynamics models |
 | 20 | Public HRI interaction logs | Drapebot motion capture and phase annotations are public (CC BY 4.0, about 19 GB); a loader for them is future work |
-| 22 | Public sequential-judgement data for the cognition core | not found: needs an open data set of repeated judgements with an order manipulation |
+| 22 | Public sequential-judgement data for the cognition core | Yearsley & Pothos (2016) added (above): repeated judgements, but no question-order manipulation; an open order-effect data set is still needed |
 | 23 | Public IMU data | UCI HAR added (above); it is filtered activity data and cannot calibrate sensor noise; a raw static IMU log is still needed |

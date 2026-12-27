@@ -127,6 +127,10 @@ Quantum-like Bayesian networks (see README.md in this folder).
 
 Belief dynamics: Markov, quantum and open-system models (see README.md in this folder).
 
+- **class `CommitmentJudgement(**params)`**: Classical rival: each stated answer makes the person less responsive to the evidence that follows.
+  - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
+- **class `ConstantJudgement(**params)`**: Classical baseline: the final answer does not depend on how often the person was asked.
+  - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
 - `final_yes(model, events, queries)`: P(yes) at the last query, marginalised over the earlier answers.
 - **class `MarkovBelief(**params)`**: Classical baseline: a yes-probability updated by each event.
   - `answer_probs(self, events, queries)`: Probabilities of the answer sequences.
@@ -140,11 +144,16 @@ Belief dynamics: Markov, quantum and open-system models (see README.md in this f
 - **class `OpenSystemWalk(**kw)`**: Quantum walk with Lindblad dephasing.
   - `joint(self, t1, t2)`: Joint distribution of judgements at ``t1`` and ``t2``, with collapse at ``t1``.
   - `state_probs(self, t)`: Distribution over belief states at time ``t`` under Lindblad dynamics.
+- **class `PartialZenoJudgement(**params)`**: Zeno model with partial collapse: each intermediate judgement keeps a fraction ``1 - eta`` of the coherence.
+  - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
 - **class `QuantumWalk(**kw)`**: Quantum walk over N belief states (Busemeyer, Kvam and Pleskac).
   - `U(self, t)`: Unitary :math:`e^{-iHt}`.
   - `joint(self, t1, t2)`: Joint distribution of judgements at ``t1`` and ``t2``, with collapse at ``t1`` (Lüders rule).
   - `state_probs(self, t)`: Distribution over belief states at time ``t`` (Born rule).
 - `question_effect(model, events, last, intermediate)`: Effect of an intermediate question on a later answer.
+- **class `ZenoJudgement(**params)`**: Quantum Zeno model of repeated judgements during evidence accumulation.
+  - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
+  - `predict(self, design=None)`: ``[P(other answer), P(initial answer)]`` at the end for each condition ``{name: J}``.
 
 ## `quantum_mind.families.perception`
 
@@ -851,3 +860,15 @@ Smartphone IMU recordings from the UCI Human Activity Recognition data set (real
 - `HAR_URL` (constant)
 - `load_uci_har(split='train', path=None, cache_dir=None, download=True, verify=True, signals=('total_acc', 'body_acc', 'body_gyro'))`: Raw inertial windows of one split.
 - `SIGNALS` (constant)
+
+## `quantum_mind.data.zeno_judgements`
+
+Repeated guilt judgements from Yearsley and Pothos (2016), "Zeno's paradox in decision making" (real data, CC0).
+
+- `COMPREHENSION_KEY` (constant)
+- `derive_from_xlsx(path, experiment)`: One record per participant from an original spreadsheet.
+- `download_zeno_judgements(cache_dir=None, verify=True)`: Download the two original spreadsheets into the cache and return their paths ``{experiment: path}``.
+- `load_zeno_judgements(paths=None, comprehension_only=False, verify=True)`: Participant records, from the bundled table or from the original spreadsheets.
+- `switch_counts(records, experiment=None)`: ``{'J=<n>': [guilty, innocent]}`` counts, the data format of the judgement models in the dynamics family.
+- `ZENO_CITATION` (constant)
+- `ZENO_FILES` (constant)
