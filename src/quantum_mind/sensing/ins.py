@@ -210,6 +210,6 @@ def navigate(data, fix_period=None, fix_std=0.5, filter_kw=None, seed=0):
         P.append(kf.p.copy())
     err = np.linalg.norm(np.array(P) - data.p, axis=1)
     dq = quat_mul(np.array([data.q[-1][0], *(-data.q[-1][1:])]), kf.q)
-    att = float(np.degrees(2 * np.arccos(min(1.0, abs(dq[0])))))
+    att = float(np.degrees(2 * np.arctan2(np.linalg.norm(dq[1:]), abs(dq[0]))))   # accurate near zero, unlike arccos
     return dict(p=P, err=err, rms=float(np.sqrt(np.mean(err ** 2))), final=float(err[-1]), att_err_deg=att,
                 ba=kf.ba.copy(), bg=kf.bg.copy())

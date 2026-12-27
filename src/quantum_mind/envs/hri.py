@@ -27,8 +27,8 @@ from ..families.dynamics import OpenSystemBelief
 
 try:                                           # Gymnasium is optional
     import gymnasium as _gym
+    from gymnasium import Env as _Base
     from gymnasium import spaces as _spaces
-    _Base = _gym.Env
 except ImportError:                            # pragma: no cover - exercised only without gymnasium
     _gym = None  # type: ignore[assignment]
     _spaces = None  # type: ignore[assignment]
@@ -154,7 +154,7 @@ class ClarificationEnv(_Base):
         A population of answer models (same questions and hypotheses) or a function ``rng -> model``;
         a new person is drawn at every :meth:`reset`.
     """
-    metadata = {'render_modes': []}
+    metadata: dict = {'render_modes': []}
 
     def __init__(self, model=None, ask_cost=0.3, success_reward=1.0, error_cost=5.0, max_questions=6, people=None):
         self.people = people
@@ -245,7 +245,7 @@ class TrustHandoverEnv(_Base):
         A population of trust models (for example from :func:`sample_people`) or a function
         ``rng -> model``; a new person is drawn at every :meth:`reset`.
     """
-    metadata = {'render_modes': []}
+    metadata: dict = {'render_modes': []}
 
     def __init__(self, model=None, n_steps=20, fail_cost=10.0, slow_cost=1.0, ask_cost=0.5, wait_cost=0.3, slow_factor=0.5,
                  people=None):
