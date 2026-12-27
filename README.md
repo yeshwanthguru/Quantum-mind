@@ -518,6 +518,12 @@ and on the [COBRA page](https://yeshwanthguru.github.io/Quantum-mind/docs/user_g
 * Under 1.5x test noise COBRA and its incoherent ablation are better than the Bayes filter (cost about 0.42 against 0.61 at 1000 sequences).
 * Its l1 coherence flags its own errors barely better than chance; belief entropy is far better.
 
+**On real dialogues** (MultiWOZ 2.2, issue 21; [`benchmarks/results/dialogue_intent/`](https://github.com/yeshwanthguru/Quantum-mind/tree/main/benchmarks/results/dialogue_intent)):
+each user turn is reduced to 4 numbers and COBRA predicts the service of the last turn's intent from the last 4 turns.
+COBRA (log loss 1.076) beats the Bayes filter (1.158) and a last-turn model (1.201), so it uses context, but it
+**loses** to logistic regression on the whole sequence (1.047, fewer parameters) and to a 16-unit MLP (0.989); on a
+shuffled-context control it is clearly worse than the last-turn model (1.370 against 1.201). All differences Holm p ≤ 0.001.
+
 
 ## API reference
 

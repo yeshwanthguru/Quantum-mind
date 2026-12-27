@@ -7,6 +7,14 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- MultiWOZ 2.2 loader (`quantum_mind.data.multiwoz`, issue 18-20 groundwork and issue 21): reads a local clone or
+  downloads one split from GitHub at a pinned commit (MIT licence, not bundled), turns user turns into 4-number
+  features (hashed TF-IDF + principal axes fitted on training turns) and builds intent sequences with an optional
+  shuffled-context control. Data cards for this and the requested but unavailable data sets are in
+  `docs/help/data_sources.md`.
+- Real-data COBRA benchmark (`benchmarks/dialogue_intent_benchmark.py`, issue 21): on MultiWOZ 2.2 intent
+  sequences COBRA beats the Bayes filter and a last-turn model but loses to logistic regression on the whole
+  sequence and to a small MLP, and on the shuffled-context control it is worse than the last-turn model.
 - Study protocols (issues 14 and 15) in `docs/help/protocols/`: a trust study and a COBRA study with pre-registered
   hypotheses, control conditions, analysis plans, and consent and ethics-application templates. Sample sizes come from
   `benchmarks/study_power.py` (simulated): the illustrative trust question effect (−0.076) needs about 1,200

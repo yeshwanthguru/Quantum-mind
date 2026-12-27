@@ -44,6 +44,13 @@ CSV schema, validated loader and one command from answers to a Markdown report.
 
 Trust study and COBRA study: hypotheses, controls, simulated sample sizes, consent and ethics templates.
 :::
+
+:::{grid-item-card} {fas}`database` Data sources
+:link: data_sources
+:link-type: doc
+
+Real data sets with loaders and data cards, and the requested ones that are not available yet.
+:::
 ::::
 
 ```{toctree}
@@ -55,4 +62,5 @@ faq
 validation
 pilot_study
 protocols/index
+data_sources
 ```

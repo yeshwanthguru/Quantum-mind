@@ -42,6 +42,7 @@ MODULES = [
     'quantum_mind.circuits',
     'quantum_mind.viz',
     'quantum_mind.data',
+    'quantum_mind.data.multiwoz',
 ]
 
 

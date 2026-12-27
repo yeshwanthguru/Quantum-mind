@@ -97,3 +97,20 @@ what a person still has to do.
 - Final diagnosis = plant fault with the most votes (keeps `test_embodied` friction-diagnosis check above 0.8):
   friction 0.938 (was 0.865), gain loss 0.542 (0.512), push 0.463 (0.500).
 - Still open: the push diagnosis is right in under half the episodes; all simulated, no hardware.
+
+## 7. Data loaders (issues #18, #19, #20, #23) — partial
+
+- Done: `quantum_mind.data.multiwoz` (MultiWOZ 2.2, MIT, pinned commit, cached download or local clone, offline
+  tests with a format fixture), data cards in `docs/help/data_sources.md`.
+- Blocked: published order-effect aggregates (#18), trust-in-automation data (#19), public HRI logs (#20) and UCI IMU
+  data (#23). Their hosts (Zenodo, OSF, figshare, UCI, Hugging Face, publishers) are refused by this environment's
+  network, and no numbers were copied from memory. A person needs to allow those hosts (or download the files) and
+  check each licence; the loader pattern in `multiwoz.py` can then be reused.
+
+## 8. Real-data benchmarks (issues #21, #22) — partial
+
+- #21 done: `benchmarks/dialogue_intent_benchmark.py` on MultiWOZ 2.2 (2,000 training sequences x 3 seeds, 3,000 test
+  sequences). Log loss: MLP 0.989, logistic (flattened, 68 params) 1.047, COBRA (105 params) 1.076, Bayes filter
+  1.158, last-turn logistic 1.201. Control (shuffled context): COBRA 1.370 vs last-turn 1.201. All Holm p ≤ 0.001.
+  Reading: COBRA uses context but does not beat matched-capacity classical models on real dialogues.
+- #22 blocked: no public sequential-judgement data set with order manipulations is reachable from this environment.

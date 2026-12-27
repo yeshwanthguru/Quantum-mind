@@ -765,3 +765,15 @@ Published aggregate data used in the examples and tests.
 
 - `CLINTON_GORE` (constant)
 - `proportions_to_counts(props, n)`: Turn proportions into binary counts.
+
+## `quantum_mind.data.multiwoz`
+
+MultiWOZ 2.2 task-oriented dialogues as intent sequences for belief filters (real data, not bundled).
+
+- `intent_sequences(dialogues, featurizer, services=('restaurant', 'hotel', 'train', 'attraction'), T=4, shuffle_context=False, rng=None)`: Sequences of the last ``T`` user turns and the service of the last turn's active intent.
+- `load_multiwoz(split='train', path=None, cache_dir=None, download=True)`: User turns of one MultiWOZ 2.2 split.
+- `MULTIWOZ_CITATION` (constant)
+- `MULTIWOZ_COMMIT` (constant)
+- **class `TurnFeaturizer(n_features=4, n_hash=2048, seed=0)`**: Hashed bag of words with TF-IDF weights, reduced to ``n_features`` dimensions by an SVD.
+  - `fit(self, texts)`:
+  - `transform(self, texts)`:

@@ -6,6 +6,9 @@ and was checked against secondary reports.
 * :data:`CLINTON_GORE`: Gallup poll, 6-7 September 1997 (Moore, 2002; analysed by Wang and Busemeyer,
   2013): "Do you generally think [Bill Clinton / Al Gore] is honest and trustworthy?" Proportion yes:
   Clinton first 0.50, Gore first 0.68, Clinton second 0.57, Gore second 0.60.
+
+Larger public corpora are not bundled; :mod:`quantum_mind.data.multiwoz` downloads MultiWOZ 2.2 (MIT licence) on
+first use. Data cards: ``docs/help/data_sources.md``.
 """
 import numpy as np
 
