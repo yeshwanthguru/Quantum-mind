@@ -7,6 +7,13 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Real trust ratings from a human-robot collaboration study (`quantum_mind.data.drapebot`, Zenodo 8224067, CC BY 4.0,
+  issue 19) and `benchmarks/drapebot_trust_benchmark.py`: no effect of robot speed or task survives correction; the
+  file's trust score omits the scale's reverse scoring, and the scale's internal consistency is low. The data have no
+  order manipulation or repeated ratings, so the quantum-like models are not fitted to them.
+- UCI HAR smartphone IMU loader with window stitching (`quantum_mind.data.uci_har`, CC BY 4.0, issue 23) and
+  `benchmarks/uci_har_imu_benchmark.py`: resting recordings are dominated by body motion and the data set's filters,
+  so they cannot calibrate the sensor models.
 - Engineering: mypy runs in CI on the whole package (`[tool.mypy]` in pyproject, 0 errors after fixing 23 type
   errors in 8 modules); `tools/check_release.py` fails a release whose tag is not `v` + the pyproject version or whose
   version strings (pyproject, `__version__`, CITATION.cff) disagree, used by the release workflow and in CI.
@@ -14,17 +21,17 @@ optional local-LLM decision layer, a hardware interface with an independent safe
   `HandOver.action` and `Ask.action`, node `interaction_actions_node`, and ROS-free logic tested in
   `tests/test_ros_interaction.py`. Decisions are classical (readiness threshold, expected cost under the human
   models). Not yet built or run on a ROS 2 system.
-- Tabu search and parallel tempering QUBO solvers (`quantum_mind.computing.tabu_search`, `parallel_tempering`) and a
-  scaling study beyond enumeration (`benchmarks/qubo_scaling_benchmark.py`, simulated instances up to 160 variables).
-  Tabu search found the best known plan on every instance; parallel tempering and simulated annealing fell far behind
-  on the penalty encodings (single-flip moves), and QAOA (exact simulation, 12 variables at most) was optimal in 50-60%
-  of allocation and grasp instances against 100% for greedy descent and tabu search.
 - 3D strapdown inertial navigation with a 15-state error-state Kalman filter (`quantum_mind.sensing.ins`) and
   Allan-variance tools (`quantum_mind.sensing.allan`: overlapping Allan deviation and a non-negative least-squares fit
   of quantisation, white noise, bias instability and rate random walk). `benchmarks/ins_eskf_benchmark.py`
   (simulated): with fixes every 1 s the ESKF keeps RMS error at 0.58 m against 346 m free-running; dropping the
   bias states costs 11-66 m; a low-drift accelerometer standing in for a cold-atom device helps by 0.07-0.10 m with
   1-5 s fix gaps and not significantly at 20 s, because gyroscope errors dominate.
+- Tabu search and parallel tempering QUBO solvers (`quantum_mind.computing.tabu_search`, `parallel_tempering`) and a
+  scaling study beyond enumeration (`benchmarks/qubo_scaling_benchmark.py`, simulated instances up to 160 variables).
+  Tabu search found the best known plan on every instance; parallel tempering and simulated annealing fell far behind
+  on the penalty encodings (single-flip moves), and QAOA (exact simulation, 12 variables at most) was optimal in 50-60%
+  of allocation and grasp instances against 100% for greedy descent and tabu search.
 - Dynamixel driver (`quantum_mind.embodied.DynamixelMotor`): one X-series servo over Protocol 2.0 behind
   `MotorHardware`, with `SerialStandIn`, a simulated servo on a fake serial port, for hardware-in-the-loop tests
   without hardware. Not yet run on a real servo.

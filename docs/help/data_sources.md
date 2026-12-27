@@ -17,6 +17,31 @@ available yet. Nothing here is bundled unless its licence allows it and it is sm
 | Known issues | Annotation errors remain in 2.2; the feature vectors used here (4 numbers per turn) throw away most of the text, so absolute accuracies are far below dialogue-state trackers |
 | Citation | Budzianowski, P., et al. (2018). MultiWOZ: A large-scale multi-domain Wizard-of-Oz dataset for task-oriented dialogue modelling. *EMNLP*. Zang, X., et al. (2020). MultiWOZ 2.2: A dialogue dataset with additional annotation corrections and state tracking baselines. *NLP for ConvAI workshop, ACL*. |
 
+## Drapebot trust ratings (human-robot collaboration) — loader available
+
+| | |
+|---|---|
+| What | 20 workers, two collaborative tasks with a large industrial manipulator (transport, draping; counterbalanced), robot speed fast or slow between subjects, the 14-item Trust Perception Scale-HRI after each task |
+| Loader | `quantum_mind.data.drapebot.load_drapebot_trust` (standard-library xlsx reader, no extra dependency) |
+| Source | Zenodo record 8224067, file `trustscores.xlsx`, SHA-256 pinned |
+| Licence | CC BY 4.0 (not bundled; downloaded on first use) |
+| Use here | Classical comparisons in `benchmarks/drapebot_trust_benchmark.py` (issue 19) |
+| Known issues | Task order is not recorded; one rating per task; no binary answers, so the question-order, QQ and trust-dynamics models cannot be tested. The file's TrustScore is the plain item mean, without the reverse scoring of the three negative items that the scale specifies (both are reported). Cronbach's alpha is low (0.52 raw, 0.60 reverse-scored) and "Reliable" correlates negatively with the other items, which should be checked with the authors |
+| Also available | 60 Hz full-body motion capture of every trial (about 19 GB) and phase annotations, not loaded here (issue 20) |
+| Citation | Rehm, M., & Hald, K. (2023). Benchmark movement data set for trust assessment in human robot collaboration [Data set]. Zenodo. https://doi.org/10.5281/zenodo.8224067 |
+
+## UCI HAR smartphone IMU — loader available
+
+| | |
+|---|---|
+| What | 30 people with a waist-worn smartphone (accelerometer and gyroscope, 50 Hz) walking, climbing stairs, sitting, standing and lying |
+| Loader | `quantum_mind.data.uci_har.load_uci_har` and `continuous_segments` (stitches the 50%-overlapping windows back into continuous recordings after checking the overlaps) |
+| Source | UCI Machine Learning Repository, data set 240, archive SHA-256 pinned |
+| Licence | CC BY 4.0 (not bundled: 61 MB) |
+| Use here | `benchmarks/uci_har_imu_benchmark.py` (issue 23): Allan deviation of resting recordings |
+| Known issues | The signals were median- and low-pass-filtered before publication and people move while lying, so the Allan deviation rises with tau and sits 7 to about 300 times above a MEMS noise line: the data cannot calibrate the sensor models |
+| Citation | Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., & Parra, X. (2013). Human Activity Recognition Using Smartphones [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C54S4K |
+
 ## Clinton-Gore question order (published aggregate) — bundled
 
 `quantum_mind.data.CLINTON_GORE`: four proportions from a 1997 Gallup poll (Moore, 2002), as analysed by Wang and
@@ -24,14 +49,14 @@ Busemeyer (2013). Published aggregate numbers; no individual answers.
 
 ## Requested but not available yet
 
-These need hosts that the environment used for development could not reach (Zenodo, OSF, figshare, UCI,
-Hugging Face) or a data-use agreement. No numbers were copied from memory: a data set is added only from its
+Hosts for Zenodo, UCI, figshare and Hugging Face became reachable during the work; OSF still refuses automated requests
+(HTTP 403) and publisher supplements are not reachable. No numbers were copied from memory: a data set is added only from its
 original source, with its licence checked.
 
-| Issue | Data | What is needed |
+| Issue | Data | Status and what is needed |
 |---|---|---|
-| 18 | Published order-effect aggregates (for example the 70 national surveys of Wang, Solloway, Shiffrin & Busemeyer, 2014) | the supplementary tables from the publisher or the authors, and permission to redistribute the aggregate counts |
-| 19 | Trust-in-automation data sets with repeated trust ratings | a public data set with a licence that allows reuse (many are shared on OSF on request) |
-| 20 | Public HRI interaction logs | a corpus with consent for redistribution; most HRI logs are available only under data-use agreements |
-| 22 | Public sequential-judgement data for the cognition core | an open data set of repeated judgements with order manipulations |
-| 23 | Public IMU data (for example the UCI human-activity smartphone recordings, CC BY 4.0) | network access to the UCI repository; then a loader in the style of `multiwoz.py` |
+| 18 | Published order-effect aggregates (for example the 70 national surveys of Wang, Solloway, Shiffrin & Busemeyer, 2014) | not available: the supplementary tables are on the publisher's site; needs the files and permission to redistribute the aggregate counts |
+| 19 | Trust-in-automation data with repeated ratings | Drapebot added (above), but it has one rating per task and no order record; a data set with repeated trust ratings over a session is still needed to test the dynamics models |
+| 20 | Public HRI interaction logs | Drapebot motion capture and phase annotations are public (CC BY 4.0, about 19 GB); a loader for them is future work |
+| 22 | Public sequential-judgement data for the cognition core | not found: needs an open data set of repeated judgements with an order manipulation |
+| 23 | Public IMU data | UCI HAR added (above); it is filtered activity data and cannot calibrate sensor noise; a raw static IMU log is still needed |

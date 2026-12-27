@@ -98,14 +98,23 @@ what a person still has to do.
   friction 0.938 (was 0.865), gain loss 0.542 (0.512), push 0.463 (0.500).
 - Still open: the push diagnosis is right in under half the episodes; all simulated, no hardware.
 
-## 7. Data loaders (issues #18, #19, #20, #23) — partial
+## 7. Data loaders (issues #18, #19, #20, #23) — partial (second pass after the data hosts were opened)
 
-- Done: `quantum_mind.data.multiwoz` (MultiWOZ 2.2, MIT, pinned commit, cached download or local clone, offline
-  tests with a format fixture), data cards in `docs/help/data_sources.md`.
-- Blocked: published order-effect aggregates (#18), trust-in-automation data (#19), public HRI logs (#20) and UCI IMU
-  data (#23). Their hosts (Zenodo, OSF, figshare, UCI, Hugging Face, publishers) are refused by this environment's
-  network, and no numbers were copied from memory. A person needs to allow those hosts (or download the files) and
-  check each licence; the loader pattern in `multiwoz.py` can then be reused.
+- Done: `quantum_mind.data.multiwoz` (MultiWOZ 2.2, MIT). Data cards in `docs/help/data_sources.md`.
+- Done (#19): `quantum_mind.data.drapebot` (Zenodo 8224067, CC BY 4.0, checksum pinned, stdlib xlsx reader).
+  `benchmarks/drapebot_trust_benchmark.py`: fast − slow robot −0.077 (file score, exact p = 0.048, Holm 0.19) and
+  −0.057 (reverse-scored, p = 0.19); task difference −0.005 / −0.017 (n.s.). Finding: the file's TrustScore is the plain
+  item mean with no reverse scoring (differences up to 0.21); Cronbach's alpha 0.52 / 0.60; "Reliable" item-rest
+  r = −0.49. No order record, one rating per task, no binary answers: the quantum-like models cannot be tested here.
+- Done (#23): `quantum_mind.data.uci_har` (UCI 240, CC BY 4.0, checksum pinned) with overlap-checked window stitching
+  (95% of same-activity neighbours stitch). `benchmarks/uci_har_imu_benchmark.py`: 120 resting recordings, 2,642 s;
+  Allan deviation rises with tau (slope +0.22 acc, +0.34 gyro), 7–288× the MEMS white-noise line: unusable for noise
+  calibration (filtered data, body motion).
+- Still open: #18 (publisher supplements not reachable; OSF returns 403), #20 (Drapebot motion capture is public but
+  about 19 GB; loader not written), repeated-rating trust data for the dynamics models.
+- Tests: `tests/test_multiwoz.py`, `tests/test_real_data_loaders.py` (offline fixtures in the published formats).
+- For a person: obtain the order-effect supplements with redistribution permission; ask the Drapebot authors about the
+  scoring and the negative item correlations; record a raw static IMU log for Allan calibration.
 
 ## 8. Real-data benchmarks (issues #21, #22) — partial
 
@@ -127,17 +136,6 @@ what a person still has to do.
 - For a person: run on a real X-series servo with an IMU on the horn, check control-table addresses for the model,
   wire a physical e-stop (power cut) and a GPIO input for `estop`.
 
-## 12. Sensing: 3D strapdown INS, error-state Kalman filter, Allan variance — done (simulated)
-
-- `quantum_mind.sensing.ins`: quaternion strapdown, `simulate_imu` (simulated trajectories with biases, bias walks,
-  noise), 15-state `ErrorStateKF` (Joseph-form position updates, error injection), `navigate`.
-- `quantum_mind.sensing.allan`: overlapping Allan deviation and NNLS fit of Q, N, B, K; `simulate_imu_noise`.
-- `benchmarks/ins_eskf_benchmark.py` (10 simulated 60 s trajectories): free strapdown 346 m RMS; ESKF with 1 s fixes
-  0.58 m, 5 s 1.49 m, 20 s 19.4 m; no-bias-state ablation 11.4 / 24.9 / 85.3 m (Holm p = 0.015 each). Low-drift
-  accelerometer stand-in: −0.07 m (1 s) and −0.10 m (5 s), Holm p = 0.015; +0.69 m at 20 s, p = 0.71 (gyro errors
-  dominate). Atlas entry, math sections in `docs/math/sensing.md`, tests `tests/test_ins_allan.py` (4).
-- For a person: validate on a real IMU log (for example a public data set once its host is reachable).
-
 ## 11. QAOA beyond enumeration — done (simulated instances)
 
 - `quantum_mind.computing.tabu_search` and `parallel_tempering` (classical baselines), tests in `tests/test_computing.py`.
@@ -148,6 +146,17 @@ what a person still has to do.
   vs 100% for greedy and tabu. Tabu vs PT paired test Holm p = 0.03 at every size above 12 variables except scheduling 10.
 - Caveat: above 20 variables the reference is the best plan any solver found (no exact optimum).
 - PT finding: single-flip PT cannot swap selections across exactly-k penalty barriers (documented in its docstring).
+
+## 12. Sensing: 3D strapdown INS, error-state Kalman filter, Allan variance — done (simulated)
+
+- `quantum_mind.sensing.ins`: quaternion strapdown, `simulate_imu` (simulated trajectories with biases, bias walks,
+  noise), 15-state `ErrorStateKF` (Joseph-form position updates, error injection), `navigate`.
+- `quantum_mind.sensing.allan`: overlapping Allan deviation and NNLS fit of Q, N, B, K; `simulate_imu_noise`.
+- `benchmarks/ins_eskf_benchmark.py` (10 simulated 60 s trajectories): free strapdown 346 m RMS; ESKF with 1 s fixes
+  0.58 m, 5 s 1.49 m, 20 s 19.4 m; no-bias-state ablation 11.4 / 24.9 / 85.3 m (Holm p = 0.015 each). Low-drift
+  accelerometer stand-in: −0.07 m (1 s) and −0.10 m (5 s), Holm p = 0.015; +0.69 m at 20 s, p = 0.71 (gyro errors
+  dominate). Atlas entry, math sections in `docs/math/sensing.md`, tests `tests/test_ins_allan.py` (4).
+- For a person: validate on a real IMU log (for example a public data set once its host is reachable).
 
 ## 13. Engineering — partial
 

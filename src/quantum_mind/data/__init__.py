@@ -7,8 +7,9 @@ and was checked against secondary reports.
   2013): "Do you generally think [Bill Clinton / Al Gore] is honest and trustworthy?" Proportion yes:
   Clinton first 0.50, Gore first 0.68, Clinton second 0.57, Gore second 0.60.
 
-Larger public corpora are not bundled; :mod:`quantum_mind.data.multiwoz` downloads MultiWOZ 2.2 (MIT licence) on
-first use. Data cards: ``docs/help/data_sources.md``.
+Larger public corpora are not bundled; :mod:`quantum_mind.data.multiwoz` (MultiWOZ 2.2, MIT),
+:mod:`quantum_mind.data.drapebot` (Drapebot trust ratings, CC BY 4.0) and :mod:`quantum_mind.data.uci_har` (UCI HAR
+smartphone IMU, CC BY 4.0) download on first use. Data cards: ``docs/help/data_sources.md``.
 """
 import numpy as np
 

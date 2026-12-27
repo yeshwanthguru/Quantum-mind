@@ -1,0 +1,54 @@
+{
+ "data": {
+  "source": "Rehm, M., & Hald, K. (2023). Benchmark movement data set for trust assessment in human robot collaboration [Data set]. Zenodo. https://doi.org/10.5281/zenodo.8224067 (CC BY 4.0)",
+  "records": 40,
+  "people": 20
+ },
+ "scorings": {
+  "score": {
+   "fast_mean": 0.515,
+   "slow_mean": 0.5917857142857142,
+   "fast_minus_slow": -0.07678571428571423,
+   "p_speed": 0.04836649418692762,
+   "transport_mean": 0.5560714285714284,
+   "draping_mean": 0.5507142857142858,
+   "draping_minus_transport": -0.005357142857142691,
+   "p_task": 0.6446609497070312,
+   "holm_p_speed": 0.1934659767477105,
+   "holm_p_task": 0.6446609497070312
+  },
+  "score_reverse_scored": {
+   "fast_mean": 0.5914285714285714,
+   "slow_mean": 0.6482142857142856,
+   "fast_minus_slow": -0.05678571428571422,
+   "p_speed": 0.1866786464309684,
+   "transport_mean": 0.6282142857142856,
+   "draping_mean": 0.6114285714285714,
+   "draping_minus_transport": -0.0167857142857143,
+   "p_task": 0.14238739013671875,
+   "holm_p_speed": 0.42716217041015625,
+   "holm_p_task": 0.42716217041015625
+  }
+ },
+ "scale": {
+  "alpha_plain": 0.5245358279806952,
+  "alpha_reverse_scored": 0.6020518835495714,
+  "item_rest_correlation_reverse_scored": {
+   "Function successfully": 0.2322242413613402,
+   "Act consistently": 0.07104004616785654,
+   "Communicate with people": 0.5593717304408118,
+   "Provide feedback": 0.7138853295751918,
+   "Malfunction": 0.06052586463025204,
+   "Follow directions": 0.21971365308923516,
+   "Meet the needs of the mission": -0.2117444665697342,
+   "Perform exactly as instructed": 0.3066610053581698,
+   "Have errors": 0.17758343289084777,
+   "Provide appropriate information": 0.5909103628888649,
+   "Unresponsive": 0.05686191199451741,
+   "Dependable": 0.2681914683125088,
+   "Reliable": -0.48549532135460166,
+   "Predictable": 0.20801382198042126
+  },
+  "max_abs_file_score_minus_reverse_scored": 0.21428571428571475
+ }
+}

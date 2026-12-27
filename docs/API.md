@@ -826,3 +826,28 @@ MultiWOZ 2.2 task-oriented dialogues as intent sequences for belief filters (rea
 - **class `TurnFeaturizer(n_features=4, n_hash=2048, seed=0)`**: Hashed bag of words with TF-IDF weights, reduced to ``n_features`` dimensions by an SVD.
   - `fit(self, texts)`:
   - `transform(self, texts)`:
+
+## `quantum_mind.data.drapebot`
+
+Trust ratings from the Drapebot human-robot collaboration study (real data, CC BY 4.0, not bundled).
+
+- `DRAPEBOT_CITATION` (constant)
+- `DRAPEBOT_SHA256` (constant)
+- `DRAPEBOT_URL` (constant)
+- `load_drapebot_trust(path=None, cache_dir=None, download=True, verify=True)`: Per-person, per-task trust ratings.
+- `read_xlsx(path, sheet=1)`: Rows of one worksheet of an .xlsx file as lists of strings (``None`` for empty cells), standard library only.
+- `reverse_scored(items)`: Scale total with :data:`REVERSED_ITEMS` reversed (``1 - x``), the scoring of Schaefer (2016).
+- `REVERSED_ITEMS` (constant)
+- `TPS_ITEMS` (constant)
+
+## `quantum_mind.data.uci_har`
+
+Smartphone IMU recordings from the UCI Human Activity Recognition data set (real data, CC BY 4.0, not bundled).
+
+- `ACTIVITIES` (constant)
+- `continuous_segments(data, activity, signal='body_gyro', min_windows=2, atol=1e-06)`: Stitch 50%-overlapping windows of one person and activity into continuous recordings.
+- `HAR_CITATION` (constant)
+- `HAR_SHA256` (constant)
+- `HAR_URL` (constant)
+- `load_uci_har(split='train', path=None, cache_dir=None, download=True, verify=True, signals=('total_acc', 'body_acc', 'body_gyro'))`: Raw inertial windows of one split.
+- `SIGNALS` (constant)
