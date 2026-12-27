@@ -77,17 +77,19 @@ Closed loop, simulated, one fault at 1.5 s of a 4 s two-leg move, 5 seeds x 80 e
 | none | 1.00 | 1.00 | 1.00 |
 | encoder dropout | 0.58 | 0.44 | 0.85 |
 | encoder offset | 0.00 | 0.00 | 0.86 |
-| actuator gain loss | 0.77 | 0.77 | 0.85 |
+| actuator gain loss | 0.77 | 0.77 | 0.91 |
 | friction increase | 0.77 | 0.68 | 0.99 |
-| external push | 0.00 | 0.00 | 0.52 |
+| external push | 0.00 | 0.00 | 0.77 |
 
 What this does not show, stated plainly:
 
-* **Pushes are still the weak case:** the diagnosis is right in about half of the episodes (a push against the motion looks like friction until the
-  joint stops) and success is 0.52.
+* **Pushes are still the weakest case:** the diagnosis is right in only about half of the episodes (a push against the motion looks like friction
+  until the joint stops). Success rose from 0.52 to 0.77 because healing no longer uses the plant of the single diagnosed fault but a joint fit
+  of gain, friction and push, so a wrong label still compensates the right disturbance (`MotorAgent(joint_heal=False)` is the earlier version;
+  false alarms on a healthy motor are unchanged at 0.3%).
 * **Gain loss is diagnosed in about half of the episodes** (the plain controller tolerates much of it anyway).
 * **The quantum accelerometer adds little inside the agent:** the agent without it scores 0.81 and 0.83 on encoder dropout and offset against 0.85 and
-  0.86 with it, and 0.55 against 0.52 on pushes (not retuned for that case).
+  0.86 with it, and 0.77 against 0.77 on pushes.
 * A first version of the agent raised false alarms on 4% of healthy episodes and cost 4 points of success there; the encoder check now needs three
   consecutive jumps with an acceleration-dependent threshold (0.3% false alarms). The thresholds were tuned on separate seeds but on this fault family.
 * The agent knows the nominal plant, handles five fault kinds one at a time, and its thresholds were tuned on this fault family. Nothing here was run on hardware.

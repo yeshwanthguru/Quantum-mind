@@ -11,7 +11,8 @@ Not a language-model agent: a supervisory loop with four jobs, run every control
 3. **Diagnose**: an estimate that leaves the nominal band for several steps names the fault: actuator gain loss, friction increase,
    external push, encoder jump, encoder lost, or an unrecoverable actuator.
 4. **Heal**: encoder faults mask the encoder and fall back on the accelerometers; plant faults re-linearise the command with the
-   fitted plant (``u = (a_des + damping*omega + coulomb*tanh - push) / gain``); an unrecoverable actuator ends in a safe stop.
+   fitted plant (``u = (a_des + damping*omega + coulomb*tanh - push) / gain``), taken from a joint fit of gain, friction and push so
+   that a confusable diagnosis still compensates the right disturbance; an unrecoverable actuator ends in a safe stop.
 
 Only faults of those five kinds are handled. The agent knows the nominal plant (it is the controller's design model), which is the
 classical assumption for fault detection; whether that holds on a real drive is a question for hardware.
@@ -26,10 +27,17 @@ NOMINAL = np.array([8.0, 2.0, 0.3, 0.0])        # gain, damping, Coulomb frictio
 
 
 class MotorAgent:
-    """Monitor, diagnose and heal one motor. ``heal=False`` only monitors; ``quantum=False`` leaves the quantum accelerometer out."""
+    """Monitor, diagnose and heal one motor. ``heal=False`` only monitors; ``quantum=False`` leaves the quantum accelerometer out.
 
-    def __init__(self, heal=True, quantum=True, dt=0.05, stroke=0.2, window=16, persist=3):
+    ``joint_heal=True`` (default) compensates with the joint ridge fit of gain, Coulomb friction and push whenever any plant fault
+    is flagged, instead of the plant of the single diagnosed fault: during a one-directional move a push, extra friction and gain
+    loss look alike, so a wrong single-fault label left a steady-state error.
+    """
+
+    def __init__(self, heal=True, quantum=True, dt=0.05, stroke=0.2, window=16, persist=3, joint_heal=True):
         self.heal, self.dt, self.s, self.W, self.persist = heal, dt, stroke, window, persist
+        self.joint_heal = joint_heal
+        self.heal_push_sd = 1.0
         self.mode = 'kalman + MEMS + quantum' if quantum else 'kalman + MEMS'
         self.quantum = quantum
         self.est = JointEstimator(self.mode, dt=dt, stroke=stroke)
@@ -44,6 +52,7 @@ class MotorAgent:
         self.t, self.enc_ok, self.bad_enc, self.none_enc, self.agree = 0.0, True, 0, 0, 0
         self.flags, self.counts, self.events, self.safe_stop, self.dead = set(), {}, [], False, 0
         self.label = None                                              # latest plant diagnosis; it can be revised as more data arrive
+        self.votes = {}                                                # steps on which each plant fault was the best explanation
         self.theta_hat, self.omega_hat = z0, 0.0
 
     # ---- monitor ------------------------------------------------------------------------------------------------------
@@ -121,14 +130,14 @@ class MotorAgent:
             out['friction_increase'] = (np.array([g0, b0, c, 0.0]), float(((r + c * th) ** 2).sum()))
         return out
 
-    def _joint(self):
+    def _joint(self, push_sd=1.0):
         """Ridge fit of gain, Coulomb friction and push together, used to tell apart faults whose single-fault fits are close."""
         y, u, w = (np.array(c) for c in zip(*self.buf))
         g0, b0, c0, _ = self.ref
         th = np.tanh(w / 0.02)
         Phi = np.stack([u, -th, np.ones_like(u)], axis=1)
         r = y + b0 * w
-        prior, lam = np.array([g0, c0, 0.0]), np.diag([1 / 3.0 ** 2, 1 / 0.7 ** 2, 1 / 1.0 ** 2])
+        prior, lam = np.array([g0, c0, 0.0]), np.diag([1 / 3.0 ** 2, 1 / 0.7 ** 2, 1 / push_sd ** 2])
         sol = np.linalg.solve(Phi.T @ Phi / 0.05 ** 2 + lam, Phi.T @ r / 0.05 ** 2 + lam @ prior)
         dev = {'actuator_degraded': (g0 - sol[0]) / (0.35 * g0), 'friction_increase': (sol[1] - c0) / 0.7,
                'external_push': abs(sol[2]) / 1.5}
@@ -158,6 +167,8 @@ class MotorAgent:
         if best != 'none' and self.counts[best] >= self.persist:
             self._log(best)
             self.label, self.plant = best, plant
+        if best != 'none' and self.label is not None:
+            self.votes[best] = self.votes.get(best, 0) + 1
         self.dead = self.dead + 1 if (best == 'actuator_degraded' and plant[0] < 1.2) else 0
         if self.dead >= 25:                                  # a transient mis-fit must not end in a latched safe stop
             self._log('actuator_unrecoverable')
@@ -172,7 +183,7 @@ class MotorAgent:
             return 0.0
         if not ({'actuator_degraded', 'friction_increase', 'external_push'} & self.flags):
             return u_pd
-        g, b, c, d = self.plant
+        g, b, c, d = self._joint(self.heal_push_sd)[1] if self.joint_heal and len(self.buf) >= self.W // 2 else self.plant
         w = self.omega_hat
         a_des = self.ref[0] * u_pd - self.ref[1] * w - self.ref[2] * np.tanh(w / 0.02)    # what the healthy loop would have done
         return float(np.clip((a_des + b * w + c * np.tanh(w / 0.02) - d) / max(g, 1.5), -1.0, 1.0))
@@ -181,7 +192,11 @@ class MotorAgent:
     def final_diagnosis(self):
         """The fault the agent believes at the end: the encoder fault if one was found, else the latest plant diagnosis."""
         enc = [f for f in ('encoder_lost', 'encoder_jump') if f in self.flags]
-        return enc[0] if enc else self.label
+        if enc:
+            return enc[0]
+        if self.joint_heal and self.votes:                             # healing changes the motion, so the latest fit can drift:
+            return max(self.votes, key=self.votes.get)                 # report the fault that explained the most steps
+        return self.label
 
     @property
     def diagnosis(self):
@@ -193,7 +208,8 @@ def run_fault_episode(act, rng, faults=(), policy='agent', steps=80, switch_at=3
 
     ``act(target, theta, omega)`` is the controller (for example ``TinyVLA.act``). ``policy`` is ``'encoder'`` (raw encoder, no agent),
     ``'kalman'`` (Kalman state estimate, no agent), ``'model'`` (Kalman with the nominal motor model, no agent), ``'monitor'`` (agent
-    that only monitors), ``'agent no quantum'`` or ``'agent'``.
+    that only monitors), ``'agent no quantum'``, ``'agent single-fault heal'`` (heals with the plant of the diagnosed fault only, the
+    earlier behaviour) or ``'agent'``.
     """
     from .state import SensedMotor
     sm = SensedMotor(faults=faults)
@@ -204,7 +220,8 @@ def run_fault_episode(act, rng, faults=(), policy='agent', steps=80, switch_at=3
         agent, est = None, JointEstimator(modes[policy])
         est.reset(z0)
     else:
-        agent = MotorAgent(heal=policy != 'monitor', quantum=policy != 'agent no quantum')
+        agent = MotorAgent(heal=policy != 'monitor', quantum=policy != 'agent no quantum',
+                           joint_heal=policy != 'agent single-fault heal')
         agent.reset(z0)
     th, om, u, peak = z0, 0.0, 0.0, 0.0
     for k in range(steps):

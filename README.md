@@ -403,7 +403,7 @@ What the benchmarks say (all simulated; see `src/quantum_mind/embodied/README.md
 * **Grounding and asking:** 0.96 success on unambiguous instructions; on ambiguous ones acting blindly gives 0.04 and the conformal ask gate 0.90 with a question in 32% of episodes.
 * **Belief slot:** the quantum slot wins only against a person built to be non-commuting; against classical context noise the classical context weights are better.
 * **State slot:** with the plant as modelled, the classical motor-model Kalman filter wins (0.96 against 0.43); under an unmodelled push the quantum-accelerometer fusion wins (0.43 against 0.14).
-* **Motor agent:** `MotorAgent` monitors the joint, diagnoses encoder, friction, gain and push faults and heals them (estimator fallback, command re-linearisation, safe stop). In simulation it lifts success from 0 to 0.86 on an encoder offset and from 0.77 to 0.99 on a friction increase, with 0.3% false alarms on a healthy motor, but it is still weak on external pushes (0.52, diagnosis right about half the time).
+* **Motor agent:** `MotorAgent` monitors the joint, diagnoses encoder, friction, gain and push faults and heals them (estimator fallback, command re-linearisation, safe stop). In simulation it lifts success from 0 to 0.86 on an encoder offset and from 0.77 to 0.99 on a friction increase, with 0.3% false alarms on a healthy motor, and from 0 to 0.77 on an external push (healing with a joint fit of gain, friction and push; the diagnosis itself is right only about half the time).
 * Asking for help with conformal prediction has prior art in LLM planning (KnowNo, Ren et al., 2023); the grounding and behaviour cloning here are standard. The open step is data from real people and a real joint.
 
 ## The quantum-cognition core

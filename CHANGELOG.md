@@ -85,6 +85,16 @@ optional local-LLM decision layer, a hardware interface with an independent safe
   and soft-limit clamps, a latched stop, torque cut on any exception). Nothing has run on real hardware.
 - `docs/API.md` and the Sphinx API pages cover every subpackage, including `embodied` and `evaluation`; the README has an API section.
 
+### Changed
+
+- The motor agent's self-healing now compensates with a joint ridge fit of gain, Coulomb friction and push whenever a
+  plant fault is flagged, instead of the plant of the single diagnosed fault. External-push success rose from 0.52 to
+  0.77 and actuator-gain-loss success from 0.85 to 0.91 (simulation, 5 seeds x 80 episodes, p = 0.0002 against the
+  earlier version); false alarms on a healthy motor are unchanged at 0.3%. The final diagnosis is now the plant fault that explained
+  the most steps (healing changes the motion, so the latest fit can drift): right for friction in 0.94 of episodes
+  (was 0.87), gain loss 0.54 (0.51), push 0.46 (0.50). `MotorAgent(joint_heal=False)` keeps the earlier behaviour, and the benchmark
+  reports it as an ablation.
+
 ### Fixed
 
 - The motor agent's false alarms on a healthy motor fell from 4.3% to 0.3% and push success rose from 0.35 to 0.52 (three consecutive jumps with an

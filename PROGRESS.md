@@ -84,3 +84,16 @@ what a person still has to do.
   1,000 episodes; no gain on the control.
 - For a person: ethics approval, recruitment, a robot or video set-up, and pilot estimates of the real effect sizes
   before pre-registration.
+
+## 9. Motor agent push recovery — done
+
+- Diagnosis: push episodes were labelled friction (25%) or gain loss (18%) and then healed with the wrong single-fault
+  plant, leaving a steady-state error. A change-point push fit did not help (reverted).
+- Change: `MotorAgent.control` heals with the joint ridge fit of gain, friction and push (`joint_heal=True`, default).
+  Ablation policy "agent, single-fault heal (earlier version)" added to `benchmarks/motor_agent_benchmark.py`.
+- Re-run (5 seeds x 80 episodes, simulation): push 0.515 → 0.772; gain loss 0.853 → 0.910; friction 0.993 (lower
+  error); encoder faults unchanged; healthy motor 0.998, false alarms 0.003 (unchanged). Paired sign-flip p = 0.0002
+  against the earlier version on push and gain loss.
+- Final diagnosis = plant fault with the most votes (keeps `test_embodied` friction-diagnosis check above 0.8):
+  friction 0.938 (was 0.865), gain loss 0.542 (0.512), push 0.463 (0.500).
+- Still open: the push diagnosis is right in under half the episodes; all simulated, no hardware.

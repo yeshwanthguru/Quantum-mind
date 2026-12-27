@@ -3,7 +3,8 @@
 A two-leg move (go to A, then at 1.5 s to B; the score is taken at B after 4 s) with one fault injected at 1.5 s: encoder dropout,
 encoder offset (+0.25), actuator gain loss (x0.25), friction increase (Coulomb x6), or an external push (+4 workspace units/s^2; the joint's
 own maximum acceleration is 8). The controller is the trained TinyVLA action head. Policies: raw encoder; Kalman state estimate (no agent);
-Kalman with the nominal motor model (no agent); the agent in monitor-only mode; the agent without the quantum accelerometer; the full agent.
+Kalman with the nominal motor model (no agent); the agent in monitor-only mode; the agent without the quantum accelerometer; the agent
+that heals with the single diagnosed fault's plant (the earlier version); the full agent (heals with a joint fit of gain, friction and push).
 Sensor values are the library's illustrative models. The agent's thresholds were set on separate random seeds, but with the same fault sizes, so they are tuned to this family of faults. Paired sign-flip tests on final error.
 """
 from __future__ import annotations
@@ -25,9 +26,10 @@ FAULTS = {'none': [], 'encoder dropout': [dict(kind='encoder_dropout', t=T_FAULT
           'external push': [dict(kind='push', t=T_FAULT, mag=4.0)]}
 TRUTH = {'encoder dropout': 'encoder_lost', 'encoder offset': 'encoder_jump', 'actuator gain loss': 'actuator_degraded',
          'friction increase': 'friction_increase', 'external push': 'external_push'}
-POLICIES = ('encoder', 'kalman', 'model', 'monitor', 'agent no quantum', 'agent')
+POLICIES = ('encoder', 'kalman', 'model', 'monitor', 'agent no quantum', 'agent single-fault heal', 'agent')
 LABEL = {'encoder': 'raw encoder', 'kalman': 'Kalman (no agent)', 'model': 'Kalman + motor model (no agent)',
-         'monitor': 'agent, monitor only', 'agent no quantum': 'agent, no quantum accelerometer', 'agent': 'agent (monitor + self-heal)'}
+         'monitor': 'agent, monitor only', 'agent no quantum': 'agent, no quantum accelerometer',
+         'agent single-fault heal': 'agent, single-fault heal (earlier version)', 'agent': 'agent (monitor + self-heal)'}
 
 
 def sign_flip_p(diff, n_perm=4000, seed=0):

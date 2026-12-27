@@ -521,7 +521,7 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
 - `make_dataset(n_scenes, seed, n_cells=16)`: Scenes plus, for each, one random motor state and the demonstrator's command.
 - **class `Mode`**: Operating mode of the robot, the states of the supervisor's state machine.
 - `MODES` (constant)
-- **class `MotorAgent(heal=True, quantum=True, dt=0.05, stroke=0.2, window=16, persist=3)`**: Monitor, diagnose and heal one motor. ``heal=False`` only monitors; ``quantum=False`` leaves the quantum accelerometer out.
+- **class `MotorAgent(heal=True, quantum=True, dt=0.05, stroke=0.2, window=16, persist=3, joint_heal=True)`**: Monitor, diagnose and heal one motor. ``heal=False`` only monitors; ``quantum=False`` leaves the quantum accelerometer out.
   - `control(self, u_pd)`: Turn the controller's command into the one sent to the motor (identity unless healing and a plant fault is diagnosed).
   - `reset(self, z0)`:
   - `step(self, meas, u)`: Feed one set of measurements (and the command that produced them). Returns the state estimate ``(theta, omega)``.
