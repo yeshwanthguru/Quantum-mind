@@ -7,6 +7,12 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Study protocols (issues 14 and 15) in `docs/help/protocols/`: a trust study and a COBRA study with pre-registered
+  hypotheses, control conditions, analysis plans, and consent and ethics-application templates. Sample sizes come from
+  `benchmarks/study_power.py` (simulated): the illustrative trust question effect (−0.076) needs about 1,200
+  participants for 80% power (40 give 8%), and with 300 participants or fewer BIC picks the quantum-like order model
+  in most simulated studies even when the Bayesian model generated the answers. The validation page now says that 40
+  participants are a feasibility pilot only.
 - Wizard-of-Oz operator console for the pilot study (`quantum_mind.study.console`, issue 17):
   `quantum-mind-pilot console` serves a local page (127.0.0.1 only) that suggests balanced conditions, steps the
   operator through the six hand-overs of `TRUST_PROTOCOL` (with the outcome to stage), the trust questions and the

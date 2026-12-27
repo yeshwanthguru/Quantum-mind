@@ -72,3 +72,15 @@ what a person still has to do.
   Chromium: no script errors, buttons advance the session.
 - Docs: operator-console section in `docs/help/pilot_study.md`.
 - For a person: try it with the real robot or video and adjust the wording of the instructions.
+
+## 6. Study protocols (issues #14, #15) — done (protocols); the studies themselves need people
+
+- `docs/help/protocols/`: `trust_study.md`, `cobra_study.md`, `consent_template.md`,
+  `ethics_application_template.md`, index; linked from the help index and the validation page.
+- `benchmarks/study_power.py` (results in `benchmarks/results/study_power/`): power and model recovery by
+  simulation. Trust question effect −0.076 → about 1,200 participants for 80% power; 40 participants give 8%.
+  Open-system vs Markov recovery reaches 95% only at 3,000 participants. Order effects need 1,000–3,000 per
+  domain, and small samples are biased toward the quantum-like order model under BIC. COBRA: about 65% power at
+  1,000 episodes; no gain on the control.
+- For a person: ethics approval, recruitment, a robot or video set-up, and pilot estimates of the real effect sizes
+  before pre-registration.

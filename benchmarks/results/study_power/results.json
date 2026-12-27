@@ -1,0 +1,390 @@
+{
+  "note": "simulated data only; power and recovery under the stated generating models",
+  "trust": {
+    "markov_rival": {
+      "p0": 0.7978025912631421,
+      "up": 0.08461885680506132,
+      "down": 0.1237802315864688
+    },
+    "rows": [
+      {
+        "participants": 40,
+        "question_effect_true": -0.07584624106428828,
+        "power_question_effect": 0.078,
+        "false_positive_markov": 0.05475,
+        "recovery": {
+          "open_system": {
+            "OpenSystemBelief": 0.0,
+            "MarkovBelief": 1.0
+          },
+          "markov": {
+            "OpenSystemBelief": 0.025,
+            "MarkovBelief": 0.975
+          }
+        }
+      },
+      {
+        "participants": 120,
+        "question_effect_true": -0.07584624106428828,
+        "power_question_effect": 0.1425,
+        "false_positive_markov": 0.056,
+        "recovery": {
+          "open_system": {
+            "OpenSystemBelief": 0.025,
+            "MarkovBelief": 0.975
+          },
+          "markov": {
+            "OpenSystemBelief": 0.025,
+            "MarkovBelief": 0.975
+          }
+        }
+      },
+      {
+        "participants": 300,
+        "question_effect_true": -0.07584624106428828,
+        "power_question_effect": 0.2945,
+        "false_positive_markov": 0.0455,
+        "recovery": {
+          "open_system": {
+            "OpenSystemBelief": 0.075,
+            "MarkovBelief": 0.925
+          },
+          "markov": {
+            "OpenSystemBelief": 0.0,
+            "MarkovBelief": 1.0
+          }
+        }
+      },
+      {
+        "participants": 1000,
+        "question_effect_true": -0.07584624106428828,
+        "power_question_effect": 0.71925,
+        "false_positive_markov": 0.04375,
+        "recovery": {
+          "open_system": {
+            "OpenSystemBelief": 0.4,
+            "MarkovBelief": 0.6
+          },
+          "markov": {
+            "OpenSystemBelief": 0.0,
+            "MarkovBelief": 1.0
+          }
+        }
+      },
+      {
+        "participants": 3000,
+        "question_effect_true": -0.07584624106428828,
+        "power_question_effect": 0.99375,
+        "false_positive_markov": 0.04175,
+        "recovery": {
+          "open_system": {
+            "OpenSystemBelief": 0.95,
+            "MarkovBelief": 0.05
+          },
+          "markov": {
+            "OpenSystemBelief": 0.0,
+            "MarkovBelief": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "order": {
+    "object_clarification": [
+      {
+        "participants": 40,
+        "order_effect_A": -0.07377860339330794,
+        "power_order_effect": 0.066,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.9,
+            "BayesOrderModel": 0.05,
+            "AnchoringOrderModel": 0.05
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.95,
+            "BayesOrderModel": 0.0,
+            "AnchoringOrderModel": 0.05
+          }
+        }
+      },
+      {
+        "participants": 120,
+        "order_effect_A": -0.07377860339330794,
+        "power_order_effect": 0.14875,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.875,
+            "BayesOrderModel": 0.125,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.875,
+            "BayesOrderModel": 0.125,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 300,
+        "order_effect_A": -0.07377860339330794,
+        "power_order_effect": 0.2825,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.725,
+            "BayesOrderModel": 0.275,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.575,
+            "BayesOrderModel": 0.425,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 1000,
+        "order_effect_A": -0.07377860339330794,
+        "power_order_effect": 0.67625,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.85,
+            "BayesOrderModel": 0.15,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.225,
+            "BayesOrderModel": 0.775,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 3000,
+        "order_effect_A": -0.07377860339330794,
+        "power_order_effect": 0.97925,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.975,
+            "BayesOrderModel": 0.025,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.075,
+            "BayesOrderModel": 0.925,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      }
+    ],
+    "trust_handover": [
+      {
+        "participants": 40,
+        "order_effect_A": -0.05218603387617171,
+        "power_order_effect": 0.06325,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.975,
+            "BayesOrderModel": 0.025,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.95,
+            "BayesOrderModel": 0.025,
+            "AnchoringOrderModel": 0.025
+          }
+        }
+      },
+      {
+        "participants": 120,
+        "order_effect_A": -0.05218603387617171,
+        "power_order_effect": 0.096,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.95,
+            "BayesOrderModel": 0.05,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.675,
+            "BayesOrderModel": 0.325,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 300,
+        "order_effect_A": -0.05218603387617171,
+        "power_order_effect": 0.156,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.85,
+            "BayesOrderModel": 0.15,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.65,
+            "BayesOrderModel": 0.35,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 1000,
+        "order_effect_A": -0.05218603387617171,
+        "power_order_effect": 0.4095,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.85,
+            "BayesOrderModel": 0.15,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.25,
+            "BayesOrderModel": 0.75,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 3000,
+        "order_effect_A": -0.05218603387617171,
+        "power_order_effect": 0.84975,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.95,
+            "BayesOrderModel": 0.05,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.05,
+            "BayesOrderModel": 0.95,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      }
+    ],
+    "preference_elicitation": [
+      {
+        "participants": 40,
+        "order_effect_A": 0.07644685166500165,
+        "power_order_effect": 0.06425,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.925,
+            "BayesOrderModel": 0.075,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.825,
+            "BayesOrderModel": 0.125,
+            "AnchoringOrderModel": 0.05
+          }
+        }
+      },
+      {
+        "participants": 120,
+        "order_effect_A": 0.07644685166500165,
+        "power_order_effect": 0.14175,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.85,
+            "BayesOrderModel": 0.15,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.75,
+            "BayesOrderModel": 0.25,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 300,
+        "order_effect_A": 0.07644685166500165,
+        "power_order_effect": 0.278,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.775,
+            "BayesOrderModel": 0.225,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.7,
+            "BayesOrderModel": 0.3,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 1000,
+        "order_effect_A": 0.07644685166500165,
+        "power_order_effect": 0.68275,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 0.875,
+            "BayesOrderModel": 0.125,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.225,
+            "BayesOrderModel": 0.775,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      },
+      {
+        "participants": 3000,
+        "order_effect_A": 0.07644685166500165,
+        "power_order_effect": 0.98875,
+        "recovery": {
+          "quantum-like": {
+            "QuantumOrderModel": 1.0,
+            "BayesOrderModel": 0.0,
+            "AnchoringOrderModel": 0.0
+          },
+          "bayes": {
+            "QuantumOrderModel": 0.0,
+            "BayesOrderModel": 1.0,
+            "AnchoringOrderModel": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "cobra": [
+    {
+      "generator": "context",
+      "sequences": 250,
+      "seeds": 6,
+      "cobra_cheaper": 0.6666666666666666,
+      "cobra_significantly_cheaper": 0.5,
+      "mean_cost_difference": -0.02096111111111111
+    },
+    {
+      "generator": "context",
+      "sequences": 500,
+      "seeds": 6,
+      "cobra_cheaper": 0.8333333333333334,
+      "cobra_significantly_cheaper": 0.3333333333333333,
+      "mean_cost_difference": -0.021761111111111106
+    },
+    {
+      "generator": "context",
+      "sequences": 1000,
+      "seeds": 6,
+      "cobra_cheaper": 0.8333333333333334,
+      "cobra_significantly_cheaper": 0.6666666666666666,
+      "mean_cost_difference": -0.032072222222222224
+    },
+    {
+      "generator": "control",
+      "sequences": 1000,
+      "seeds": 6,
+      "cobra_cheaper": 0.3333333333333333,
+      "cobra_significantly_cheaper": 0.0,
+      "mean_cost_difference": 0.002183333333333334
+    }
+  ],
+  "seconds": 1530.2
+}

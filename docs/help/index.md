@@ -37,6 +37,13 @@ What is validated, what is not, and a protocol for a pilot study with real peopl
 
 CSV schema, validated loader and one command from answers to a Markdown report.
 :::
+
+:::{grid-item-card} {fas}`file-signature` Study protocols
+:link: protocols/index
+:link-type: doc
+
+Trust study and COBRA study: hypotheses, controls, simulated sample sizes, consent and ethics templates.
+:::
 ::::
 
 ```{toctree}
@@ -47,4 +54,5 @@ glossary
 faq
 validation
 pilot_study
+protocols/index
 ```

@@ -32,7 +32,9 @@ What has been checked, how, and what has not. This page exists so that nobody ha
 A small within-subject study is enough to test the central robotics claim, that asking about trust
 changes trust, and that question order changes answers in human-robot interaction.
 
-1. **Participants.** 40 or more adults; ethics approval and informed consent first.
+1. **Participants.** Ethics approval and informed consent first. 40 adults are enough for a feasibility pilot
+   only: simulation gives 8% power for the illustrative question effect at that size, and about 1,200 participants
+   are needed for 80% (see the full [study protocols](protocols/index.md)).
 2. **Task.** A robot (or a video of one) hands over six objects with a fixed sequence of successes and
    failures (`applications.robotics.TRUST_PROTOCOL`).
 3. **Conditions.** Ask "Do you trust the robot?" only at the end, or also half-way (between subjects);
