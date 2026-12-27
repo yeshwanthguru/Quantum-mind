@@ -61,3 +61,14 @@ what a person still has to do.
   simulated question effect is detected).
 - Docs: `docs/help/pilot_study.md`, linked from the help index and the validation page.
 - For a person: nothing for the tooling; the study itself needs ethics approval and participants (see item 6).
+
+## 5. Wizard-of-Oz operator console (issue #17) — done
+
+- `quantum_mind.study.console`: `WizardSession` (protocol steps, answers, notes, abort, JSONL log, export),
+  `assign` (balanced conditions), `make_server` / `serve` (stdlib HTTP server, loopback only), CLI
+  `quantum-mind-pilot console --log-dir pilot_runs`.
+- Tests: `tests/test_console.py` (step order and outcomes, logging, export loads with the pilot loader, abort and
+  validation, balanced assignment, a full session over HTTP, refusal of non-local addresses). Checked in headless
+  Chromium: no script errors, buttons advance the session.
+- Docs: operator-console section in `docs/help/pilot_study.md`.
+- For a person: try it with the real robot or video and adjust the wording of the instructions.

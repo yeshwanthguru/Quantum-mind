@@ -337,6 +337,22 @@ Pilot-study tooling: from a CSV of answers to a Markdown report in one command.
 - `simulate_pilot(n_participants=48, seed=0, trust_model=None, domains=None)`: Simulated answers in the pilot-study schema (every row is marked ``simulated=true``).
 - `write_pilot_csv(rows, path)`: Write rows (dicts with the :data:`COLUMNS` keys) as a pilot-study CSV.
 
+## `quantum_mind.study.console`
+
+Wizard-of-Oz operator console for the pilot study (local only).
+
+- `assign(index, domains=None)`: Balanced assignment for the participant with zero-based ``index``: trust condition, domain and order.
+- `make_server(log_dir, host='127.0.0.1', port=8765)`: Create (but do not start) the console's HTTP server; see :func:`serve`.
+- `serve(log_dir='pilot_runs', host='127.0.0.1', port=8765)`: Run the console until interrupted. Events go to ``log_dir/events.jsonl``, answers to ``log_dir/answers.csv``.
+- **class `WizardSession(participant_id, condition, domain, order, log_path=None, clock=<built-in function time>)`**: One participant's session.
+  - `abort(self, reason)`: Stop the session; it is not exported.
+  - `current(self)`: The current step (a dict with ``kind`` and ``prompt``), or None when finished.
+  - `export(self, csv_path)`: Append this session's rows to a pilot-study CSV (header written for a new file).
+  - `note(self, text)`: Log a free-text operator note (for example a deviation from the protocol).
+  - `record(self, answer=None)`: Complete the current step. Hand-overs take no answer; questions take 1 (yes) or 0 (no).
+  - `state(self)`: Serializable summary for the console.
+  - `to_rows(self)`: The two pilot-study CSV rows (trust and order block) of a finished session.
+
 ## `quantum_mind.applications.handover`
 
 Trust-aware hand-over: a robot policy built on the trust qubit.

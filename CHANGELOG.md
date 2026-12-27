@@ -7,6 +7,11 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Wizard-of-Oz operator console for the pilot study (`quantum_mind.study.console`, issue 17):
+  `quantum-mind-pilot console` serves a local page (127.0.0.1 only) that suggests balanced conditions, steps the
+  operator through the six hand-overs of `TRUST_PROTOCOL` (with the outcome to stage), the trust questions and the
+  two clarification questions in the assigned order, logs every click with a UTC timestamp to `events.jsonl`, and
+  appends finished sessions to `answers.csv` in the pilot-study schema. Session logic is `WizardSession`.
 - Pilot-study tooling (`quantum_mind.study`, issue 16): a CSV schema for the trust and order blocks, a loader that
   reports every invalid row with its line number, a simulator that writes the same schema (rows marked simulated), and
   `analyse` / `report_markdown`: trust-model and order-model fits with BIC, `qq_test`, question and order effects with

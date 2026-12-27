@@ -27,6 +27,8 @@ any simulated row says so in its title.
   quantum-like and classical models with paired permutation tests, and Holm-corrects all tests together.
 * :func:`report_markdown` turns the results into a report; ``python -m quantum_mind.study report answers.csv``
   (or the ``quantum-mind-pilot`` command) does everything at once.
+* :mod:`quantum_mind.study.console` is a local Wizard-of-Oz operator console that steps through the protocol,
+  logs every event and writes answers in this schema (``quantum-mind-pilot console``).
 """
 from __future__ import annotations
 
@@ -413,7 +415,7 @@ def report_markdown(res, source='answers'):
 
 
 def main(argv=None):
-    """Command line: ``report answers.csv [-o report.md]`` or ``simulate [-n 48] [-o answers.csv]``."""
+    """Command line: ``report answers.csv [-o report.md]``, ``simulate [-n 48] [-o answers.csv]`` or ``console``."""
     import argparse
     import json
     ap = argparse.ArgumentParser(prog='quantum-mind-pilot', description='Pilot-study tooling.')
@@ -426,7 +428,14 @@ def main(argv=None):
     s.add_argument('-n', type=int, default=48)
     s.add_argument('--seed', type=int, default=0)
     s.add_argument('-o', '--out', default='simulated_pilot.csv')
+    c = sub.add_parser('console', help='run the local Wizard-of-Oz operator console')
+    c.add_argument('--log-dir', default='pilot_runs')
+    c.add_argument('--port', type=int, default=8765)
     args = ap.parse_args(argv)
+    if args.cmd == 'console':
+        from .console import serve
+        serve(args.log_dir, port=args.port)
+        return 0
     if args.cmd == 'simulate':
         write_pilot_csv(simulate_pilot(args.n, args.seed), args.out)
         print(f'wrote {args.out} ({args.n} simulated participants)')

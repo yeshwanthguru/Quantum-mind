@@ -53,3 +53,19 @@ Plan the sample size with `quantum_mind.core.recovery` (see the study protocols 
 `docs/help/protocols/`), obtain ethics approval and informed consent, and store only coded answers. Do not
 commit files with real participants' answers to a public repository unless the consent form allows it.
 
+## Operator console (Wizard of Oz)
+
+```bash
+quantum-mind-pilot console --log-dir pilot_runs        # then open http://127.0.0.1:8765/ on the same computer
+```
+
+A local web console for the person running the robot. It suggests balanced conditions for the next
+participant (trust condition, domain, question order), then shows one instruction at a time: each of the six
+hand-overs with the outcome to stage (success or failure, from `TRUST_PROTOCOL`), the trust question half-way
+(`also_midway` only) and at the end, and the two clarification questions in the assigned order. The operator
+clicks Done or records Yes / No; notes and aborts are possible at any time.
+
+* Every click is appended with a UTC timestamp to `pilot_runs/events.jsonl`.
+* A finished session is appended to `pilot_runs/answers.csv` in the schema above, so
+  `quantum-mind-pilot report pilot_runs/answers.csv` works directly. Aborted sessions are logged but not exported.
+* The console listens only on this computer (`127.0.0.1`); it refuses other addresses and needs no internet.
