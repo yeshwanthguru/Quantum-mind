@@ -309,6 +309,8 @@ class IsotonicCalibration:
         -------
         numpy.ndarray
         """
+        if self.x_ is None or self.y_ is None:
+            raise RuntimeError('call fit() first')
         return np.interp(np.asarray(conf, float), self.x_, self.y_)
 
 

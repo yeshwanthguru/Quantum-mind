@@ -50,6 +50,14 @@ class BayesSlot:
 
 
 class _Fitted:
+    x: np.ndarray
+
+    def init(self, rng):
+        raise NotImplementedError
+
+    def _post(self, x, g0, L, ctx, mask):
+        raise NotImplementedError
+
     def fit(self, batch, seed=0):
         rng = np.random.default_rng(seed)
         x0 = self.init(rng)

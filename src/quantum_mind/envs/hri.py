@@ -221,6 +221,8 @@ class ClarificationEnv(_Base):
 
 
 class TrustHandoverEnv(_Base):
+    rho: np.ndarray                     # set by reset()
+
     """Hand objects to a simulated person whose trust follows the trust qubit.
 
     Actions: 0 hand over, 1 hand over slowly, 2 ask about trust, 3 wait. Observation: the last
@@ -339,5 +341,5 @@ def register_envs():
     ids = {'quantum_mind/Clarification-v0': ClarificationEnv, 'quantum_mind/TrustHandover-v0': TrustHandoverEnv}
     for i, cls in ids.items():
         if i not in _gym.registry:
-            _gym.register(id=i, entry_point=cls)
+            _gym.register(id=i, entry_point=cls)  # type: ignore[arg-type]
     return list(ids)

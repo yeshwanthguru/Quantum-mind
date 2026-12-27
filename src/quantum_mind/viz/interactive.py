@@ -215,7 +215,8 @@ class LiveBloch:
         self.t = _theme(theme); self.theme = theme; self.trail = trail; self.title = title
         if backend == 'auto':
             backend = 'plotly' if _in_notebook() else 'matplotlib'
-        self.backend = backend; self.history = [[] for _ in range(n_qubits)]
+        self.backend = backend
+        self.history: list[list] = [[] for _ in range(n_qubits)]
         if backend == 'plotly':
             v0 = np.tile([0.0, 0.0, 1.0], (n_qubits, 1))
             self.fig, self.idx = _figure(v0, [v[None] for v in v0], self.names, self.t, title, 460, widget=True)

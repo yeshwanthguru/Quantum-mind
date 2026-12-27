@@ -69,7 +69,7 @@ class TrustAwareHandover:
         self.quantum = hasattr(model, 'phi0') and hasattr(model, 'gamma')
         if self.quantum:
             v = np.array([np.cos(model.phi0 / 2), np.sin(model.phi0 / 2)])
-            self.rho = np.outer(v, v)
+            self.rho: np.ndarray | None = np.outer(v, v)
             self.p = None
         else:
             self.rho = None
@@ -79,7 +79,10 @@ class TrustAwareHandover:
     @property
     def p_trust(self):
         """float: current probability that the person trusts the robot (says "yes")."""
-        return float(np.clip(self.rho[0, 0], 0, 1)) if self.quantum else self.p
+        if not self.quantum:
+            return self.p
+        assert self.rho is not None
+        return float(np.clip(self.rho[0, 0], 0, 1))
 
     def _rotate(self, rho, event):
         """Open-system update after one event: rotation, then dephasing."""
@@ -121,6 +124,7 @@ class TrustAwareHandover:
     def wait(self):
         """Let one step pass without a hand-over (dephasing only, open-system model)."""
         if self.quantum:
+            assert self.rho is not None
             f = 1 - self.model.gamma
             self.rho = np.array([[self.rho[0, 0], f * self.rho[0, 1]], [f * self.rho[1, 0], self.rho[1, 1]]])
 
@@ -143,7 +147,7 @@ class TrustAwareHandover:
         after_yes, after_no = min(self._handover_costs(1.0)), min(self._handover_costs(0.0))
         ask = self.ask_cost + p * after_yes + (1 - p) * after_no
         costs = {'handover': normal, 'slow_handover': slow, 'ask': ask, 'wait': self.wait_cost + min(normal, slow)}
-        return {'action': min(costs, key=costs.get), 'costs': costs, 'p_trust': p}
+        return {'action': min(costs, key=lambda a: costs[a]), 'costs': costs, 'p_trust': p}
 
 
 def simulate_handover_session(policy, person, events_rng, n_steps=20):

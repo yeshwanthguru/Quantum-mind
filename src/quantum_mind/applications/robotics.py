@@ -26,7 +26,7 @@ from ..families.order_effects import (QuantumOrderModel, QuantumOrderModel4D, An
 from ..families.dynamics import MarkovBelief, OpenSystemBelief
 
 #: Question pairs and illustrative population parameters for three human-robot interaction domains.
-HRI_DOMAINS = {
+HRI_DOMAINS: dict[str, dict] = {
     'object_clarification': dict(A='Is it the red cup?', B='Is it the cup on the left?',
                                  ql=dict(a=2.3543, b=0.9676, g=0.5846, ranks=(1, 2)),
                                  anchoring=dict(pA=0.50, pB=0.68, wA=0.3889, wB=0.4444)),
@@ -191,6 +191,7 @@ class HumanModelEnsemble:
             ``entropy_bits``, ``model_disagreement_bits`` (weighted Jensen-Shannon divergence) and
             ``total_bits``.
         """
+        assert self.weights is not None, 'fit the ensemble first'
         preds = np.array([np.asarray(f.model.predict(self.design)[condition], float) for f in self.fits])
         mix = self.weights @ preds
         H = lambda p: float(-np.sum(np.where(p > 0, p * np.log2(np.clip(p, 1e-12, 1)), 0)))
@@ -205,6 +206,7 @@ class HumanModelEnsemble:
         list of dict
             One dict per model with ``model``, ``weight`` and ``bic``.
         """
+        assert self.weights is not None, 'fit the ensemble first'
         return [{'model': type(f.model).__name__, 'weight': float(w), 'bic': f.bic} for f, w in zip(self.fits, self.weights)]
 
 
@@ -383,7 +385,7 @@ class HumanModelService:
         ans = msg.get('answers')
         if order not in self.ORDERS or not isinstance(ans, (list, tuple)) or len(ans) != 2 or any(a not in (0, 1) for a in ans):
             raise ValueError("expected {'order': 'AB' or 'BA', 'answers': [0 or 1, 0 or 1]}")
-        self.counts[order][{(1, 1): 0, (1, 0): 1, (0, 1): 2, (0, 0): 3}[tuple(int(a) for a in ans)]] += 1
+        self.counts[order][{(1, 1): 0, (1, 0): 1, (0, 1): 2, (0, 0): 3}[(int(ans[0]), int(ans[1]))]] += 1
         self._since += 1
         refit = False
         if self.n_answers >= self.min_answers and (self.ensemble is None or self._since >= self.refit_every):

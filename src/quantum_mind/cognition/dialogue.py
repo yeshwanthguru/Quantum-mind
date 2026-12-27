@@ -25,7 +25,7 @@ def make_dialogues(n, seed, e_after_clear=0.25, e_after_unclear=0.05):
     ``e_after_unclear`` when it was ambiguous. This is a classical, context-dependent noise model chosen by the author; it is not data.
     """
     rng = np.random.default_rng(seed)
-    out = []
+    out: list = []
     while len(out) < n:
         u1 = C.sample_utterance(rng)
         if u1.kind not in ('simple', 'polite', 'ambiguous'):

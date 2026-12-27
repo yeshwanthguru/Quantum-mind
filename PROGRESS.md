@@ -182,6 +182,9 @@ what a person still has to do.
   CITATION.cff) used by `release.yml` and CI, tests `tests/test_release_check.py`.
 - Done: ROS 2 action servers for hand-over and ask (`integrations/ros2/quantum_mind_interfaces`,
   `interaction_actions_node.py`, ROS-free `interaction_logic.py` with tests `tests/test_ros_interaction.py`).
-- Partial: "complete type hints" — mypy passes, but most older functions are still unannotated (mypy does not check
-  unannotated bodies by default). Turning on `disallow_untyped_defs` needs annotations across about 90 modules.
+- Second pass: mypy now also checks the bodies of unannotated functions (`check_untyped_defs = true`): 123 errors
+  fixed in 33 files, none of them a behaviour bug (model parameters declared to type checkers on `Model`, base-class
+  stubs for mixin methods, container annotations, asserts where a value is always set by then). 0 errors on 98 files.
+- Partial: "complete type hints" — only about 40 of 867 functions carry annotations; `disallow_untyped_defs` would
+  need annotations across about 90 modules.
 - For a person: build and run the ROS 2 packages on a ROS 2 (Humble or later) machine with an arm controller.

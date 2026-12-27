@@ -139,8 +139,8 @@ def bootstrap(result, data, design=None, n_boot=200, restarts=2, rng=None):
     model = result.model
     cls = type(model)
     names = [p.name for p in cls.free_params()]
-    samples = {k: [] for k in names}
-    preds = {c: [] for c in data}
+    samples: dict = {k: [] for k in names}
+    preds: dict = {c: [] for c in data}
     x0 = model.to_vector()
     for _ in range(n_boot):
         sim = _simulate(model, data, design, result.loss, result.n, rng)

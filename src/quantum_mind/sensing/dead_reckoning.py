@@ -178,7 +178,7 @@ def compare_sensor_suites(sensors, suites, duration=300.0, dt=0.01, accel_std=0.
         One row per suite with ``suite``, ``rmse`` and ``final_error`` as ``(mean, std)`` over seeds (metres), and
         ``rmse_per_seed`` (the list), so a paired comparison is possible.
     """
-    errs = {label: [] for label in suites}
+    errs: dict = {label: [] for label in suites}
     for seed in seeds:
         data = simulate_dead_reckoning(sensors, duration, dt, accel_std, accel_tau, fix_period, fix_std, seed)
         for label, names in suites.items():

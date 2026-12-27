@@ -25,6 +25,7 @@ array([0.3, 0.7])
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
 import numpy as np
 from scipy.special import expit, logit
 
@@ -143,6 +144,10 @@ class Model:
         for p in self.PARAMS:
             setattr(self, p.name, float(params.pop(p.name, p.default)))
         self.options = params        # structural (non-fitted) options, e.g. projector ranks
+
+    if TYPE_CHECKING:
+        # parameters are set from PARAMS at run time; tell type checkers they exist (floats)
+        def __getattr__(self, name: str) -> Any: ...
 
     # ------------------------------------------------------------------ parameters
     @classmethod

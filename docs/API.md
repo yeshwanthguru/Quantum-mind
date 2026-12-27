@@ -21,7 +21,7 @@ Core layer: linear algebra of quantum-like models, the Model base class, fitting
 - `evolve_density(rho, superop, t)`: Evolve a density matrix under a Lindblad generator.
 - `fit(model_cls, data, design=None, restarts=8, rng=None, structures=None, method='Nelder-Mead', x0=None, **options)`: Fit a model class to data by multi-start optimisation.
 - `fit_individuals(model_cls, data_by_person, design=None, restarts=4, rng=None, **fit_kwargs)`: Fit a model class separately to each person's data.
-- **class `FitResult(model: 'object', loss: 'float', loglik: 'float', k: 'int', n: 'int', options: 'dict' = <factory>) -> None`**: Result of :func:`fit`.
+- **class `FitResult(model: 'Any', loss: 'float', loglik: 'float', k: 'int', n: 'int', options: 'dict' = <factory>) -> None`**: Result of :func:`fit`.
   - `summary(self)`: Summary of the fit.
 - `givens_frame(angles, d)`: Orthonormal frame built from Givens rotations.
 - **class `IndividualFits(model_name: 'str', results: 'dict') -> None`**: Per-person fits of one model class, returned by :func:`fit_individuals`.
@@ -320,7 +320,7 @@ Full hierarchical Bayesian inference for per-person quantum-like (and classical)
 
 - `effective_sample_size(chains)`: Effective sample size of draws shaped (chains, draws), from Geyer's initial positive sequence.
 - `fit_hierarchical(model_cls, data_by_person, design=None, *, draws=1000, warmup=1000, chains=4, seed=0, prior_scale=2.0, kappa0=0.1, init='pooled', **options)`: Sample the joint posterior of person parameters and the population distribution.
-- **class `HierarchicalPosterior(model_cls: 'type', people: 'list', x: 'np.ndarray', mu: 'np.ndarray', sigma: 'np.ndarray', acceptance: 'np.ndarray', design: 'object' = None, options: 'dict' = <factory>) -> None`**: Posterior draws of a hierarchical fit.
+- **class `HierarchicalPosterior(model_cls: 'Any', people: 'list', x: 'np.ndarray', mu: 'np.ndarray', sigma: 'np.ndarray', acceptance: 'np.ndarray', design: 'object' = None, options: 'dict' = <factory>) -> None`**: Posterior draws of a hierarchical fit.
   - `credible_interval(self, person, name, level=0.9)`: Equal-tailed credible interval of a parameter on its natural (constrained) scale.
   - `diagnostics(self)`: Convergence summary.
   - `model(self, person)`: Model at the posterior mean of the person's free parameters.
@@ -429,7 +429,7 @@ Quantum cognition as a trainable model: a density-matrix belief with context-dep
 
 - **class `BayesCore(*a, **kw)`**: The same evidence map without rotations or dephasing: a Bayes filter with a learned likelihood.
 - `belief_from_parse(reference, cells, colors)`: Belief over the 16 cells implied by a parsed reference (uniform over the matching objects), or ``None`` for ``'none'``/invalid.
-- **class `BridgeResult(belief: 'np.ndarray', lm_belief: 'np.ndarray', llm_belief: 'np.ndarray', sentence: 'str', ask: 'bool', reason: 'str') -> None`**: What the bridge decided.
+- **class `BridgeResult(belief: 'np.ndarray', lm_belief: 'np.ndarray | None', llm_belief: 'np.ndarray | None', sentence: 'str | None', ask: 'bool', reason: 'str') -> None`**: What the bridge decided.
 - **class `ContextWeightedCore(n_hyp=3, n_features=3, n_context=2, *, steps=500, lr=0.03, batch=256, restarts=3, seed=0, val_fraction=0.15)`**: Classical context effect: each context scales how much its evidence counts, ``log p = a + sum_t lambda(c_t) (W x_t + b)``.
   - `init(self, key)`:
   - `probs(self, params, X, C, mask)`:
@@ -484,13 +484,13 @@ Chat with a local LLM: type a question, press Enter, read the streamed answer; i
   - `score(self, backend, messages, first, max_tokens=None)`: Mean agreement of ``first`` with ``n - 1`` fresh samples (``None`` when ``n < 2``).
 - `list_ollama_models(host='http://localhost:11434', timeout=5.0, allow_remote=False)`: Names of the models an Ollama server has pulled.
 - **class `LlamaCppBackend(model_path, n_ctx=4096, **kw)`**: A local GGUF model file run in-process by llama.cpp (``pip install llama-cpp-python``).
-  - `stream(self, messages, temperature=None, max_tokens=None, **_)`:
+  - `stream(self, messages, temperature=None, max_tokens=None, **_)`: Yield the answer in pieces; every backend defines it.
 - `main(argv=None, stdin=None, stdout=None)`:
 - `make_server(session, port=8765)`: A threading HTTP server bound to 127.0.0.1 for ``session`` (port 0 picks a free port).
 - **class `OllamaBackend(model='llama3.2', host='http://localhost:11434', timeout=300.0, allow_remote=False)`**: A model served by Ollama on this machine (``/api/chat`` with streaming).
-  - `stream(self, messages, temperature=None, max_tokens=None, **_)`:
+  - `stream(self, messages, temperature=None, max_tokens=None, **_)`: Yield the answer in pieces; every backend defines it.
 - **class `ScriptedBackend(replies=('(demo backend) I am a stand-in, not a language model. Install Ollama and a model to get real answers.',))`**: Canned replies, for tests and for trying the program with no model: ``ScriptedBackend(['first reply', 'second reply'])``.
-  - `stream(self, messages, temperature=None, max_tokens=None, **_)`:
+  - `stream(self, messages, temperature=None, max_tokens=None, **_)`: Yield the answer in pieces; every backend defines it.
 - `serve(session, port=8765)`: Serve the chat page until Ctrl-C.
 
 ## `quantum_mind.embodied`
@@ -747,7 +747,7 @@ Reinforcement-learning environments with simulated people (Gymnasium API).
   - `step(self, action)`: Ask a question or act.
 - `register_envs()`: Register the environments with Gymnasium.
 - `sample_people(source, n, rng=None)`: Draw simulated people whose parameters reflect what is known, and not known, about real people.
-- **class `TrustHandoverEnv(model=None, n_steps=20, fail_cost=10.0, slow_cost=1.0, ask_cost=0.5, wait_cost=0.3, slow_factor=0.5, people=None)`**: Hand objects to a simulated person whose trust follows the trust qubit.
+- **class `TrustHandoverEnv(model=None, n_steps=20, fail_cost=10.0, slow_cost=1.0, ask_cost=0.5, wait_cost=0.3, slow_factor=0.5, people=None)`**: The main Gymnasium class for implementing Reinforcement Learning Agents environments.
   - `reset(self, seed=None, options=None)`: Start an episode at the model's initial trust.
   - `step(self, action)`: Take one action.
 

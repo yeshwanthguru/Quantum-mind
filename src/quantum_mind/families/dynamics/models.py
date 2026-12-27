@@ -366,7 +366,7 @@ class MarkovBelief(Model):
         dict
             ``{answers: probability}``.
         """
-        out = {(): (1.0, self.p0)}
+        out: dict = {(): (1.0, self.p0)}
         for t, e in enumerate(events):
             out = {k: (pr, self.step(p, e)) for k, (pr, p) in out.items()}
             if t in queries:
@@ -431,7 +431,7 @@ class OpenSystemBelief(MarkovBelief):
             ``{answers: probability}``.
         """
         v = np.array([np.cos(self.phi0 / 2), np.sin(self.phi0 / 2)])
-        out = {(): (1.0, np.outer(v, v))}
+        out: dict = {(): (1.0, np.outer(v, v))}
         for t, e in enumerate(events):
             U = self._ry(-self.a_pos if e else self.a_neg)
             new = {}

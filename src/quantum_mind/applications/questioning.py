@@ -294,7 +294,7 @@ class QuestionPlanner:
         dict
             ``choice`` (hypothesis acted on), ``probability``, ``history`` and ``cost`` (asking cost only).
         """
-        history = []
+        history: list = []
         for _ in range(max_questions):
             d = self.decide(history)
             if d[0] == 'act':
@@ -324,7 +324,7 @@ class QuestionPlanner:
         dict
             As :meth:`run`, plus ``correct`` and ``total_cost`` (asking plus error cost).
         """
-        history = []
+        history: list = []
 
         def respond(q):
             return int(rng.random() < truth_model.p_yes(true_h, history, q))

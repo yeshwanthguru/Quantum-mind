@@ -18,6 +18,7 @@ Examples
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 import numpy as np
 from scipy.optimize import minimize
 
@@ -44,7 +45,7 @@ class FitResult:
     options : dict
         Structural options of the selected fit.
     """
-    model: object
+    model: Any
     loss: float          # negative log-likelihood (multinomial) or sum of squared errors (sse)
     loglik: float        # log-likelihood (for sse: Gaussian with the error variance profiled out)
     k: int               # number of fitted parameters
@@ -114,7 +115,7 @@ def fit(model_cls, data, design=None, restarts=8, rng=None, structures=None, met
     """
     rng = np.random.default_rng(0) if rng is None else rng
     free = model_cls.free_params()
-    best = None
+    best: tuple | None = None
     for st in (structures or [{}]):
         opts = dict(options, **st)
 
@@ -133,6 +134,7 @@ def fit(model_cls, data, design=None, restarts=8, rng=None, structures=None, met
                 r_fun, r_x = r.fun, r.x
             if best is None or r_fun < best[0]:
                 best = (r_fun, r_x, opts)
+    assert best is not None
     loss, x, opts = best
     model = model_cls.from_vector(x, **opts)
     n = _n_obs(model_cls, data)

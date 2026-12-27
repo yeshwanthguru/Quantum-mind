@@ -96,9 +96,9 @@ class BridgeResult:
     reason : str
     """
     belief: np.ndarray
-    lm_belief: np.ndarray
-    llm_belief: np.ndarray
-    sentence: str
+    lm_belief: np.ndarray | None
+    llm_belief: np.ndarray | None
+    sentence: str | None
     ask: bool
     reason: str
 

@@ -125,7 +125,7 @@ def _braket_counts_to_qiskit(counts, qc, all_qubits=False):
     meas = [(qc.find_bit(i.qubits[0]).index, qc.find_bit(i.clbits[0]).index) for i in qc.data if i.operation.name == 'measure']
     measured_qubits = list(range(qc.num_qubits)) if all_qubits else sorted({q for q, _ in meas})
     pos = {q: k for k, q in enumerate(measured_qubits)}
-    out = {}
+    out: dict = {}
     for bits, k in counts.items():
         cl = ['0'] * qc.num_clbits
         for q, cb in meas:

@@ -43,7 +43,10 @@ _NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 
 def _col(ref):
     n = 0
-    for ch in re.match(r'[A-Z]+', ref).group(0):
+    m = re.match(r'[A-Z]+', ref)
+    if m is None:
+        raise ValueError('not a cell reference: %r' % ref)
+    for ch in m.group(0):
         n = 26 * n + ord(ch) - 64
     return n - 1
 
@@ -65,7 +68,7 @@ def read_xlsx(path, sheet=1):
                 inline = c.find('m:is', _NS)
                 val = None if inline is None else ''.join(t.text or '' for t in inline.iter('{%s}t' % _NS['m']))
             else:
-                val = strings[int(v.text)] if c.get('t') == 's' else v.text
+                val = strings[int(v.text or 0)] if c.get('t') == 's' else v.text
             cells[_col(c.get('r'))] = val
         rows.append([cells.get(i) for i in range(max(cells) + 1)] if cells else [])
     return rows
@@ -175,8 +178,8 @@ def load_drapebot_phases(task, path=None, cache_dir=None, download=True, verify=
     rows = read_xlsx(path, 1)
     head = rows[0]
     subjects = {k: int(re.sub(r'\D', '', str(h))) for k, h in enumerate(head) if k and h}
-    out = {s: [] for s in subjects.values()}
-    current = {}
+    out: dict = {s: [] for s in subjects.values()}
+    current: dict = {}
     for r in rows[1:]:
         if not r or r[0] is None:
             continue

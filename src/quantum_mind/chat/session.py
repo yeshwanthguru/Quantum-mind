@@ -29,7 +29,8 @@ def agreement(a, b):
     ta, tb = _tokens(a), _tokens(b)
     if not ta or not tb:
         return 1.0 if ta == tb else 0.0
-    sa, sb = {}, {}
+    sa: dict = {}
+    sb: dict = {}
     for w in ta:
         sa[w] = sa.get(w, 0) + 1
     for w in tb:

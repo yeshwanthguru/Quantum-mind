@@ -27,8 +27,8 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 - UCI HAR smartphone IMU loader with window stitching (`quantum_mind.data.uci_har`, CC BY 4.0, issue 23) and
   `benchmarks/uci_har_imu_benchmark.py`: resting recordings are dominated by body motion and the data set's filters,
   so they cannot calibrate the sensor models.
-- Engineering: mypy runs in CI on the whole package (`[tool.mypy]` in pyproject, 0 errors after fixing 23 type
-  errors in 8 modules); `tools/check_release.py` fails a release whose tag is not `v` + the pyproject version or whose
+- Engineering: mypy runs in CI on the whole package (`[tool.mypy]` in pyproject, with `check_untyped_defs` so the
+  bodies of unannotated functions are checked too; 0 errors after fixing 146 type errors); `tools/check_release.py` fails a release whose tag is not `v` + the pyproject version or whose
   version strings (pyproject, `__version__`, CITATION.cff) disagree, used by the release workflow and in CI.
 - ROS 2 hand-over and ask action servers (`integrations/ros2`): interface package `quantum_mind_interfaces` with
   `HandOver.action` and `Ask.action`, node `interaction_actions_node`, and ROS-free logic tested in

@@ -84,7 +84,7 @@ def _expm_skew_fwd(h):
     terms = [np.broadcast_to(np.eye(h.shape[-1], dtype=complex), h.shape).copy()]
     for k in range(1, _EXPM_ORDER + 1):
         terms.append(terms[-1] @ a / k)
-    squares = [sum(terms)]
+    squares = [np.sum(terms, axis=0)]
     for _ in range(_EXPM_SCALE):
         squares.append(squares[-1] @ squares[-1])
     return squares[-1], (a, terms, squares)
@@ -317,7 +317,7 @@ class COBRA:
             prev = x[:, t - 1] if t else np.zeros_like(x[:, t])
             rho = self._step(theta, rho, x[:, t], prev)
             diag = np.einsum('nii->ni', rho)
-            if trace:
+            if rhos is not None:
                 rhos[:, t] = rho
             probs[:, t] = np.clip(diag.real, 1e-9, None)
             probs[:, t] /= probs[:, t].sum(axis=1, keepdims=True)

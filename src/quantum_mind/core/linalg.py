@@ -159,7 +159,7 @@ def sequence_probabilities(psi, projectors, order):
     0.5
     """
     # Each branch keeps (probability so far, post-measurement state).
-    out = {(): (1.0, np.asarray(psi))}
+    out: dict = {(): (1.0, np.asarray(psi))}
     for q in order:
         P = projectors[q]
         Q = complement(P)
@@ -265,7 +265,7 @@ def dephase(rho, strength, basis_projectors=None):
     if basis_projectors is None:
         D = np.diag(np.diag(rho))
     else:
-        D = sum(P @ rho @ P for P in basis_projectors)
+        D = np.sum([P @ rho @ P for P in basis_projectors], axis=0)
     return (1 - strength) * rho + strength * D
 
 

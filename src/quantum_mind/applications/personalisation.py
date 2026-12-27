@@ -218,7 +218,7 @@ class PersonalisedHumanModel:
             The person's updated model.
         """
         c = self.counts.setdefault(person, {})
-        cell = self.CELLS[tuple(int(a) for a in answers)] if np.ndim(answers) else int(answers)
+        cell = self.CELLS[(int(answers[0]), int(answers[1]))] if np.ndim(answers) else int(answers)
         c.setdefault(condition, np.zeros(self.outcomes, int))[cell] += 1
         if self.method == 'online':
             post = self.posteriors.get(person)

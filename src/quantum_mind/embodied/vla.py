@@ -143,7 +143,8 @@ class TinyVLA:
         opt = _Adam(self.p, lr)
         for _ in range(steps):
             idx = rng.integers(0, len(scenes), batch)
-            _, gr = self.loss_and_grads(*_batch(scenes, idx, rng, self.n_cells), lam_g=lam_g, lam_a=lam_a)
+            img, txt, tgt, theta, omega, u_star = _batch(scenes, idx, rng, self.n_cells)
+            _, gr = self.loss_and_grads(img, txt, tgt, theta, omega, u_star, lam_g=lam_g, lam_a=lam_a)
             opt.step(self.p, gr)
         return self
 

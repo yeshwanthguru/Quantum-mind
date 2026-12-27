@@ -25,6 +25,10 @@ class ChatError(RuntimeError):
 
 
 class _Backend:
+    def stream(self, messages, **options):
+        """Yield the answer in pieces; every backend defines it."""
+        raise NotImplementedError
+
     def generate(self, prompt, **options):
         """The whole answer to a single prompt."""
         return ''.join(self.stream([{'role': 'user', 'content': prompt}], **options))

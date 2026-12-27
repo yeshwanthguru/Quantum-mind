@@ -195,7 +195,7 @@ class MotorAgent:
         if enc:
             return enc[0]
         if self.joint_heal and self.votes:                             # healing changes the motion, so the latest fit can drift:
-            return max(self.votes, key=self.votes.get)                 # report the fault that explained the most steps
+            return max(self.votes, key=lambda f: self.votes[f])        # report the fault that explained the most steps
         return self.label
 
     @property

@@ -107,7 +107,9 @@ def simulate_imu(duration=60.0, rate_hz=100.0, accel_noise=0.02, gyro_noise=1e-3
     for k in range(T):
         f_true[k] = quat_to_rot(q).T @ (a_nav_wanted[k] - GRAVITY)                       # specific force in the body
         p, v, q = strapdown_step(p, v, q, w_true[k], f_true[k], dt)
-        P.append(p), V.append(v), Q.append(q)
+        P.append(p)
+        V.append(v)
+        Q.append(q)
     if perfect:
         ba = bg = np.zeros((T, 3))
         return IMUData(t, dt, w_true, f_true, np.array(P), np.array(V), np.array(Q), ba, bg)
@@ -206,8 +208,7 @@ def navigate(data, fix_period=None, fix_std=0.5, filter_kw=None, seed=0):
         if every and (k + 1) % every == 0:
             kf.update_position(data.p[k + 1] + fix_std * rng.standard_normal(3), fix_std)
         P.append(kf.p.copy())
-    P = np.array(P)
-    err = np.linalg.norm(P - data.p, axis=1)
+    err = np.linalg.norm(np.array(P) - data.p, axis=1)
     dq = quat_mul(np.array([data.q[-1][0], *(-data.q[-1][1:])]), kf.q)
     att = float(np.degrees(2 * np.arccos(min(1.0, abs(dq[0])))))
     return dict(p=P, err=err, rms=float(np.sqrt(np.mean(err ** 2))), final=float(err[-1]), att_err_deg=att,

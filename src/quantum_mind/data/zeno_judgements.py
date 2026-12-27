@@ -114,7 +114,7 @@ def load_zeno_judgements(paths=None, comprehension_only=False, verify=True):
 
 def switch_counts(records, experiment=None):
     """``{'J=<n>': [guilty, innocent]}`` counts, the data format of the judgement models in the dynamics family."""
-    out = {}
+    out: dict = {}
     for r in records:
         if experiment is not None and r['experiment'] != experiment:
             continue

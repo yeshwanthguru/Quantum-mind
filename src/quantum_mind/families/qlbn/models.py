@@ -48,7 +48,8 @@ class BayesNet:
 
     def _topological(self):
         """Order the variables so that every parent comes before its children."""
-        done, order = set(), []
+        done: set = set()
+        order: list = []
         while len(order) < len(self.variables):
             for v in self.variables:
                 if v not in done and all(p in done for p in self.parents.get(v, [])):

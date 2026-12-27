@@ -64,13 +64,19 @@ class _Model:
     def __init__(self, n_hyp=3, n_features=3, n_context=2, *, steps=500, lr=0.03, batch=256, restarts=3, seed=0, val_fraction=0.15):
         self.d, self.f, self.k = n_hyp, n_features, n_context
         self.steps, self.lr, self.batch, self.restarts, self.seed, self.val_fraction = steps, lr, batch, restarts, seed, val_fraction
-        self.params = None
+        self.params: dict | None = None
 
     @property
     def n_params(self):
         return int(sum(np.size(v) for v in jax.tree_util.tree_leaves(self.init(jax.random.PRNGKey(0)))))
 
     _jit_cache: dict = {}
+
+    def init(self, key):
+        raise NotImplementedError
+
+    def probs(self, params, X, C, mask):
+        raise NotImplementedError
 
     def _key(self):
         return (type(self).__name__, self.d, self.f, self.k, getattr(self, 'coherent', None), getattr(self, 'dephasing', None),
@@ -214,6 +220,7 @@ class QuantumCognitionCore(_Model):
     @property
     def rotation_size(self):
         """Root-mean-square of the learned rotation generators (0 means Bayes)."""
+        assert self.params is not None, 'fit the model first'
         return float(jnp.sqrt(jnp.mean(self.params['H'] ** 2)))
 
 

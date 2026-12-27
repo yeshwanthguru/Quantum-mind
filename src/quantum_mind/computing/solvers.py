@@ -109,6 +109,7 @@ def simulated_annealing(qubo, sweeps=1000, restarts=10, t_start=None, t_end=None
         e = qubo.energy(x)
         if e < best_e:
             best_x, best_e = x.copy(), e
+    assert best_x is not None
     return SolverResult(best_x.astype(int), float(best_e), 'simulated annealing')
 
 
@@ -133,6 +134,7 @@ def greedy_descent(qubo, restarts=20, seed=0):
         e = qubo.energy(x)
         if e < best_e:
             best_x, best_e = x.copy(), e
+    assert best_x is not None
     return SolverResult(best_x.astype(int), float(best_e), 'greedy descent')
 
 
@@ -202,6 +204,7 @@ def tabu_search(qubo, iters=None, tenure=None, restarts=5, seed=0):
         e_run = qubo.energy(run_x)
         if e_run < best_e:
             best_x, best_e = run_x.copy(), e_run
+    assert best_x is not None
     return SolverResult(best_x.astype(int), float(best_e), 'tabu search', dict(iters=iters, tenure=tenure))
 
 
@@ -335,6 +338,7 @@ def qaoa(qubo, depth=2, restarts=3, shots=1000, maxiter=150, seed=0):
             res = minimize(objective, theta0, method='COBYLA', options={'maxiter': maxiter})
             if best is None or res.fun < best.fun:
                 best = res
+        assert best is not None
         p = probs(best.x)
     k = rng.choice(len(p), size=shots, p=p / p.sum())
     k_best = int(k[np.argmin(energies[k])])

@@ -213,7 +213,7 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
         raise ValueError('the console only listens on this computer (127.0.0.1, localhost or ::1)')
     log_dir = Path(log_dir)
     log_dir.mkdir(parents=True, exist_ok=True)
-    state = {'session': None}
+    state: dict = {'session': None}
     page = _PAGE.replace('__DOMAINS__', ''.join(f'<option>{d}</option>' for d in HRI_DOMAINS))
 
     def finished_ids():

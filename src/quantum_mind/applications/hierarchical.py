@@ -37,6 +37,7 @@ Examples
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 
@@ -106,7 +107,7 @@ class HierarchicalPosterior:
     design, options :
         Passed through to the model.
     """
-    model_cls: type
+    model_cls: Any
     people: list
     x: np.ndarray
     mu: np.ndarray
@@ -168,7 +169,7 @@ class HierarchicalPosterior:
                'acceptance': (float(self.acceptance.min()), float(self.acceptance.max()))}
         # Predicted probabilities are identified even where parameters are not (ridges, periodic copies).
         thin = max(self.x.shape[1] // 100, 1)
-        pred_series = {}
+        pred_series: dict = {}
         for c in range(self.x.shape[0]):
             for j in range(0, self.x.shape[1], thin):
                 for i in range(self.x.shape[2]):
@@ -255,7 +256,7 @@ def fit_hierarchical(model_cls, data_by_person, design=None, *, draws=1000, warm
         if init != 'pooled':
             raise ValueError("init must be a dict or 'pooled'")
         from ..core.fit import fit
-        pooled = {}
+        pooled: dict = {}
         for d in data_by_person.values():
             for cond, counts in d.items():
                 pooled[cond] = pooled.get(cond, 0) + np.asarray(counts, float)
@@ -281,7 +282,7 @@ def fit_hierarchical(model_cls, data_by_person, design=None, *, draws=1000, warm
         ll = np.array([loglik(x[i], p) for i, p in enumerate(people)])
         scale = np.full(P, 2.38 ** 2 / k * 0.5)
         prop = np.stack([np.eye(k)] * P)
-        hist = [[] for _ in range(P)]
+        hist: list[list] = [[] for _ in range(P)]
         mu, sigma = x.mean(axis=0), np.eye(k)
         for it in range(warmup + draws):
             mu, sigma = _niw_draw(x, mu0, kappa0, psi0, nu0, rng)

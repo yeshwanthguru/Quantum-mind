@@ -285,9 +285,12 @@ def belief_circuit(model, events, queries, form='dynamic'):
             if form == 'dynamic': qc.reset(a)
         if t in queries:
             if form == 'dynamic': qc.measure(s[0], c[k])
-            else: qc.cx(s[0], qa[k])
+            else:
+                assert qa is not None
+                qc.cx(s[0], qa[k])
             k += 1
     if form == 'deferred':
+        assert qa is not None
         for j in range(nq): qc.measure(qa[j], c[j])
 
     def decode(counts):

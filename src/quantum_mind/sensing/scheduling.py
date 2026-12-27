@@ -30,6 +30,7 @@ gives no advantage here, and the benchmark measures that rather than assuming it
 from __future__ import annotations
 
 import itertools
+from typing import Any, Callable
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -39,8 +40,8 @@ from .sensors import atom_interferometer_accelerometer, mems_accelerometer
 
 __all__ = ['InterrogationProblem', 'Schedule', 'schedule_interrogations', 'random_mission']
 
-SOLVERS = {'exact': exhaustive, 'annealing': simulated_annealing, 'greedy descent': greedy_descent, 'random sampling': random_sampling,
-           'qaoa': qaoa}
+SOLVERS: dict[str, Callable[..., Any]] = {'exact': exhaustive, 'annealing': simulated_annealing, 'greedy descent': greedy_descent,
+                                          'random sampling': random_sampling, 'qaoa': qaoa}
 
 
 @dataclass
@@ -126,7 +127,7 @@ class InterrogationProblem:
         """Position variance at every step for a set of slots (the Kalman covariance recursion, no simulation noise)."""
         F, Q = self._F, self._Q
         P = self._P0.copy()
-        due = {}
+        due: dict = {}
         for i in slots:
             due.setdefault(int(self._slot_step[i]), []).append(1.0 / max(self.contrast[i], 1e-3) ** 2)
         var = np.empty(len(self.grid))
@@ -206,7 +207,7 @@ class InterrogationProblem:
 
     def greedy(self):
         """Forward selection on the exact objective: add the slot that lowers it most, k times."""
-        chosen = []
+        chosen: list = []
         for _ in range(self.k):
             best = min((i for i in self.feasible if i not in chosen), key=lambda i: self.objective(chosen + [i]))
             chosen.append(int(best))
