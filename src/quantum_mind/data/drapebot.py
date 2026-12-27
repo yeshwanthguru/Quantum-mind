@@ -68,7 +68,7 @@ def read_xlsx(path, sheet=1):
                 inline = c.find('m:is', _NS)
                 val = None if inline is None else ''.join(t.text or '' for t in inline.iter('{%s}t' % _NS['m']))
             else:
-                val = strings[int(v.text or 0)] if c.get('t') == 's' else v.text
+                val = (strings[int(v.text)] if v.text is not None else None) if c.get('t') == 's' else v.text
             cells[_col(c.get('r'))] = val
         rows.append([cells.get(i) for i in range(max(cells) + 1)] if cells else [])
     return rows
