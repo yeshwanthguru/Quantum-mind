@@ -625,6 +625,7 @@ Quantum computing for robot algorithms: robot problems as QUBOs, classical basel
 - `grasp_selection(quality, conflict, k, penalty=None)`: Choose exactly ``k`` grasps of high total quality that do not conflict.
 - `greedy_descent(qubo, restarts=20, seed=0)`: Best-improvement single-bit descent from random starts (the simplest classical baseline).
 - `multi_robot_allocation(costs, balance=0.0, penalty=None)`: Assign every task to exactly one robot.
+- `parallel_tempering(qubo, sweeps=500, n_replicas=16, t_min=None, t_max=None, seed=0)`: Parallel tempering (replica-exchange Monte Carlo) with single-flip Metropolis sweeps (classical baseline).
 - `qaoa(qubo, depth=2, restarts=3, shots=1000, maxiter=150, seed=0)`: QAOA through Qiskit's ``QAOAAnsatz``, simulated exactly (at most 16 qubits).
 - `random_sampling(qubo, shots=1000, seed=0)`: Best of ``shots`` uniformly random bit strings: the null baseline for any sampling-based solver.
 - **class `RobotProblem(name: 'str', qubo: 'Qubo', objective: 'Callable', feasible: 'Callable', decode: 'Callable') -> None`**: A robot problem with its QUBO encoding.
@@ -632,6 +633,7 @@ Quantum computing for robot algorithms: robot problems as QUBOs, classical basel
 - `simulated_annealing(qubo, sweeps=1000, restarts=10, t_start=None, t_end=None, seed=0)`: Single-bit-flip simulated annealing with a geometric schedule (classical baseline).
 - `slot_scheduling(conflicts, n_slots, penalty=None)`: Give every robot a time slot so that conflicting robots never share one.
 - **class `SolverResult(x: 'np.ndarray', energy: 'float', method: 'str', info: 'dict' = <factory>) -> None`**: What a solver returns.
+- `tabu_search(qubo, iters=None, tenure=None, restarts=5, seed=0)`: Single-flip tabu search (classical baseline for problems too large to enumerate).
 
 ## `quantum_mind.sensing`
 

@@ -7,6 +7,11 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Tabu search and parallel tempering QUBO solvers (`quantum_mind.computing.tabu_search`, `parallel_tempering`) and a
+  scaling study beyond enumeration (`benchmarks/qubo_scaling_benchmark.py`, simulated instances up to 160 variables).
+  Tabu search found the best known plan on every instance; parallel tempering and simulated annealing fell far behind
+  on the penalty encodings (single-flip moves), and QAOA (exact simulation, 12 variables at most) was optimal in 50-60%
+  of allocation and grasp instances against 100% for greedy descent and tabu search.
 - 3D strapdown inertial navigation with a 15-state error-state Kalman filter (`quantum_mind.sensing.ins`) and
   Allan-variance tools (`quantum_mind.sensing.allan`: overlapping Allan deviation and a non-negative least-squares fit
   of quantisation, white noise, bias instability and rate random walk). `benchmarks/ins_eskf_benchmark.py`

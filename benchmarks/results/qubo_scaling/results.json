@@ -1,0 +1,1268 @@
+{
+ "allocation 3x4": {
+  "variables": 12,
+  "instances": 10,
+  "exact_reference": true,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.004864025115966797,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 1.5478490338742341,
+    "optimal_or_best_known": 0.4,
+    "seconds": 0.4535287141799927,
+    "gaps": [
+     0.0,
+     0.0,
+     0.802917206498865,
+     4.72589768884076,
+     3.0246204817943543,
+     0.0,
+     2.673744092814836,
+     0.0,
+     1.840505922169676,
+     2.41080494662385
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.12662198543548583,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.2512333869934082,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "random sampling": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 1.900066981968721,
+    "optimal_or_best_known": 0.4,
+    "seconds": 0.0006842374801635742,
+    "gaps": [
+     2.924362635240975,
+     0.0,
+     0.0,
+     0.0,
+     3.1528437362171964,
+     6.294754835088089,
+     4.029594242674051,
+     2.1344729739548214,
+     0.4646413965120786,
+     0.0
+    ]
+   },
+   "QAOA (depth 2)": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.948531764365965,
+    "optimal_or_best_known": 0.6,
+    "seconds": 2.340073800086975,
+    "gaps": [
+     0.0,
+     4.65834470450206,
+     0.0,
+     1.4711749108579326,
+     0.0,
+     0.0,
+     0.0,
+     2.1344729739548214,
+     0.0,
+     1.2213250543448364
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 1.0,
+   "holm_p": 1.0
+  }
+ },
+ "allocation 4x10": {
+  "variables": 40,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 1.0218314894784384,
+    "optimal_or_best_known": 0.3,
+    "seconds": 0.010760784149169922,
+    "gaps": [
+     2.58866234921215,
+     0.0,
+     2.3571255325634652,
+     3.385135794991527,
+     0.47707315191896527,
+     0.07864423066870785,
+     0.0,
+     0.4390171498642488,
+     0.0,
+     0.8926566855653206
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 15.173433807670696,
+    "optimal_or_best_known": 0.0,
+    "seconds": 1.3399211883544921,
+    "gaps": [
+     10.820199624904788,
+     12.104645648185425,
+     10.229237027734406,
+     17.5536295282773,
+     20.064211344829083,
+     14.571819235483282,
+     15.908857953891811,
+     15.574382836401853,
+     20.22624258078995,
+     14.68111229620908
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.24564263820648194,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 7.805427492040444,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.672122573852539,
+    "gaps": [
+     7.943113890474109,
+     5.056853213234859,
+     9.52330396375205,
+     12.218660346847827,
+     7.5520008548355335,
+     3.6942939181821544,
+     7.532999142436687,
+     7.305979999922812,
+     10.986920365735564,
+     6.240149224982844
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.0031814098358154295,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ },
+ "allocation 6x15": {
+  "variables": 90,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 4.560659551367233,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.02884674072265625,
+    "gaps": [
+     2.150112767194372,
+     5.927688890217354,
+     6.487216332489808,
+     4.245047685973233,
+     1.6755645000709478,
+     6.984765397431431,
+     4.6642848239777095,
+     6.124483965034358,
+     3.387621200175346,
+     3.959809951107772
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 40.202355151784374,
+    "optimal_or_best_known": 0.0,
+    "seconds": 2.460906505584717,
+    "gaps": [
+     44.20127404845991,
+     47.326497738121276,
+     37.90923561863195,
+     33.05087023450126,
+     28.11713177999249,
+     50.126607906024375,
+     49.13777192142608,
+     29.858473149892887,
+     42.544563473960665,
+     39.75112564683282
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.4936471223831177,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 26.46805456558554,
+    "optimal_or_best_known": 0.0,
+    "seconds": 1.161287784576416,
+    "gaps": [
+     22.88892653047631,
+     26.145054436793544,
+     32.67590336265681,
+     19.55628258819023,
+     30.671671077145348,
+     30.973348921948016,
+     27.226228475934974,
+     26.640447814878385,
+     30.817983688084013,
+     17.084698759747752
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.012369585037231446,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ },
+ "allocation 8x20": {
+  "variables": 160,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 7.996353709130363,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.06949353218078613,
+    "gaps": [
+     5.386607415590788,
+     11.289880783156661,
+     4.517662876408522,
+     6.421682193221756,
+     11.684271426857805,
+     9.693944664874223,
+     6.550066682893117,
+     7.82078465964014,
+     6.6429069745522185,
+     9.955729414108404
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 63.02791726478705,
+    "optimal_or_best_known": 0.0,
+    "seconds": 4.585709095001221,
+    "gaps": [
+     69.3608437122179,
+     61.86389991526755,
+     48.74139280798441,
+     52.314956081009555,
+     71.33535261113595,
+     58.454769763729445,
+     67.97636291821587,
+     76.25347611765142,
+     63.96954258901678,
+     60.008576131641675
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.9702051162719727,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 51.18844317541617,
+    "optimal_or_best_known": 0.0,
+    "seconds": 2.1728825330734254,
+    "gaps": [
+     51.31182418950593,
+     50.28912990732124,
+     46.14887081550181,
+     55.714562301118704,
+     49.85070754740185,
+     60.21241737958286,
+     49.10717833134302,
+     57.2962382152009,
+     40.69511631631312,
+     51.25838675087216
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.038241124153137206,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ },
+ "scheduling 3": {
+  "variables": 12,
+  "instances": 10,
+  "exact_reference": true,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.005151057243347168,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.42375051975250244,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.12287402153015137,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.2500431776046753,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "random sampling": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.0006315231323242188,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "QAOA (depth 2)": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 4.9706731796264645,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 1.0,
+   "holm_p": 1.0
+  }
+ },
+ "scheduling 10": {
+  "variables": 40,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.012244272232055663,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 1.2,
+    "optimal_or_best_known": 0.3,
+    "seconds": 1.308354377746582,
+    "gaps": [
+     2.0,
+     0.0,
+     3.0,
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     2.0
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.22030916213989257,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.6592566728591919,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.0037187814712524416,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 1.0,
+   "holm_p": 1.0
+  }
+ },
+ "scheduling 25": {
+  "variables": 100,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.028141331672668458,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 5.8,
+    "optimal_or_best_known": 0.0,
+    "seconds": 3.2177942276000975,
+    "gaps": [
+     4.0,
+     5.0,
+     6.0,
+     10.0,
+     4.0,
+     8.0,
+     8.0,
+     6.0,
+     3.0,
+     4.0
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.5977225303649902,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 3.3,
+    "optimal_or_best_known": 0.0,
+    "seconds": 1.5465941429138184,
+    "gaps": [
+     3.0,
+     2.0,
+     3.0,
+     4.0,
+     3.0,
+     5.0,
+     4.0,
+     4.0,
+     3.0,
+     2.0
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.015215015411376953,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ },
+ "scheduling 40": {
+  "variables": 160,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.2,
+    "optimal_or_best_known": 0.8,
+    "seconds": 0.05526118278503418,
+    "gaps": [
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 9.6,
+    "optimal_or_best_known": 0.0,
+    "seconds": 4.340913534164429,
+    "gaps": [
+     10.0,
+     7.0,
+     15.0,
+     8.0,
+     9.0,
+     11.0,
+     9.0,
+     11.0,
+     6.0,
+     10.0
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.8563749551773071,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 7.2,
+    "optimal_or_best_known": 0.0,
+    "seconds": 2.184367370605469,
+    "gaps": [
+     9.0,
+     6.0,
+     10.0,
+     8.0,
+     5.0,
+     6.0,
+     8.0,
+     9.0,
+     4.0,
+     7.0
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.03642380237579346,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ },
+ "grasps 12": {
+  "variables": 12,
+  "instances": 10,
+  "exact_reference": true,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.005181407928466797,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.34183464826320853,
+    "optimal_or_best_known": 0.2,
+    "seconds": 0.48383464813232424,
+    "gaps": [
+     0.0,
+     0.4999116341276828,
+     0.5950139483945911,
+     0.6330165593878689,
+     0.3462030951999555,
+     0.0,
+     0.027903900429756767,
+     0.27355166626434135,
+     0.4845124496106794,
+     0.558233229217209
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.13334808349609376,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.26911215782165526,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "random sampling": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.30511680471191827,
+    "optimal_or_best_known": 0.2,
+    "seconds": 0.0007085323333740235,
+    "gaps": [
+     0.0,
+     0.13346652584236995,
+     0.14732869694840645,
+     0.27063674348361655,
+     0.3694275040712003,
+     0.1830334603320498,
+     0.734471115918415,
+     0.0,
+     0.1134711271268678,
+     1.0993328733962573
+    ]
+   },
+   "QAOA (depth 2)": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.062087684132648625,
+    "optimal_or_best_known": 0.5,
+    "seconds": 3.7536489486694338,
+    "gaps": [
+     0.04554272813757265,
+     0.0,
+     0.047850144698146746,
+     0.0,
+     0.0,
+     0.024242948854092727,
+     0.0,
+     0.04447893627776178,
+     0.0,
+     0.45876208335891233
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 1.0,
+   "holm_p": 1.0
+  }
+ },
+ "grasps 40": {
+  "variables": 40,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.43218402226620417,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.014179158210754394,
+    "gaps": [
+     0.5504239775517457,
+     0.3498555277923341,
+     0.6393403996716716,
+     0.5577187465573754,
+     0.32355226240096613,
+     0.3639029476209057,
+     0.5608820759046385,
+     0.33399424445173764,
+     0.4287003726626537,
+     0.21346966804801326
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 4.827127563092191,
+    "optimal_or_best_known": 0.0,
+    "seconds": 1.7849069118499756,
+    "gaps": [
+     5.869335143605202,
+     5.503355105487241,
+     5.644925788300426,
+     4.767312339059325,
+     4.087148133484266,
+     4.200666705947711,
+     3.9685215745642304,
+     4.580394723080819,
+     4.83938004679168,
+     4.810236070600999
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.3767848014831543,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 2.228553205977081,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.9626767635345459,
+    "gaps": [
+     2.09398697463101,
+     2.257156617631485,
+     2.959367601096698,
+     1.617072206491315,
+     2.3606392792237987,
+     1.839042319265932,
+     2.2368044094267514,
+     1.9708370274779368,
+     2.7478576515968625,
+     2.2027679729290153
+    ]
+   },
+   "random sampling": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 6.109740237850981,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.0038761615753173826,
+    "gaps": [
+     3.807426463742845,
+     5.015102886581994,
+     7.773805427196887,
+     4.876432962414256,
+     7.596716066481625,
+     8.592848129729951,
+     4.90206447888093,
+     6.7807992594824125,
+     4.545359438700349,
+     7.206847265298554
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ },
+ "grasps 100": {
+  "variables": 100,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 3.982710566303532,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.026217317581176756,
+    "gaps": [
+     4.8876057483665605,
+     2.976157624376393,
+     5.254525816816689,
+     3.3502612046488878,
+     3.3426991100280468,
+     3.6625216435356904,
+     4.567911152559587,
+     2.5271280129415317,
+     5.105822586508132,
+     4.152472763253805
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 22.93822128673715,
+    "optimal_or_best_known": 0.0,
+    "seconds": 3.3940714836120605,
+    "gaps": [
+     21.633338635361127,
+     25.135028468815086,
+     22.857463316300283,
+     21.646472908481535,
+     25.99259080287991,
+     20.53938343928269,
+     24.931885583662442,
+     22.661866397963564,
+     25.93090960510625,
+     18.05327370951862
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 0.6863877058029175,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 17.046101553970296,
+    "optimal_or_best_known": 0.0,
+    "seconds": 1.6692645788192748,
+    "gaps": [
+     17.64406619203308,
+     17.253965909027464,
+     18.32388928903936,
+     15.392760288421952,
+     18.662159166452007,
+     16.788194464940073,
+     17.96785607946488,
+     17.213421469868276,
+     14.013453141486808,
+     17.20124953896903
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.015493679046630859,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ },
+ "grasps 160": {
+  "variables": 160,
+  "instances": 10,
+  "exact_reference": false,
+  "solvers": {
+   "greedy descent": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 11.97005904094576,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.05571577548980713,
+    "gaps": [
+     11.175523167801636,
+     13.902061430236863,
+     12.244977222265707,
+     11.152235506391886,
+     12.447548290136476,
+     9.981769775475172,
+     13.523443185843671,
+     11.48658728396206,
+     11.78300201342336,
+     12.00344253392078
+    ]
+   },
+   "simulated annealing": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 51.794766342479065,
+    "optimal_or_best_known": 0.0,
+    "seconds": 5.01873779296875,
+    "gaps": [
+     56.92967541249827,
+     51.95254322210214,
+     49.84881438696259,
+     52.211986140333,
+     48.144195056700056,
+     50.17966630852901,
+     54.328700337574546,
+     51.156034392158766,
+     49.90208158097418,
+     53.29396658695812
+    ]
+   },
+   "tabu search": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 0.0,
+    "optimal_or_best_known": 1.0,
+    "seconds": 1.0434036016464234,
+    "gaps": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "parallel tempering": {
+    "feasible": 1.0,
+    "mean_gap_feasible": 43.707749023236815,
+    "optimal_or_best_known": 0.0,
+    "seconds": 2.4257938623428346,
+    "gaps": [
+     39.961469842269864,
+     44.985321273092374,
+     44.005738582967794,
+     43.610762262099435,
+     45.570383412585386,
+     44.836669950225996,
+     46.327727672464434,
+     44.61088565680789,
+     41.66665732687838,
+     41.50187425297649
+    ]
+   },
+   "random sampling": {
+    "feasible": 0.0,
+    "mean_gap_feasible": null,
+    "optimal_or_best_known": 0.0,
+    "seconds": 0.040476441383361816,
+    "gaps": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "tabu_vs_pt": {
+   "p": 0.0024993751562109472,
+   "holm_p": 0.02999250187453137
+  }
+ }
+}

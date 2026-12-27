@@ -45,3 +45,15 @@ $$
 Qiskit's `QAOAAnsatz`; the adapter reports the probability mass on the exact optimum, the approximation ratio
 $(E_{\max} - \langle H_C\rangle)/(E_{\max} - E_{\min})$ and the best of $S$ sampled strings. A uniformly random sampler with the same
 $S$ finds the optimum with probability $1 - (1 - 2^{-n})^S$ (`random_sampling`), which is the number a sampling solver has to beat.
+
+## Tabu search and parallel tempering
+
+`quantum_mind.computing.tabu_search`. With $h_i=\ell_i+\sum_j S_{ij}x_j$ the local field ($\ell$ the linear terms, $S$ the
+symmetrised couplings), flipping bit $i$ changes the energy by $\Delta_i=(1-2x_i)h_i$. Each step takes the smallest $\Delta_i$ among
+bits not flipped in the last $t$ steps (the tenure), unless the move gives a new best energy (aspiration), and updates
+$h\leftarrow h+(1-2x_i)S_{:,i}$ in $O(n)$.
+
+`quantum_mind.computing.parallel_tempering`. Replicas at temperatures $T_1<\dots<T_R$ (geometric) each make Metropolis single-flip
+sweeps; neighbours $r, r+1$ then exchange configurations with probability $\min\{1,\exp[(1/T_r-1/T_{r+1})(E_r-E_{r+1})]\}$, which
+keeps every replica at equilibrium at its own temperature. The default range runs from the median single-flip barrier at a greedy
+local minimum down to a thousandth of it.

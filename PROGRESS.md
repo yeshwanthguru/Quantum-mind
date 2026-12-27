@@ -137,3 +137,14 @@ what a person still has to do.
   accelerometer stand-in: −0.07 m (1 s) and −0.10 m (5 s), Holm p = 0.015; +0.69 m at 20 s, p = 0.71 (gyro errors
   dominate). Atlas entry, math sections in `docs/math/sensing.md`, tests `tests/test_ins_allan.py` (4).
 - For a person: validate on a real IMU log (for example a public data set once its host is reachable).
+
+## 11. QAOA beyond enumeration — done (simulated instances)
+
+- `quantum_mind.computing.tabu_search` and `parallel_tempering` (classical baselines), tests in `tests/test_computing.py`.
+- `benchmarks/qubo_scaling_benchmark.py` → `benchmarks/results/qubo_scaling/`: allocation, scheduling and grasp
+  instances from 12 to 160 variables, 10 instances per size, reported as valid-plan rate, extra cost and seconds.
+  Tabu reached the best known plan on all instances; PT and SA well behind (allocation 8x20: +51 and +63); random
+  sampling finds no valid plan from 40 variables; QAOA (≤12 variables) optimal in 60% (allocation) and 50% (grasps)
+  vs 100% for greedy and tabu. Tabu vs PT paired test Holm p = 0.03 at every size above 12 variables except scheduling 10.
+- Caveat: above 20 variables the reference is the best plan any solver found (no exact optimum).
+- PT finding: single-flip PT cannot swap selections across exactly-k penalty barriers (documented in its docstring).

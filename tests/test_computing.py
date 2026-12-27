@@ -86,3 +86,34 @@ def test_qaoa_adapter_returns_a_valid_distribution_summary():
     assert r.info['p_optimal'] > 1 / 2 ** p.qubo.n                       # better than a uniform guess
     with pytest.raises(ValueError):
         qaoa(multi_robot_allocation(np.ones((5, 4))).qubo)                # 20 variables
+
+
+def test_tabu_and_parallel_tempering_find_small_optima_and_scale():
+    import numpy as np
+    from quantum_mind.computing import grasp_selection, multi_robot_allocation, parallel_tempering, tabu_search
+    rng = np.random.default_rng(3)
+    p = multi_robot_allocation(rng.uniform(1, 10, (3, 5)), balance=1.0)
+    best = p.optimum()[1]
+    for solver in (tabu_search, parallel_tempering):
+        r = solver(p.qubo, seed=1)
+        assert p.feasible(r.x) and abs(p.objective(r.x) - best) < 1e-9
+        assert abs(r.energy - p.qubo.energy(r.x)) < 1e-9
+    q = rng.uniform(0, 1, 60)
+    big = grasp_selection(q, np.zeros((60, 60)), 15)            # no conflicts: optimum = 15 best grasps
+    x = tabu_search(big.qubo, seed=0).x
+    assert big.feasible(x) and abs(big.objective(x) + np.sort(q)[-15:].sum()) < 1e-6
+    # single-flip parallel tempering stays feasible but cannot swap grasps across the penalty barrier (documented)
+    x = parallel_tempering(big.qubo, seed=0).x
+    assert big.feasible(x) and big.objective(x) > -np.sort(q)[-15:].sum() - 1e-9
+
+
+def test_qubo_scaling_benchmark_quick_runs():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location('qsb', Path(__file__).parents[1] / 'benchmarks' / 'qubo_scaling_benchmark.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.SIZES = {'allocation': [(2, 3)], 'scheduling': [3], 'grasps': [8]}
+    out = mod.run(quick=True)
+    assert all(r['solvers']['tabu search']['feasible'] == 1.0 for r in out.values())
+    assert '# QUBO scaling' in mod.to_markdown(out)

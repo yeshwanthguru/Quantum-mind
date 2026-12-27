@@ -15,7 +15,8 @@ import numpy as np
 
 from .._optional import require
 
-__all__ = ['SolverResult', 'exhaustive', 'simulated_annealing', 'greedy_descent', 'random_sampling', 'qaoa']
+__all__ = ['SolverResult', 'exhaustive', 'simulated_annealing', 'greedy_descent', 'random_sampling', 'tabu_search',
+           'parallel_tempering', 'qaoa']
 
 
 @dataclass
@@ -150,6 +151,124 @@ def random_sampling(qubo, shots=1000, seed=0):
     e = qubo.energy(X.astype(float))
     k = int(np.argmin(e))
     return SolverResult(X[k], float(e[k]), 'random sampling', dict(shots=shots))
+
+
+def tabu_search(qubo, iters=None, tenure=None, restarts=5, seed=0):
+    """Single-flip tabu search (classical baseline for problems too large to enumerate).
+
+    Each step makes the best flip that is not tabu (a flipped bit stays tabu for ``tenure`` steps) unless it gives a new
+    best energy (aspiration). Flip gains are updated incrementally, so a step costs O(n).
+
+    Parameters
+    ----------
+    qubo : Qubo
+    iters : int, optional
+        Steps per restart (default ``max(1000, 50 n)``).
+    tenure : int, optional
+        Tabu tenure (default ``max(5, n // 8)``).
+    restarts : int, optional
+    seed : int, optional
+
+    Returns
+    -------
+    SolverResult
+    """
+    rng = np.random.default_rng(seed)
+    lin, sym = _coupling(qubo)
+    n = qubo.n
+    iters = iters or max(1000, 50 * n)
+    tenure = tenure or max(5, n // 8)
+    best_x, best_e = None, np.inf
+    for _ in range(restarts):
+        x = rng.integers(0, 2, n).astype(float)
+        field_ = lin + sym @ x
+        e = qubo.energy(x)
+        run_best, run_x = e, x.copy()
+        tabu = np.full(n, -1)
+        for it in range(iters):
+            delta = (1 - 2 * x) * field_
+            allowed = (tabu < it) | (e + delta < run_best - 1e-12)
+            if not allowed.any():
+                allowed[:] = True
+            cand = np.where(allowed, delta, np.inf)
+            i = int(np.flatnonzero(cand == cand.min())[rng.integers(0, int(np.sum(cand == cand.min())))])
+            d = 1 - 2 * x[i]
+            x[i] += d
+            e += delta[i]
+            field_ += d * sym[:, i]
+            tabu[i] = it + tenure
+            if e < run_best - 1e-12:
+                run_best, run_x = e, x.copy()
+        e_run = qubo.energy(run_x)
+        if e_run < best_e:
+            best_x, best_e = run_x.copy(), e_run
+    return SolverResult(best_x.astype(int), float(best_e), 'tabu search', dict(iters=iters, tenure=tenure))
+
+
+def parallel_tempering(qubo, sweeps=500, n_replicas=16, t_min=None, t_max=None, seed=0):
+    """Parallel tempering (replica-exchange Monte Carlo) with single-flip Metropolis sweeps (classical baseline).
+
+    ``n_replicas`` copies run at geometrically spaced temperatures; after every sweep neighbouring replicas swap
+    configurations with the Metropolis probability, so hot replicas carry cold ones over penalty barriers.
+
+    Like :func:`simulated_annealing` it moves by single flips, so on penalty encodings where two feasible answers differ
+    by a swap (exactly-``k`` constraints) the objective only matters at temperatures where the penalty barrier is
+    frozen; there :func:`tabu_search` is much stronger. Report both.
+
+    Parameters
+    ----------
+    qubo : Qubo
+    sweeps : int, optional
+    n_replicas : int, optional
+    t_min, t_max : float, optional
+        Temperature range (default: the median single-flip barrier at a greedy local minimum, and a thousandth of it).
+    seed : int, optional
+
+    Returns
+    -------
+    SolverResult
+    """
+    rng = np.random.default_rng(seed)
+    lin, sym = _coupling(qubo)
+    n = qubo.n
+    X = rng.integers(0, 2, (n_replicas, n)).astype(float)
+    if t_min is None or t_max is None:                        # temperatures from the barriers around a local minimum
+        x = X[0].copy()
+        while True:
+            delta = (1 - 2 * x) * (lin + sym @ x)
+            i = int(np.argmin(delta))
+            if delta[i] >= -1e-12:
+                break
+            x[i] += 1 - 2 * x[i]
+        steps = delta[delta > 1e-12]
+        barrier = float(np.median(steps)) if len(steps) else 1.0
+        t_max = t_max or barrier
+        t_min = t_min or barrier * 1e-3
+    T = t_min * (t_max / t_min) ** (np.arange(n_replicas) / max(n_replicas - 1, 1))
+    F = lin + X @ sym.T                                       # local fields, one row per replica
+    E = qubo.energy(X)
+    best_i = int(np.argmin(E))
+    best_x, best_e = X[best_i].copy(), float(E[best_i])
+    for _ in range(sweeps):
+        for i in rng.permutation(n):
+            d = 1 - 2 * X[:, i]
+            delta = d * F[:, i]
+            acc = (delta <= 0) | (rng.random(n_replicas) < np.exp(-np.clip(delta, 0, None) / T))
+            if acc.any():
+                X[acc, i] += d[acc]
+                E[acc] += delta[acc]
+                F[acc] += (d[acc])[:, None] * sym[i][None, :]
+        k = int(np.argmin(E))
+        if E[k] < best_e - 1e-12:
+            best_x, best_e = X[k].copy(), float(E[k])
+        for r in range(rng.integers(0, 2), n_replicas - 1, 2):     # swap neighbours (alternating even/odd pairs)
+            a = (1 / T[r] - 1 / T[r + 1]) * (E[r] - E[r + 1])
+            if a >= 0 or rng.random() < np.exp(a):
+                for M in (X, F):
+                    M[[r, r + 1]] = M[[r + 1, r]]
+                E[[r, r + 1]] = E[[r + 1, r]]
+    best_e = qubo.energy(best_x)
+    return SolverResult(best_x.astype(int), float(best_e), 'parallel tempering', dict(sweeps=sweeps, replicas=n_replicas))
 
 
 def qaoa(qubo, depth=2, restarts=3, shots=1000, maxiter=150, seed=0):
