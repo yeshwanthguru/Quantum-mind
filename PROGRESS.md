@@ -126,3 +126,14 @@ what a person still has to do.
   protocol, refusal without accelerometer, corrupt replies, watchdog on a silent servo, e-stop latch and refused release.
 - For a person: run on a real X-series servo with an IMU on the horn, check control-table addresses for the model,
   wire a physical e-stop (power cut) and a GPIO input for `estop`.
+
+## 12. Sensing: 3D strapdown INS, error-state Kalman filter, Allan variance — done (simulated)
+
+- `quantum_mind.sensing.ins`: quaternion strapdown, `simulate_imu` (simulated trajectories with biases, bias walks,
+  noise), 15-state `ErrorStateKF` (Joseph-form position updates, error injection), `navigate`.
+- `quantum_mind.sensing.allan`: overlapping Allan deviation and NNLS fit of Q, N, B, K; `simulate_imu_noise`.
+- `benchmarks/ins_eskf_benchmark.py` (10 simulated 60 s trajectories): free strapdown 346 m RMS; ESKF with 1 s fixes
+  0.58 m, 5 s 1.49 m, 20 s 19.4 m; no-bias-state ablation 11.4 / 24.9 / 85.3 m (Holm p = 0.015 each). Low-drift
+  accelerometer stand-in: −0.07 m (1 s) and −0.10 m (5 s), Holm p = 0.015; +0.69 m at 20 s, p = 0.71 (gyro errors
+  dominate). Atlas entry, math sections in `docs/math/sensing.md`, tests `tests/test_ins_allan.py` (4).
+- For a person: validate on a real IMU log (for example a public data set once its host is reachable).

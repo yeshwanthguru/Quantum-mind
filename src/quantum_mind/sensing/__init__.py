@@ -10,6 +10,9 @@ sensor's numbers, whether a slow, almost drift-free quantum sensor changes a rob
 * :class:`Sensor`, :func:`mems_accelerometer`, :func:`atom_interferometer_accelerometer`: accelerometer models.
 * :func:`simulate_dead_reckoning`, :func:`run_filter`, :func:`compare_sensor_suites`: a one-axis dead-reckoning study with a
   multi-rate Kalman filter.
+* :func:`strapdown_step`, :func:`simulate_imu`, :class:`ErrorStateKF`, :func:`navigate`: 3D strapdown navigation with a
+  15-state error-state Kalman filter (simulated data).
+* :func:`allan_deviation`, :func:`fit_allan`, :func:`simulate_imu_noise`: Allan variance and noise-term fitting.
 """
 from .dead_reckoning import DeadReckoningData, compare_sensor_suites, run_filter, simulate_dead_reckoning
 from .limits import RB87_WAVELENGTH_M, atom_interferometer_sensitivity, phase_sensitivity
@@ -21,3 +24,8 @@ __all__ = ['DeadReckoningData', 'Sensor', 'compare_sensor_suites', 'run_filter',
 from .scheduling import InterrogationProblem, Schedule, random_mission, schedule_interrogations   # noqa: E402
 
 __all__ += ['InterrogationProblem', 'Schedule', 'schedule_interrogations', 'random_mission']
+from .allan import allan_deviation, fit_allan, simulate_imu_noise   # noqa: E402
+from .ins import ErrorStateKF, IMUData, navigate, simulate_imu, strapdown_step   # noqa: E402
+
+__all__ += ['allan_deviation', 'fit_allan', 'simulate_imu_noise', 'ErrorStateKF', 'IMUData', 'navigate', 'simulate_imu',
+            'strapdown_step']

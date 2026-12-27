@@ -637,10 +637,16 @@ Quantum computing for robot algorithms: robot problems as QUBOs, classical basel
 
 Quantum sensing for robots: sensor models with their quantum limits, and fusion with classical sensors.
 
+- `allan_deviation(x, rate_hz, taus=None, n_taus=30)`: Overlapping Allan deviation.
 - `atom_interferometer_accelerometer(n_atoms=1000000.0, interrogation_time=0.1, cycle_time=1.0, contrast=0.5, bias_walk=1e-08, bias_std0=1e-06)`: A cold-atom interferometer accelerometer: slow, very sensitive, almost drift-free (illustrative values).
 - `atom_interferometer_sensitivity(n_atoms, interrogation_time, contrast=0.5, wavelength=7.8024e-07, scaling='sql')`: Single-shot acceleration sensitivity of a light-pulse atom interferometer.
 - `compare_sensor_suites(sensors, suites, duration=300.0, dt=0.01, accel_std=0.5, accel_tau=2.0, fix_period=None, fix_std=0.1, seeds=range(0, 10))`: Run the same simulated trajectories through several sensor suites.
 - **class `DeadReckoningData(dt: 'float', pos: 'np.ndarray', accel: 'np.ndarray', readings: 'dict', fixes: 'np.ndarray', sensors: 'list', accel_std: 'float', accel_tau: 'float', fix_period: 'float', fix_std: 'float') -> None`**: A simulated trajectory with the measurements of every sensor.
+- **class `ErrorStateKF(dt, accel_noise=0.02, gyro_noise=0.001, accel_walk=0.001, gyro_walk=1e-05, accel_bias=0.05, gyro_bias=0.002, estimate_biases=True, p0=None, v0=None, q0=None)`**: 15-state error-state Kalman filter for strapdown navigation with position fixes.
+  - `propagate(self, gyro, accel)`: Strapdown with bias-corrected samples, and covariance propagation.
+  - `update_position(self, z, std)`: Correct with a position fix ``z`` (navigation frame) of standard deviation ``std``.
+- `fit_allan(taus, adev, terms=('Q', 'N', 'B', 'K'), weights=None)`: Fit the noise terms to an Allan deviation curve (non-negative least squares on the variance).
+- **class `IMUData(t: 'np.ndarray', dt: 'float', gyro: 'np.ndarray', accel: 'np.ndarray', p: 'np.ndarray', v: 'np.ndarray', q: 'np.ndarray', ba: 'np.ndarray', bg: 'np.ndarray') -> None`**: Simulated IMU record. ``t`` (T,), ``gyro`` and ``accel`` (T, 3) measurements, truth ``p``, ``v`` (T+1, 3) and ``q`` (T+1, 4), and the true biases ``ba``, ``bg`` (T, 3).
 - **class `InterrogationProblem(slot_times, contrast, weights, k, duration=120.0, dt=0.1, accel_std=0.5, accel_tau=2.0, mems=None, quantum=None, min_contrast=0.3)`**: Choose ``k`` interrogation slots of a quantum accelerometer on a mission, to minimise weighted position error.
   - `greedy(self)`: Forward selection on the exact objective: add the slot that lowers it most, k times.
   - `local_quadratic(self, base)`: Quadratic model of the weighted variance around the schedule ``base``, exact within two flips of it.
@@ -652,6 +658,7 @@ Quantum sensing for robots: sensor models with their quantum limits, and fusion 
   - `uniform(self)`: Evenly spaced usable slots (the strong, simple baseline).
   - `variance(self, slots)`: Weighted position variance (m^2) for a set of slot indices: the quantity the QUBO model expands (``objective`` is its root).
 - `mems_accelerometer(rate_hz=100.0, noise_density_ug=100.0, bias_walk=0.0002, bias_std0=0.02)`: A MEMS accelerometer: fast, noisy, with a drifting bias (illustrative values).
+- `navigate(data, fix_period=None, fix_std=0.5, filter_kw=None, seed=0)`: Run strapdown navigation (``fix_period=None``) or the error-state filter with position fixes on ``data``.
 - `phase_sensitivity(n_probes, repeats=1, scaling='sql')`: Smallest phase resolvable with ``n_probes`` probes repeated ``repeats`` times.
 - `random_mission(seed, n_slots=14, k=4, duration=120.0, dt=0.1, unusable=0.25, **kw)`: A random mission: slots spread over the window, some with too little contrast, and two phases where accuracy matters most.
 - `RB87_WAVELENGTH_M` (constant)
@@ -660,6 +667,32 @@ Quantum sensing for robots: sensor models with their quantum limits, and fusion 
 - `schedule_interrogations(problem, method='exact', start='uniform', rounds=3, polish=False, seed=0, **solver_kw)`: Schedule the quantum sensor: iterate a local quadratic QUBO solved by a thread 1 solver.
 - **class `Sensor(name: 'str', rate_hz: 'float', noise_std: 'float', bias_walk: 'float', bias_std0: 'float') -> None`**: One accelerometer.
 - `simulate_dead_reckoning(sensors, duration=300.0, dt=0.01, accel_std=0.5, accel_tau=2.0, fix_period=None, fix_std=0.1, seed=0)`: Simulate a trajectory and the readings of every sensor.
+- `simulate_imu(duration=60.0, rate_hz=100.0, accel_noise=0.02, gyro_noise=0.001, accel_bias=0.05, gyro_bias=0.002, accel_walk=0.001, gyro_walk=1e-05, perfect=False, seed=0)`: A smooth 3D trajectory (a vehicle or arm moving through space) and its IMU samples (simulated data).
+- `simulate_imu_noise(n, rate_hz, N=0.0, K=0.0, bias=0.0, rng=None)`: Rate samples with white noise of density ``N`` and a bias random walk of density ``K`` (simulated).
+- `strapdown_step(p, v, q, gyro, accel, dt)`: One strapdown update. Returns the new ``(p, v, q)``.
+
+## `quantum_mind.sensing.ins`
+
+Three-dimensional strapdown inertial navigation with an error-state Kalman filter (classical; simulated data).
+
+- **class `ErrorStateKF(dt, accel_noise=0.02, gyro_noise=0.001, accel_walk=0.001, gyro_walk=1e-05, accel_bias=0.05, gyro_bias=0.002, estimate_biases=True, p0=None, v0=None, q0=None)`**: 15-state error-state Kalman filter for strapdown navigation with position fixes.
+  - `propagate(self, gyro, accel)`: Strapdown with bias-corrected samples, and covariance propagation.
+  - `update_position(self, z, std)`: Correct with a position fix ``z`` (navigation frame) of standard deviation ``std``.
+- **class `IMUData(t: 'np.ndarray', dt: 'float', gyro: 'np.ndarray', accel: 'np.ndarray', p: 'np.ndarray', v: 'np.ndarray', q: 'np.ndarray', ba: 'np.ndarray', bg: 'np.ndarray') -> None`**: Simulated IMU record. ``t`` (T,), ``gyro`` and ``accel`` (T, 3) measurements, truth ``p``, ``v`` (T+1, 3) and ``q`` (T+1, 4), and the true biases ``ba``, ``bg`` (T, 3).
+- `navigate(data, fix_period=None, fix_std=0.5, filter_kw=None, seed=0)`: Run strapdown navigation (``fix_period=None``) or the error-state filter with position fixes on ``data``.
+- `quat_exp(phi)`: Quaternion of the rotation vector ``phi`` (radians).
+- `quat_mul(p, q)`: Hamilton product of quaternions ``(w, x, y, z)``.
+- `quat_to_rot(q)`: Rotation matrix of a unit quaternion.
+- `simulate_imu(duration=60.0, rate_hz=100.0, accel_noise=0.02, gyro_noise=0.001, accel_bias=0.05, gyro_bias=0.002, accel_walk=0.001, gyro_walk=1e-05, perfect=False, seed=0)`: A smooth 3D trajectory (a vehicle or arm moving through space) and its IMU samples (simulated data).
+- `strapdown_step(p, v, q, gyro, accel, dt)`: One strapdown update. Returns the new ``(p, v, q)``.
+
+## `quantum_mind.sensing.allan`
+
+Allan variance and fitting of the standard inertial noise terms.
+
+- `allan_deviation(x, rate_hz, taus=None, n_taus=30)`: Overlapping Allan deviation.
+- `fit_allan(taus, adev, terms=('Q', 'N', 'B', 'K'), weights=None)`: Fit the noise terms to an Allan deviation curve (non-negative least squares on the variance).
+- `simulate_imu_noise(n, rate_hz, N=0.0, K=0.0, bias=0.0, rng=None)`: Rate samples with white noise of density ``N`` and a bias random walk of density ``K`` (simulated).
 
 ## `quantum_mind.quantum`
 

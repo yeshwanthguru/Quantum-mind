@@ -251,6 +251,17 @@ PAGES['sensing'] = ('Quantum sensing for robots',
     a["true acceleration"]:::in --> m["MEMS: fast · noisy · drifting bias"]:::base --> z1["readings"]:::out
     a --> q["atom interferometer: slow · quantum-limited · stable"]:::op --> z2["readings"]:::out''',
       None, 'Kasevich, M., & Chu, S. (1992). Applied Physics B, 54, 321-332.', '16_quantum_sensing'),
+    M('3D strapdown INS with error-state Kalman filter', ['quantum_mind.sensing.ins.ErrorStateKF', 'quantum_mind.sensing.ins.navigate',
+                                                          'quantum_mind.sensing.ins.simulate_imu', 'quantum_mind.sensing.ins.IMUData',
+                                                          'quantum_mind.sensing.allan.fit_allan'],
+      'Full 3D strapdown navigation (quaternion attitude) corrected by position fixes through the standard 15-state error-state '
+      'Kalman filter (position, velocity, attitude, accelerometer and gyroscope biases), with Allan-variance tools to set the noise terms.',
+      '''flowchart LR
+    imu["IMU: gyro + accelerometer"]:::in --> sd["strapdown<br/>p, v, q"]:::op --> kf["error-state KF<br/>15 states"]:::op
+    fx["position fixes"]:::in --> kf
+    kf -->|inject + reset| sd
+    kf --> e["position error"]:::out''',
+      'classical ESKF without bias states (ablation); free strapdown', 'Sola, J. (2017). Quaternion kinematics for the error-state Kalman filter. arXiv:1711.02508.', None),
     M('Multi-rate Kalman dead reckoning', ['quantum_mind.sensing.simulate_dead_reckoning', 'quantum_mind.sensing.run_filter',
                                            'quantum_mind.sensing.compare_sensor_suites'],
       'A one-axis robot with an unknown acceleration, several accelerometers at different rates with drifting biases, and '
@@ -593,6 +604,7 @@ ORIGIN = {
     # quantum sensing for robots
     'Quantum sensing limits': ('published', None),
     'Inertial sensor models': ('published', None),
+    '3D strapdown INS with error-state Kalman filter': ('published', None),
     'Multi-rate Kalman dead reckoning': ('extended', 'several accelerometers with their own rates and bias walks in one filter, and a paired comparison of sensor suites'),
     'Scheduling the quantum sensor with a QUBO': ('extended', 'a local quadratic QUBO built from exact Kalman-covariance flips and iterated, to schedule a slow quantum accelerometer; the ingredients (sensor selection, QUBO encodings, local search) are established'),
     # robot decision layer
@@ -689,6 +701,7 @@ CATEGORY = {
     # quantum sensing for robots
     'Quantum sensing limits': 'quantum',
     'Inertial sensor models': 'mixed',
+    '3D strapdown INS with error-state Kalman filter': 'classical',
     'Multi-rate Kalman dead reckoning': 'mixed',
     'Scheduling the quantum sensor with a QUBO': 'mixed',
     # robot decision layer

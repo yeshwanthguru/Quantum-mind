@@ -58,3 +58,33 @@ $J$ improves, so the iteration never ends worse than its start. One round from t
 $\sum_i F_i-\sum_{i<j}(F_i+F_j-F_{ij})$ for the variance reduction $F$; it is a poor model when readings are nearly redundant (if one
 reading does most of the work the sum cancels to about zero while the true gain is that of one reading), and in the benchmark a single
 round from the empty schedule has about 30% regret. Iterating the expand-and-solve loop removes the problem.
+
+## 3D strapdown navigation with an error-state Kalman filter
+
+`quantum_mind.sensing.ins`. Nominal state: position $p$, velocity $v$, attitude quaternion $q$ (body to navigation, $R=R(q)$),
+biases $b_a, b_g$. With measured specific force $\tilde a$ and angular rate $\tilde\omega$ and gravity $g=(0,0,-9.80665)$,
+one step of length $\Delta t$ is
+
+$$ a=R(\tilde a-b_a)+g,\quad p\leftarrow p+v\Delta t+\tfrac12 a\Delta t^2,\quad v\leftarrow v+a\Delta t,\quad
+q\leftarrow q\otimes\exp\!\big((\tilde\omega-b_g)\Delta t\big). $$
+
+The error state $\delta x=(\delta p,\delta v,\delta\theta,\delta b_a,\delta b_g)\in\mathbb R^{15}$ evolves as
+$\delta x_{k+1}=\Phi\,\delta x_k+G w_k$ with the non-zero blocks
+
+$$ \Phi_{p v}=I\Delta t,\quad \Phi_{v\theta}=-R[\tilde a-b_a]_\times\Delta t,\quad \Phi_{v b_a}=-R\Delta t,\quad
+\Phi_{\theta\theta}=R\{(\tilde\omega-b_g)\Delta t\}^{\!\top},\quad \Phi_{\theta b_g}=-I\Delta t, $$
+
+and process noise from the per-sample white noise ($\sigma_a\Delta t$, $\sigma_g\Delta t$ per step) and the bias random walks
+($w^2\Delta t$). A position fix $z=p+\nu$ gives $H=[I\ 0\ 0\ 0\ 0]$, the usual Kalman gain and a Joseph-form covariance update;
+the estimated error is injected into the nominal state ($q\leftarrow q\otimes\exp(\delta\theta)$) and reset to zero
+(Solà, 2017). The ablation freezes the bias states.
+
+## Allan variance
+
+`quantum_mind.sensing.allan`. For rate samples $y$ at interval $\Delta t$ and integrated signal $\theta$, the overlapping Allan
+variance at $\tau=m\Delta t$ is
+
+$$ \sigma^2(\tau)=\frac{1}{2\tau^2(N-2m)}\sum_{k}\big(\theta_{k+2m}-2\theta_{k+m}+\theta_k\big)^2 . $$
+
+The standard noise model $\sigma^2(\tau)=3Q^2/\tau^2+N^2/\tau+(2\ln2/\pi)B^2+K^2\tau/3$ is linear in $(Q^2,N^2,B^2,K^2)$ and is fitted by
+non-negative least squares with relative (inverse-variance) weights.

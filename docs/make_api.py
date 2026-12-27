@@ -36,6 +36,8 @@ MODULES = [
     'quantum_mind.embodied',
     'quantum_mind.computing',
     'quantum_mind.sensing',
+    'quantum_mind.sensing.ins',
+    'quantum_mind.sensing.allan',
     'quantum_mind.quantum',
     'quantum_mind.envs',
     'quantum_mind.problems',

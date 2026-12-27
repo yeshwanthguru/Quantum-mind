@@ -7,6 +7,12 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- 3D strapdown inertial navigation with a 15-state error-state Kalman filter (`quantum_mind.sensing.ins`) and
+  Allan-variance tools (`quantum_mind.sensing.allan`: overlapping Allan deviation and a non-negative least-squares fit
+  of quantisation, white noise, bias instability and rate random walk). `benchmarks/ins_eskf_benchmark.py`
+  (simulated): with fixes every 1 s the ESKF keeps RMS error at 0.58 m against 346 m free-running; dropping the
+  bias states costs 11-66 m; a low-drift accelerometer standing in for a cold-atom device helps by 0.07-0.10 m with
+  1-5 s fix gaps and not significantly at 20 s, because gyroscope errors dominate.
 - Dynamixel driver (`quantum_mind.embodied.DynamixelMotor`): one X-series servo over Protocol 2.0 behind
   `MotorHardware`, with `SerialStandIn`, a simulated servo on a fake serial port, for hardware-in-the-loop tests
   without hardware. Not yet run on a real servo.
