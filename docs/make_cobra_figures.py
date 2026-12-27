@@ -43,7 +43,7 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
 def train_models(seed: int = 0):
     rng = np.random.default_rng(999)
     x, z = simulate("context", 1000, rng)
-    cobra = COBRA(D, M, seed=seed, restarts=8, batch=100).fit(x, z)
+    cobra = COBRA(D, M, steps=300, seed=seed, restarts=16, finalists=4, batch=200).fit(x, z)
     bayes = GaussianBayesFilter(D).fit(x, z)
     return cobra, bayes
 

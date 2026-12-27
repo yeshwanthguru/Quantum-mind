@@ -7,6 +7,14 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- COBRA training is now reliable on the simulated context task: exact gradients (reverse mode through every frame
+  and through the matrix exponential, checked against finite differences, about 40 times faster) and multi-start
+  training (16 starts screened, 4 trained fully, the best kept). New options `grad`, `finalists` and `select`; new
+  attributes `val_loss_`, `start_losses_` and `final_losses_`; defaults are now `steps=200`, `restarts=8`. Re-run of
+  `benchmarks/context_intent_benchmark.py`: with 1000 training sequences COBRA beats the Bayes filter's log loss on
+  5 of 5 seeds (cost 0.202 against 0.239; a single start: 0 of 5). It still loses with 60 sequences and on the control
+  task, and the incoherent ablation now does as well as full COBRA, so the earlier hint that coherence helps was a
+  training artefact. Ranking starts on the validation split alone was measured as an ablation and is no better.
 - Ported from the `quantum-cognition` branch, with tests, atlas entries, mathematics and a benchmark
   (`benchmarks/ccqdf_qpdm_benchmark.py`, results in `benchmarks/results/ccqdf_qpdm/`, simulated data only):
   `quantum_mind.applications.ccqdf.CCQDFModel` (hand-over decisions from ordered context channels with counterfactual

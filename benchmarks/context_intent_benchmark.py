@@ -133,7 +133,10 @@ def metrics(p: np.ndarray, z: np.ndarray) -> dict[str, float]:
 
 def make_models(seed: int, steps: int):
     return {
-        "COBRA": COBRA(D, M, steps=steps, seed=seed, restarts=8, batch=100),
+        "COBRA": COBRA(D, M, steps=steps, seed=seed, restarts=16, finalists=4, batch=200),
+        "COBRA (validation selection)": COBRA(D, M, steps=steps, seed=seed, restarts=16, finalists=4, batch=200,
+                                              select="validation"),
+        "COBRA (single start)": COBRA(D, M, steps=steps, seed=seed, restarts=1, batch=200),
         "COBRA (no coherence)": None,   # filled below: dephasing pinned to 1
         "Bayes filter": GaussianBayesFilter(D),
         "Logistic reg.": LogisticRegression(D, epochs=400, seed=seed),
@@ -158,13 +161,20 @@ class _NoCoherence(COBRA):
         theta[-1] = 12.0
         return super()._forward(theta, x, trace=trace)
 
+    def _loss_grad(self, theta, x, y):
+        theta = theta.copy()
+        theta[-1] = 12.0
+        loss, grad = super()._loss_grad(theta, x, y)
+        grad[-1] = 0.0
+        return loss, grad
+
 
 def run_cell(job):
     kind, n_train, seed, steps = job
     rng = np.random.default_rng(1000 * seed + n_train)
     xtr, ztr = simulate(kind, n_train, rng)
     models = make_models(seed, steps)
-    models["COBRA (no coherence)"] = _NoCoherence(D, M, steps=steps, seed=seed, restarts=1, batch=100)
+    models["COBRA (no coherence)"] = _NoCoherence(D, M, steps=steps, seed=seed, restarts=16, finalists=4, batch=200)
     rows = []
     t_rng = np.random.default_rng(777 + seed)
     xte, zte = simulate(kind, 3000, t_rng)
@@ -220,7 +230,7 @@ def aggregate(rows):
 
 
 def to_markdown(agg, sizes, seeds):
-    order = ["Oracle", "COBRA", "COBRA (no coherence)", "Bayes filter", "Logistic reg.", "MLP (32 hidden)"]
+    order = ["Oracle", "COBRA", "COBRA (validation selection)", "COBRA (single start)", "COBRA (no coherence)", "Bayes filter", "Logistic reg.", "MLP (32 hidden)"]
     lines = ["# COBRA benchmark results\n",
              f"Mean ± std over {seeds} seeds; 3000 test sequences per cell; T={T} frames. "
              "Cost uses the matrix in `benchmark.py` (lower is better). "
@@ -271,14 +281,14 @@ def main():
     ap.add_argument("--quick", action="store_true", help="1 seed, small sizes (smoke test)")
     ap.add_argument("--out", default=str(Path(__file__).parent / "results" / "context_intent"))
     ap.add_argument("--seeds", type=int, default=5)
-    ap.add_argument("--steps", type=int, default=120)
+    ap.add_argument("--steps", type=int, default=300)
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
     sizes = [60, 250, 1000]
     seeds = args.seeds
     steps = args.steps
     if args.quick:
-        sizes, seeds, steps = [250], 1, 40
+        sizes, seeds, steps = [250], 1, 60
     jobs = [(k, n, s, steps) for k in ("context", "control") for n in sizes for s in range(seeds)]
     t0 = time.time()
     with Pool(min(args.workers, len(jobs))) as pool:

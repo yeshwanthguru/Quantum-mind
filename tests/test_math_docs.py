@@ -276,6 +276,41 @@ def test_cobra_online_filter_matches_the_batch_filter():
     assert belief.frames == 6
 
 
+def test_cobra_exact_gradient_matches_finite_differences():
+    """Gradient check: reverse mode through every frame and the matrix exponential against central differences."""
+    for d, m, seed in [(3, 3, 10), (2, 1, 11), (4, 2, 12)]:
+        model = _random_cobra(seed=seed, d=d, m=m)
+        rng = np.random.default_rng(seed)
+        x, y = rng.normal(size=(13, 4, m)), rng.integers(0, d, 13)
+        loss, grad = model._loss_grad(model.theta, x, y)
+        assert loss == pytest.approx(model._loss(model.theta, x, y), abs=1e-12)
+        fd = model._fd_grad(model.theta, x, y, eps=1e-5)
+        assert np.max(np.abs(grad - fd)) < 1e-7 * max(1.0, np.max(np.abs(fd)))
+
+
+def test_cobra_exact_and_finite_difference_training_agree():
+    from quantum_mind.belief import COBRA
+    rng = np.random.default_rng(0)
+    x = rng.normal(size=(40, 3, 2)); y = (x[:, :, 0].sum(1) > 0).astype(int)
+    a = COBRA(2, 2, steps=15, restarts=1, seed=1, grad='exact').fit(x, y)
+    b = COBRA(2, 2, steps=15, restarts=1, seed=1, grad='fd').fit(x, y)
+    assert np.allclose(a.theta, b.theta, atol=1e-4)
+
+
+def test_cobra_multistart_keeps_the_best_finalist():
+    from quantum_mind.belief import COBRA
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=(60, 3, 2)); y = (x[:, :, 1].sum(1) > 0).astype(int)
+    for select in ('all', 'validation'):
+        model = COBRA(2, 2, steps=20, restarts=4, finalists=2, seed=0, select=select).fit(x, y)
+        assert len(model.start_losses_) == 4 and model.start_losses_ == sorted(model.start_losses_)
+        assert len(model.final_losses_) == 2
+    with pytest.raises(ValueError):
+        COBRA(2, 2, grad='other')
+    with pytest.raises(ValueError):
+        COBRA(2, 2, select='other')
+
+
 def test_min_cost_action_hedges_when_the_belief_is_spread_out():
     from quantum_mind.belief import min_cost_action
     cost = np.array([[0, 6, 10], [1.5, 0, 0], [0.8, 0.8, 0.8]])

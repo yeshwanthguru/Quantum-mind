@@ -54,9 +54,25 @@ $$
 \qquad \omega_t \propto t,
 $$
 
-by Adam with central finite-difference gradients. The evidence step starts at the classical Gaussian
-log-likelihood. The rotation and the evidence weights must grow together (a product of two near-zero terms is
-a saddle), so training uses several symmetry-breaking restarts and keeps the one with the best validation loss.
+by Adam with exact gradients. The backward pass runs through every frame in reverse: for
+$\rho' = M\rho M^\dagger / \operatorname{tr}(M\rho M^\dagger)$ with incoming gradient $G' = \partial\mathcal L/\partial\bar\rho'$,
+
+$$
+G_{\tilde\rho} = \frac{G'}{\operatorname{tr}\tilde\rho} - \frac{\operatorname{Re}\operatorname{tr}(\tilde\rho^\dagger G')}{(\operatorname{tr}\tilde\rho)^2}\,I,\qquad
+G_M = G_{\tilde\rho}^\dagger M\rho + G_{\tilde\rho} M\rho^\dagger,\qquad G_\rho = M^\dagger G_{\tilde\rho} M,
+$$
+
+and the matrix exponential $U = e^{-iH}$ is differentiated through its own scaling-and-squaring Taylor
+evaluation ($S_{k+1} = S_k^2$ gives $G_{S_k} = G_{S_{k+1}}S_k^\dagger + S_k^\dagger G_{S_{k+1}}$; each Taylor term
+$T_k = T_{k-1}A/k$ gives $G_{T_{k-1}} \mathrel{+}= G_{T_k}A^\dagger/k$ and $G_A \mathrel{+}= T_{k-1}^\dagger G_{T_k}/k$), so the
+gradient is exact for the computed loss. A test checks it against central differences to $10^{-7}$ relative.
+
+The evidence step starts at the classical Gaussian log-likelihood. The rotation and the evidence weights must
+grow together (a product of two near-zero terms is a saddle), so training is multi-start: ``restarts``
+symmetry-breaking initialisations are each trained for a quarter of the steps and ranked, the best
+``finalists`` are trained fully (each keeping its best validation checkpoint), and the one with the lowest
+loss is kept. Ranking on the loss over all training sequences (``select='all'``, the default) is more reliable
+than ranking on the validation split alone, which holds only a sixth of the data.
 
 ## Decision
 

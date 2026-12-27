@@ -225,10 +225,11 @@ What I chose to build, and not to build:
 
 What I do not claim: no quantum computational advantage (QAOA does no better than random sampling on the problems I tested);
 no quantum-sensing hardware; no results with real people or a real robot yet; and COBRA's gain over a Bayes filter is modest,
-shown only on synthetic data built to contain a context effect, and it loses with little data and on a control task. I would
+shown only on synthetic data built to contain a context effect, it loses with little data and on a control task, and an
+incoherent ablation does as well, so the gain is not due to coherence. I would
 rather state that than hide it.
 
-Where I want it to go: a pilot study with real people and a robot, a more reliable way to train COBRA, runs on quantum hardware
+Where I want it to go: a pilot study with real people and a robot, runs on quantum hardware
 and measured sensor data for threads 1 and 2, and independent replication by other groups. If you find a mistake or a claim that does not hold, please open an issue.
 
 ---
@@ -488,18 +489,20 @@ action = min_cost_action(p, cost)[0]
 
 `benchmarks/context_intent_benchmark.py` compares COBRA with the oracle, a Gaussian Bayes filter, logistic
 regression and an MLP on a **synthetic** intent task with a context effect, and on a **control** task with none. It
-adds an ablation without coherence, noise and dropout stress tests, and a paired sign-flip test. Mean ± std over 5
-seeds, 3000 test sequences per cell:
+adds ablations (no coherence; a single training start; selection on the validation split), noise and dropout stress
+tests, and a paired sign-flip test. COBRA is trained with exact gradients and 16 starts (4 trained fully). Mean ± std
+over 5 seeds, 3000 test sequences per cell:
 
 | Context task, expected decision cost (lower is better) | 60 training sequences | 250 | 1000 |
 |---|---|---|---|
 | Oracle (knows the generator) | 0.147 | 0.147 | 0.147 |
-| **COBRA** | 0.347 ± 0.061 | **0.221 ± 0.005** | **0.221 ± 0.028** |
-| COBRA without coherence (ablation) | 0.345 ± 0.028 | 0.265 ± 0.014 | 0.249 ± 0.010 |
+| **COBRA** | 0.358 ± 0.038 | **0.231 ± 0.024** | **0.202 ± 0.014** |
+| COBRA without coherence (ablation) | 0.285 ± 0.039 | 0.228 ± 0.027 | 0.202 ± 0.015 |
+| COBRA, single training start (ablation) | 0.367 ± 0.035 | 0.279 ± 0.012 | 0.256 ± 0.008 |
 | Gaussian Bayes filter | **0.280 ± 0.035** | 0.247 ± 0.006 | 0.239 ± 0.014 |
 | Logistic regression | 0.323 ± 0.036 | 0.276 ± 0.019 | 0.255 ± 0.009 |
 | MLP (515 parameters) | 0.358 ± 0.083 | 0.291 ± 0.036 | 0.233 ± 0.014 |
-| *Control task (no context effect), COBRA / Bayes filter* | *0.288 / 0.227* | *0.209 / 0.199* | *0.204 / 0.189* |
+| *Control task (no context effect), COBRA / Bayes filter* | *0.340 / 0.227* | *0.212 / 0.199* | *0.193 / 0.189* |
 
 
 <p align="center"><img src="https://raw.githubusercontent.com/yeshwanthguru/Quantum-mind/main/docs/assets/cobra_benchmark.png" alt="Expected decision cost against training size for COBRA and the baselines" width="100%"></p>
@@ -507,12 +510,13 @@ seeds, 3000 test sequences per cell:
 The honest reading is in [`benchmarks/results/context_intent/`](https://github.com/yeshwanthguru/Quantum-mind/tree/main/benchmarks/results/context_intent)
 and on the [COBRA page](https://yeshwanthguru.github.io/Quantum-mind/docs/user_guide/belief.html):
 
-* With 250 to 1000 training sequences COBRA has the lowest cost of the learned models on the context task (about 0.02 below the Bayes filter). A paired sign-flip test on per-sequence cost is significant in only 2 of 5 seeds at each size, because training varies from seed to seed.
-* With 60 training sequences COBRA is **worse** than the Bayes filter (0.347 against 0.280).
-* On the **control** task, where context does not matter, COBRA is slightly **worse** than the Bayes filter (0.204 against 0.189 at 1000 sequences).
-* Removing coherence (the ablation) loses about 0.03 to 0.04 in cost at 250 and 1000 sequences, a hint that phase interference helps; five seeds are too few to be sure.
-* Under 1.5x test noise COBRA is the best calibrated model (cost 0.481 against 0.608 for the Bayes filter at 1000 sequences).
-* Its l1 coherence flags its own errors barely better than chance (AUROC about 0.53); belief entropy (about 0.81) is far better.
+* With 1000 training sequences COBRA has a lower test log loss than the Bayes filter on **5 of 5** seeds (0.362 against 0.427) and a lower cost (0.202 against 0.239); the paired test on per-sequence cost is significant in 3 of 5 seeds. With 250 sequences it is better on 4 of 5 seeds.
+* Multi-start training is what makes this reliable: a single start never beats the Bayes filter's log loss (0 of 5 seeds at 250 and at 1000).
+* With 60 training sequences COBRA is **worse** than the Bayes filter (0.358 against 0.280).
+* On the **control** task, where context does not matter, COBRA is slightly **worse** than the Bayes filter (0.193 against 0.189 at 1000 sequences).
+* The ablation without coherence now does **as well** as full COBRA (0.202 at 1000 sequences). The earlier gap was a training artefact: the gain comes from the context-dependent measurement basis, not from phase surviving between frames.
+* Under 1.5x test noise COBRA and its incoherent ablation are better than the Bayes filter (cost about 0.42 against 0.61 at 1000 sequences).
+* Its l1 coherence flags its own errors barely better than chance; belief entropy is far better.
 
 
 ## API reference
@@ -697,7 +701,7 @@ with a real model. The one-motor dev-kit runtime talks to a three-method `MotorH
 | Quantum computing for robots | three robot problems, classical baselines, a Qiskit QAOA adapter, a solver comparison and a benchmark | runs on quantum hardware; problems too large to enumerate |
 | Quantum sensing for robots | quantum limits, accelerometer models, a multi-rate Kalman filter and a sensor-suite study | measured sensor data; any hardware |
 | Quantum-like models | 4 families with classical baselines, fitting, BIC/AIC, recovery studies, per-person fitting and comparison, partial pooling; published aggregate data | full hierarchical Bayesian inference (only MAP partial pooling) |
-| COBRA belief filter | context-rotated density-matrix filter, online mode, Bayes and incoherent limits, benchmark with ablations and paired tests, figures | real-person data; reliable training (the context mechanism is found on some restarts only); analytic gradients |
+| COBRA belief filter | context-rotated density-matrix filter, online mode, Bayes and incoherent limits, benchmark with ablations and paired tests, figures | real-person data; a gain from coherence itself (the incoherent ablation does as well) |
 | Robotics | simulated populations for three question domains, questioning designs, trust protocol, intent resolution, `HumanModelEnsemble`, `ask_or_act`, risk-aware decisions, calibration and conformal sets, orchestration gates, question planner, trust-aware hand-over and allocation, fusion, environments, `HumanModelService`, a ROS 2 node | a run of the ROS 2 node inside a ROS 2 installation (its callbacks are tested with stand-in modules); data from human-robot studies |
 | Simulator, circuits, viewer | exact simulator with adjoint gradients and Qiskit export, circuits of the families, trajectories, animations, interactive HTML, live widget, tomography, concurrence, Q-sphere | runs on hardware |
 

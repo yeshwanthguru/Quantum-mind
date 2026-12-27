@@ -353,7 +353,7 @@ Quantum Perception–Dexterity Model (QPDM) research prototype.
 Belief filters that keep a robot's belief about a person as a density matrix.
 
 - **class `BeliefTrace(probs: 'np.ndarray', coherence: 'np.ndarray', rho: 'np.ndarray') -> None`**: Per-frame outputs of a COBRA forward pass.
-- **class `COBRA(n_hyp=3, n_features=3, *, beta=2.0, steps=100, batch=160, lr=0.1, l2=0.0001, restarts=4, seed=0)`**: Context-rotated density-matrix belief filter (see the module docstring for the equations).
+- **class `COBRA(n_hyp=3, n_features=3, *, beta=2.0, steps=200, batch=160, lr=0.1, l2=0.0001, restarts=8, seed=0, grad='exact', finalists=3, select='all')`**: Context-rotated density-matrix belief filter (see the module docstring for the equations).
   - `coherence(self, x)`: l1 coherence of the final belief (0 for a classical belief), shape (N,).
   - `fit(self, x, y)`: Train on sequences ``x`` of shape (N, T, n_features) and integer labels ``y`` of shape (N,).
   - `predict_proba(self, x)`: Hypothesis probabilities after the last frame, shape (N, d).
