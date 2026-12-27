@@ -1,0 +1,255 @@
+{
+  "task": {
+    "order effects (QuantumOrderModel)": {
+      "log_loss": {
+        "per-person ML": 1.0516121491423807,
+        "MAP partial pooling": 0.9923165109548948,
+        "hierarchical posterior": 0.9596189843321152
+      },
+      "diagnostics": {
+        "max_rhat": 11.439366397355911,
+        "min_ess": 12.197681092579733,
+        "max_rhat_predictive": 1.1881413192405055,
+        "min_ess_predictive": 290.99288379886013,
+        "ppc_p": [
+          0.67,
+          0.57,
+          0.67
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": 0.0919931648102653,
+          "p": 0.0014996250937265683,
+          "holm_p": 0.010497375656085977
+        },
+        "MAP partial pooling": {
+          "diff": 0.032697526622779444,
+          "p": 0.010247438140464884,
+          "holm_p": 0.05123719070232442
+        }
+      }
+    },
+    "QLBN (one phase)": {
+      "log_loss": {
+        "per-person ML": 0.6583621633469181,
+        "MAP partial pooling": 0.6553994812625423,
+        "hierarchical posterior": 0.6509153130683095
+      },
+      "diagnostics": {
+        "max_rhat": 1.6786137523956235,
+        "min_ess": 20.5276319640581,
+        "max_rhat_predictive": 1.027660240062731,
+        "min_ess_predictive": 2114.417796354104,
+        "ppc_p": [
+          0.89,
+          0.76,
+          0.25
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": 0.00744685027860836,
+          "p": 0.0004998750312421895,
+          "holm_p": 0.003999000249937516
+        },
+        "MAP partial pooling": {
+          "diff": 0.004484168194232875,
+          "p": 0.004498875281179705,
+          "holm_p": 0.02699325168707823
+        }
+      }
+    },
+    "dynamics (OpenSystemBelief)": {
+      "log_loss": {
+        "per-person ML": 0.6395420818376848,
+        "MAP partial pooling": 0.6368145277860333,
+        "hierarchical posterior": 0.6255159190271519
+      },
+      "diagnostics": {
+        "max_rhat": 2.7074964907336514,
+        "min_ess": 16.237530934016878,
+        "max_rhat_predictive": 1.2248937273705383,
+        "min_ess_predictive": 690.1016401463647,
+        "ppc_p": [
+          0.59,
+          0.66,
+          0.48
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": 0.014026162810532967,
+          "p": 0.16245938515371158,
+          "holm_p": 0.4873781554611347
+        },
+        "MAP partial pooling": {
+          "diff": 0.01129860875888149,
+          "p": 0.18770307423144214,
+          "holm_p": 0.4873781554611347
+        }
+      }
+    },
+    "perception (QuantumZenoBistableModel)": {
+      "log_loss": {
+        "per-person ML": 2.6526729200330563,
+        "MAP partial pooling": 2.631161353687343,
+        "hierarchical posterior": 2.622712013765931
+      },
+      "diagnostics": {
+        "max_rhat": 1.015285346231051,
+        "min_ess": 523.1281567195057,
+        "max_rhat_predictive": 1.029054123122156,
+        "min_ess_predictive": 2368.7095656046354,
+        "ppc_p": [
+          0.42,
+          0.33,
+          0.36
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": 0.029960906267125345,
+          "p": 0.01274681329667583,
+          "holm_p": 0.05123719070232442
+        },
+        "MAP partial pooling": {
+          "diff": 0.008449339921412205,
+          "p": 0.31917020744813795,
+          "holm_p": 0.4873781554611347
+        }
+      }
+    }
+  },
+  "control": {
+    "order effects (QuantumOrderModel)": {
+      "log_loss": {
+        "per-person ML": 0.829482950571415,
+        "MAP partial pooling": 0.8192397793812037,
+        "hierarchical posterior": 0.8220407220641015
+      },
+      "diagnostics": {
+        "max_rhat": 101.74714808582642,
+        "min_ess": 12.195285741609688,
+        "max_rhat_predictive": 15.575679443830458,
+        "min_ess_predictive": 285.789726849477,
+        "ppc_p": [
+          0.32,
+          0.21,
+          0.0
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": 0.0074422285073135796,
+          "p": 0.5071232191952012,
+          "holm_p": 1.0
+        },
+        "MAP partial pooling": {
+          "diff": -0.0028009426828977954,
+          "p": 0.00424893776555861,
+          "holm_p": 0.03399150212446888
+        }
+      }
+    },
+    "QLBN (one phase)": {
+      "log_loss": {
+        "per-person ML": 0.650889723401243,
+        "MAP partial pooling": 0.6508622964068864,
+        "hierarchical posterior": 0.6508463686749312
+      },
+      "diagnostics": {
+        "max_rhat": 2.1196572251737624,
+        "min_ess": 14.385942854124561,
+        "max_rhat_predictive": 1.02718546627596,
+        "min_ess_predictive": 1385.7337023413702,
+        "ppc_p": [
+          0.19,
+          0.77,
+          0.06
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": 4.335472631185796e-05,
+          "p": 0.3586603349162709,
+          "holm_p": 1.0
+        },
+        "MAP partial pooling": {
+          "diff": 1.5927731955294673e-05,
+          "p": 0.5081229692576856,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "dynamics (OpenSystemBelief)": {
+      "log_loss": {
+        "per-person ML": 0.601451966162832,
+        "MAP partial pooling": 0.6014362690943467,
+        "hierarchical posterior": 0.6015214815305607
+      },
+      "diagnostics": {
+        "max_rhat": 3.889336550393802,
+        "min_ess": 12.959077932280284,
+        "max_rhat_predictive": 1.0899390989969329,
+        "min_ess_predictive": 1294.757869659226,
+        "ppc_p": [
+          0.49,
+          0.42,
+          0.53
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": -6.951536772874245e-05,
+          "p": 0.511872031992002,
+          "holm_p": 1.0
+        },
+        "MAP partial pooling": {
+          "diff": -8.521243621414777e-05,
+          "p": 0.3586603349162709,
+          "holm_p": 1.0
+        }
+      }
+    },
+    "perception (QuantumZenoBistableModel)": {
+      "log_loss": {
+        "per-person ML": 2.5098612442034205,
+        "MAP partial pooling": 2.5098483717204783,
+        "hierarchical posterior": 2.50987724448208
+      },
+      "diagnostics": {
+        "max_rhat": 109.06781555972789,
+        "min_ess": 570.8626499991634,
+        "max_rhat_predictive": 1.0112217294641968,
+        "min_ess_predictive": 2173.3926052050065,
+        "ppc_p": [
+          0.09,
+          0.38,
+          0.85
+        ]
+      },
+      "vs_hierarchical": {
+        "per-person ML": {
+          "diff": -1.600027865949421e-05,
+          "p": 0.6605848537865534,
+          "holm_p": 1.0
+        },
+        "MAP partial pooling": {
+          "diff": -2.887276160102993e-05,
+          "p": 0.48637840539865035,
+          "holm_p": 1.0
+        }
+      }
+    }
+  },
+  "settings": {
+    "seeds": 3,
+    "people": 12,
+    "draws": 1000,
+    "warmup": 1000,
+    "chains": 4,
+    "note": "simulated data only"
+  },
+  "seconds": 519.9
+}

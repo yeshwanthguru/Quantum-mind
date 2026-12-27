@@ -23,6 +23,7 @@ MODULES = [
     'quantum_mind.applications.orchestration',
     'quantum_mind.applications.questioning',
     'quantum_mind.applications.personalisation',
+    'quantum_mind.applications.hierarchical',
     'quantum_mind.applications.handover',
     'quantum_mind.applications.fusion',
     'quantum_mind.applications.ccqdf',

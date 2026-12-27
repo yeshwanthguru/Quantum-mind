@@ -305,6 +305,22 @@ Personalised human models: start from the population, adapt to each person.
   - `neg_log_prior(self, x)`: Negative log prior density, up to a constant.
   - `online(self, n_particles=500, design=None, rng=None, **options)`: A per-person posterior that starts from this prior.
 
+## `quantum_mind.applications.hierarchical`
+
+Full hierarchical Bayesian inference for per-person quantum-like (and classical) models.
+
+- `effective_sample_size(chains)`: Effective sample size of draws shaped (chains, draws), from Geyer's initial positive sequence.
+- `fit_hierarchical(model_cls, data_by_person, design=None, *, draws=1000, warmup=1000, chains=4, seed=0, prior_scale=2.0, kappa0=0.1, init='pooled', **options)`: Sample the joint posterior of person parameters and the population distribution.
+- **class `HierarchicalPosterior(model_cls: 'type', people: 'list', x: 'np.ndarray', mu: 'np.ndarray', sigma: 'np.ndarray', acceptance: 'np.ndarray', design: 'object' = None, options: 'dict' = <factory>) -> None`**: Posterior draws of a hierarchical fit.
+  - `credible_interval(self, person, name, level=0.9)`: Equal-tailed credible interval of a parameter on its natural (constrained) scale.
+  - `diagnostics(self)`: Convergence summary.
+  - `model(self, person)`: Model at the posterior mean of the person's free parameters.
+  - `person_draws(self, person)`: All kept draws of one person's free parameters, shape (chains * draws, k).
+  - `person_mean(self, person)`: Posterior mean of one person's free parameters.
+  - `predict(self, person, design=None)`: Posterior predictive outcome probabilities for one person (averaged over draws).
+- `posterior_predictive_check(post, data_by_person, n_rep=200, seed=0)`: Posterior predictive check with the chi-square discrepancy (Gelman, Meng & Stern, 1996).
+- `split_rhat(chains)`: Split-:math:`\hat R` (Gelman et al., 2013) of draws shaped (chains, draws).
+
 ## `quantum_mind.applications.handover`
 
 Trust-aware hand-over: a robot policy built on the trust qubit.

@@ -157,6 +157,31 @@ $x^{(j)} \sim \mathcal N(\hat\mu, \hat\Sigma)$ reweighted by every answer, as in
 {class}`~quantum_mind.core.online.OnlinePersonModel` (equations on the {doc}`core page <core>`), which also
 gives credible intervals for the person's parameters.
 
+## Hierarchical Bayesian inference
+
+Person $i$ has free parameters $x_i\in\mathbb R^k$ and answer counts $y_i$. The model is
+
+$$
+y_i \mid x_i \sim \prod_c \mathrm{Mult}\bigl(n_{ic}, p_c(x_i)\bigr),\qquad x_i \mid \mu,\Sigma \sim \mathcal N(\mu,\Sigma),\qquad
+\Sigma \sim \mathcal W^{-1}(\Psi_0,\nu_0),\quad \mu\mid\Sigma \sim \mathcal N(0, \Sigma/\kappa_0),
+$$
+
+with $\nu_0 = k+3$ and $\Psi_0 = s^2 I$ (so $\mathbb E\,\Sigma = s^2 I$). Given the $x_i$, $(\mu,\Sigma)$ is
+normal-inverse-Wishart with $\kappa_n = \kappa_0 + P$, $\nu_n = \nu_0 + P$, $\mu_n = P\bar x/\kappa_n$ and
+$\Psi_n = \Psi_0 + \sum_i (x_i-\bar x)(x_i-\bar x)^T + \tfrac{\kappa_0 P}{\kappa_n}\bar x\bar x^T$, and is drawn exactly. Each $x_i$
+then takes a random-walk Metropolis step with acceptance ratio
+$\exp\bigl(\log L_i(x') - \log L_i(x_i) - \tfrac12[(x'-\mu)^T\Sigma^{-1}(x'-\mu) - (x_i-\mu)^T\Sigma^{-1}(x_i-\mu)]\bigr)$; its proposal
+covariance adapts during warm-up only. Angle parameters (period $2\pi$) are kept on the copy nearest $\mu$.
+Convergence: split-$\hat R$ and the effective sample size (Geyer's initial positive sequence) for every parameter
+and for every predicted probability. Posterior predictive check: with
+$T(y,x) = \sum_{i,c,o}(y_{ico} - n_{ic}p_{co}(x_i))^2/(n_{ic}p_{co}(x_i))$, the p-value is $\Pr\bigl(T(y^{\mathrm{rep}},x)\ge T(y,x)\bigr)$
+over posterior draws. (`fit_hierarchical`, `posterior_predictive_check`)
+
+References: Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2013). *Bayesian
+Data Analysis* (3rd ed.). Gelman, A., Meng, X.-L., & Stern, H. (1996). Posterior predictive assessment of model
+fitness via realized discrepancies. *Statistica Sinica*, 6, 733–807. Roberts, G. O., & Rosenthal, J. S. (2009).
+Examples of adaptive MCMC. *Journal of Computational and Graphical Statistics*, 18(2), 349–367.
+
 ## Trust-aware hand-over
 
 With trust belief $p_t = P(\text{trust})$ (from the open-system or Markov belief), failure cost $C_f$,

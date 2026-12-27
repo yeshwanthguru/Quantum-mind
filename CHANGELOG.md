@@ -7,6 +7,15 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Full hierarchical Bayesian inference for per-person models (`quantum_mind.applications.hierarchical`):
+  `fit_hierarchical` samples the joint posterior of person parameters and the population mean and covariance
+  (Metropolis-within-Gibbs with exact normal-inverse-Wishart draws, adaptive proposals, angles kept on the copy
+  nearest the population mean), with split-R-hat and effective sample size for parameters and predictions and
+  `posterior_predictive_check`. NumPy only. The study `benchmarks/hierarchical_inference_benchmark.py` (simulated)
+  compares it with MAP partial pooling and per-person fits for one quantum-like model of each family: lowest log loss
+  in all four families with 10 answers per condition (significant against per-person fits for order effects and the
+  QLBN, against MAP only for the QLBN), no difference with 400 answers, and failed convergence for the order-effects
+  model with 400 answers, which the diagnostics flag.
 - COBRA training is now reliable on the simulated context task: exact gradients (reverse mode through every frame
   and through the matrix exponential, checked against finite differences, about 40 times faster) and multi-start
   training (16 starts screened, 4 trained fully, the best kept). New options `grad`, `finalists` and `select`; new

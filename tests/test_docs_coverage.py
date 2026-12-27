@@ -14,7 +14,7 @@ import atlas  # noqa: E402
 MODEL_MODULES = (['quantum_mind.families.%s' % f for f in ('order_effects', 'qlbn', 'dynamics', 'perception')]
                  + ['quantum_mind.applications.%s' % a for a in ('robotics', 'intent', 'calibration', 'orchestration',
                                                                  'questioning', 'personalisation', 'handover', 'fusion', 'allocation',
-                                                                 'ccqdf', 'perception_dexterity')]
+                                                                 'ccqdf', 'perception_dexterity', 'hierarchical')]
                  + ['quantum_mind.belief', 'quantum_mind.computing', 'quantum_mind.sensing', 'quantum_mind.envs',
                     'quantum_mind.quantum', 'quantum_mind.problems'])
 

@@ -33,3 +33,20 @@ what a person still has to do.
 - Tests: gradient check (3 shapes), exact vs finite-difference training, multi-start bookkeeping.
 - README, docs index, user guide, site rows, math page, figures and CHANGELOG updated.
 - For a person: nothing.
+
+## 3. Full hierarchical Bayesian inference — done (with a documented convergence limit)
+
+- `quantum_mind.applications.hierarchical`: `fit_hierarchical`, `HierarchicalPosterior` (draws, predictions,
+  credible intervals, diagnostics), `posterior_predictive_check`, `split_rhat`, `effective_sample_size`.
+- Deviation from the queue text: no NumPyro/PyMC extra. The family likelihoods are NumPy code; a NumPyro model would
+  need every family rewritten in JAX. The sampler here works for every multinomial model unchanged and needs no new
+  dependency.
+- Study `benchmarks/hierarchical_inference_benchmark.py` (results in `benchmarks/results/hierarchical_inference/`):
+  hierarchical best in all four families with sparse data (significant vs per-person ML for order effects and
+  QLBN, vs MAP for QLBN); no difference with dense data; order-effects chains fail to converge with dense data
+  (predictive R-hat 15.6), parameters of most models are not identified by their default designs (parameter R-hat
+  well above 1, predictive R-hat fine).
+- Tests: `tests/test_hierarchical.py` (diagnostics on known chains, recovery, shrinkage, validation, quick study).
+- Docs: atlas entry, math section (robotics page), API reference, CHANGELOG.
+- For a person: decide whether a JAX/NumPyro back end (NUTS) is worth adding for the order-effects model, whose
+  posterior is multimodal; better designs (more conditions) would also identify more parameters.

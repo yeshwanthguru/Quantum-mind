@@ -391,6 +391,17 @@ PAGES['robotics'] = ('Robot decision layer',
     ind["individual fit"]:::base -.-> pers
     one["one model for all"]:::base -.-> pers''',
       'population model, individual fits', 'Gelman, A., & Hill, J. (2007). Data Analysis Using Regression and Multilevel/Hierarchical Models.'),
+    M('Hierarchical Bayesian inference', ['quantum_mind.applications.hierarchical.fit_hierarchical',
+                                          'quantum_mind.applications.hierarchical.HierarchicalPosterior',
+                                          'quantum_mind.applications.hierarchical.posterior_predictive_check'],
+      'Samples the joint posterior of every person\'s parameters and of the population mean and covariance (Metropolis-within-Gibbs, any multinomial model), with split-R-hat, effective sample size and a posterior predictive check. Compared with MAP partial pooling and per-person fits in a simulated study.',
+      '''flowchart LR
+    ans[("each person's answers")]:::hum --> mh["Metropolis step<br/>per person"]:::op
+    mh --> niw["normal-inverse-Wishart draw<br/>population mean, covariance"]:::op --> mh
+    mh --> post["posterior draws<br/>R-hat, ESS, predictive check"]:::out
+    map["MAP partial pooling"]:::base -.-> post
+    ind["per-person fits"]:::base -.-> post''',
+      'MAP partial pooling, per-person maximum likelihood', 'Gelman, A., & Hill, J. (2007). Data Analysis Using Regression and Multilevel/Hierarchical Models.'),
     M('Trust-aware hand-over', ['quantum_mind.applications.handover.TrustAwareHandover'],
       'Before each hand-over, choose hand over, slow hand-over, ask or wait by expected cost under the '
       'trust model.',
@@ -620,6 +631,7 @@ ORIGIN = {
     'CCQDF hand-over decisions (prototype)': ('unique', None),
     'PID profile supervisor (prototype)': ('unique', None),
     'Perception-dexterity classifier (QPDM, prototype)': ('unique', None),
+    'Hierarchical Bayesian inference': ('published', None),
 }
 
 
@@ -712,6 +724,7 @@ CATEGORY = {
     'CCQDF hand-over decisions (prototype)': 'quantum-like',
     'PID profile supervisor (prototype)': 'mixed',
     'Perception-dexterity classifier (QPDM, prototype)': 'mixed',
+    'Hierarchical Bayesian inference': 'classical',
 }
 
 
