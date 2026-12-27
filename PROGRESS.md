@@ -1,5 +1,67 @@
 # Progress log
 
+## Final summary
+
+All 13 queue items were worked through on `develop`, with one commit per finished piece of work, each pushed. Items 1–6
+and 8–12 are done. Item 7 is done apart from parts that are blocked on access. Item 13 is done apart from full type
+annotations. Final check on the last commit: `ruff` clean, `docs/make_api.py --check` clean, `mypy` 0 errors (98 files,
+`check_untyped_defs`), `pytest` 258 passed with 93.25% coverage. No release, tag, PyPI upload or push to `main` was made.
+
+**What was built**
+
+- Models and tools: CCQDF, QPDM and the PID supervisor ported from the `quantum-cognition` branch; exact-gradient,
+  multi-start COBRA training; hierarchical Bayesian inference with convergence diagnostics; quantum Zeno judgement
+  models (`ZenoJudgement`, `PartialZenoJudgement`) with classical baselines (`ConstantJudgement`, `CommitmentJudgement`);
+  tabu search and parallel tempering QUBO solvers; 3D strapdown INS with a 15-state error-state Kalman filter and
+  Allan-variance fitting; joint-fit healing for the motor agent.
+- Study tooling: pilot CSV schema, validation, simulation and report CLI; a Wizard-of-Oz operator console; protocols,
+  consent and ethics templates for the trust and COBRA studies, with simulated power analyses.
+- Hardware layer (software only): Dynamixel Protocol 2.0 driver, a simulated serial stand-in, watchdog and latching
+  emergency stop in the control runtime.
+- Real data: loaders for MultiWOZ 2.2, Drapebot trust ratings and task-phase logs, and UCI HAR. Two small data sets are
+  bundled under their licences: Yearsley & Pothos (2016) repeated judgements (CC0) and Gotawat & Bhansali (2026)
+  question order (CC BY 4.0). Data cards are in `docs/help/data_sources.md`.
+- Engineering: mypy in CI (now also checking unannotated function bodies), a release version and tag check, and ROS 2
+  hand-over and ask action servers.
+
+**What was measured (as reported; no quantum advantage is claimed anywhere)**
+
+- Real data, quantum-like models:
+  - Repeated judgements (940 people): asking more often did reduce switching. The projective Zeno model fits far worse
+    than the classical baseline. The partial-collapse version ties a classical commitment model of equal size.
+  - Question order (96 people): no detectable order effect. The Bayes model is best.
+  - Dialogue intents (MultiWOZ): COBRA uses context but loses to matched-capacity classical models.
+- Real data, classical analyses:
+  - Drapebot: the robot's speed has no significant effect on trust after correction. The file's trust score skips the
+    scale's reverse scoring, and the scale's internal consistency is low. Workers got faster at draping over trials.
+  - UCI HAR: unusable for IMU noise calibration.
+- Simulated: CCQDF and QPDM lose to classical baselines; COBRA beats the Bayes filter only with 1,000 or more training
+  sequences; hierarchical pooling helps with sparse data; motor push recovery 0.515 → 0.772 with no change in false
+  alarms (0.003); tabu search reaches the best known plan on every QUBO instance up to 160 variables, while QAOA
+  (12 variables or fewer) is optimal in 50–60%; ESKF 0.58 m RMS with 1 s fixes against 346 m free strapdown; the planned
+  studies need roughly 1,000–3,000 participants for 80% power.
+
+**What needs a person**
+
+- Studies: ethics approval, recruitment, and a robot or video set-up for the trust and COBRA studies (protocols in
+  `docs/help/protocols/`); pilot effect sizes before pre-registration; trying the operator console with real
+  participants.
+- Hardware: a Dynamixel X-series servo with an IMU on the horn (check the control-table addresses for the model); a
+  physical emergency stop that cuts power, plus a GPIO input for `estop`; a static, unfiltered IMU log of an hour or more
+  for Allan calibration and INS validation; building and running the ROS 2 packages on ROS 2 Humble or later with an arm
+  controller.
+- Data and licences: the order-effect supplements of Wang et al. (2014), with permission to redistribute the counts
+  (publisher site not reachable here; OSF returns 403); a trust data set with repeated ratings within a session;
+  questions to the Drapebot authors about trust scoring and the negatively correlated items; a loader for the Drapebot
+  motion capture (about 19 GB, not attempted).
+- Accounts and releases: merging `develop` into `main`, tagging, and the PyPI release are for the owner. Confirm that
+  the new CI jobs (typecheck, release check) pass on GitHub; they were run locally only.
+- Decisions: whether to fit CCQDF's weights to outcome data; whether to add a NUTS (JAX/NumPyro) back end for the
+  multimodal order-effects posterior; whether to finish full type annotations (`disallow_untyped_defs`, about 90
+  modules).
+
+---
+
 Autonomous work queue on `develop`. Each item: status (done / partial / blocked), what changed, test results, and
 what a person still has to do.
 
@@ -98,7 +160,7 @@ what a person still has to do.
   friction 0.938 (was 0.865), gain loss 0.542 (0.512), push 0.463 (0.500).
 - Still open: the push diagnosis is right in under half the episodes; all simulated, no hardware.
 
-## 7. Data loaders (issues #18, #19, #20, #23) — partial (second pass after the data hosts were opened)
+## 7. Data loaders (issues #18, #19, #20, #23) — done except blocked parts (#18 survey aggregates: access)
 
 - Done: `quantum_mind.data.multiwoz` (MultiWOZ 2.2, MIT). Data cards in `docs/help/data_sources.md`.
 - Done (#19): `quantum_mind.data.drapebot` (Zenodo 8224067, CC BY 4.0, checksum pinned, stdlib xlsx reader).
@@ -126,7 +188,7 @@ what a person still has to do.
 - For a person: obtain the order-effect supplements with redistribution permission; ask the Drapebot authors about the
   scoring and the negative item correlations; record a raw static IMU log for Allan calibration.
 
-## 8. Real-data benchmarks (issues #21, #22) — partial
+## 8. Real-data benchmarks (issues #21, #22) — done
 
 - #21 done: `benchmarks/dialogue_intent_benchmark.py` on MultiWOZ 2.2 (2,000 training sequences x 3 seeds, 3,000 test
   sequences). Log loss: MLP 0.989, logistic (flattened, 68 params) 1.047, COBRA (105 params) 1.076, Bayes filter
@@ -139,7 +201,9 @@ what a person still has to do.
   projective Zeno AIC 641.6 vs constant 567.9 (exp. 1) and 779.6 vs 678.9 (exp. 2), worse in cross-experiment
   prediction (Holm p = 0.003, 0.008); partial Zeno (eta 0.13) and classical commitment within 0.7 AIC, no
   cross-experiment difference (Holm p = 1.0); shuffled-J control: projective Zeno never beats the baseline, the
-  two-parameter models in 8% of shuffles. Still open: an open data set with a question-order manipulation.
+  two-parameter models in 8% of shuffles.
+- #22 order manipulation: the small open order experiment of item 7 (`privacy_order`, 96 people) is fitted with the
+  order-effect family; no detectable order effect. A large open order data set would still be worth adding.
 
 ## 10. Real motor driver, watchdog and emergency stop — done (software); hardware validation needs a person
 
@@ -173,9 +237,11 @@ what a person still has to do.
   0.58 m, 5 s 1.49 m, 20 s 19.4 m; no-bias-state ablation 11.4 / 24.9 / 85.3 m (Holm p = 0.015 each). Low-drift
   accelerometer stand-in: −0.07 m (1 s) and −0.10 m (5 s), Holm p = 0.015; +0.69 m at 20 s, p = 0.71 (gyro errors
   dominate). Atlas entry, math sections in `docs/math/sensing.md`, tests `tests/test_ins_allan.py` (4).
-- For a person: validate on a real IMU log (for example a public data set once its host is reachable).
+- Real-data attempt (item 7, #23): UCI HAR resting recordings are filtered and contain body motion, so they cannot
+  validate the noise model.
+- For a person: validate on a raw static IMU log and a real trajectory with position fixes.
 
-## 13. Engineering — partial
+## 13. Engineering — done except full type annotations (partial)
 
 - Done: mypy in CI (`typecheck` job; 23 errors fixed in 8 modules; 0 errors on 94 files with
   `ignore_missing_imports`), `tools/check_release.py` (tag vs `v`+version and agreement of pyproject, `__version__`,
@@ -183,8 +249,9 @@ what a person still has to do.
 - Done: ROS 2 action servers for hand-over and ask (`integrations/ros2/quantum_mind_interfaces`,
   `interaction_actions_node.py`, ROS-free `interaction_logic.py` with tests `tests/test_ros_interaction.py`).
 - Second pass: mypy now also checks the bodies of unannotated functions (`check_untyped_defs = true`): 123 errors
-  fixed in 33 files, none of them a behaviour bug (model parameters declared to type checkers on `Model`, base-class
-  stubs for mixin methods, container annotations, asserts where a value is always set by then). 0 errors on 98 files.
+  fixed in 33 files (model parameters declared to type checkers on `Model`, base-class stubs for mixin methods,
+  container annotations, asserts where a value is always set by then). None revealed a behaviour bug; one fix of mine
+  briefly changed how an empty xlsx cell is read and was corrected in the next commit. 0 errors on 98 files.
 - Partial: "complete type hints" — only about 40 of 867 functions carry annotations; `disallow_untyped_defs` would
   need annotations across about 90 modules.
 - For a person: build and run the ROS 2 packages on a ROS 2 (Humble or later) machine with an arm controller.
