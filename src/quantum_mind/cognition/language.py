@@ -144,7 +144,7 @@ class RobotLanguageModel:
             RobotLanguageModel._jit_cache[key] = jax.jit(fn)
         return RobotLanguageModel._jit_cache[key]
 
-    _jit_cache = {}
+    _jit_cache: dict = {}
 
     def ground(self, utterances):
         """Belief over the 16 cells for each utterance (a list, or one utterance), shape ``(N, 16)``."""

@@ -148,3 +148,14 @@ what a person still has to do.
   vs 100% for greedy and tabu. Tabu vs PT paired test Holm p = 0.03 at every size above 12 variables except scheduling 10.
 - Caveat: above 20 variables the reference is the best plan any solver found (no exact optimum).
 - PT finding: single-flip PT cannot swap selections across exactly-k penalty barriers (documented in its docstring).
+
+## 13. Engineering — partial
+
+- Done: mypy in CI (`typecheck` job; 23 errors fixed in 8 modules; 0 errors on 94 files with
+  `ignore_missing_imports`), `tools/check_release.py` (tag vs `v`+version and agreement of pyproject, `__version__`,
+  CITATION.cff) used by `release.yml` and CI, tests `tests/test_release_check.py`.
+- Done: ROS 2 action servers for hand-over and ask (`integrations/ros2/quantum_mind_interfaces`,
+  `interaction_actions_node.py`, ROS-free `interaction_logic.py` with tests `tests/test_ros_interaction.py`).
+- Partial: "complete type hints" — mypy passes, but most older functions are still unannotated (mypy does not check
+  unannotated bodies by default). Turning on `disallow_untyped_defs` needs annotations across about 90 modules.
+- For a person: build and run the ROS 2 packages on a ROS 2 (Humble or later) machine with an arm controller.

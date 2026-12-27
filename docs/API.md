@@ -237,7 +237,7 @@ Calibration of confidence signals: measure it, correct it, and bound it.
   - `update(self, conf, success)`: Record one outcome.
 - `clopper_pearson(successes, trials, alpha=0.05)`: Exact (Clopper-Pearson) confidence interval for a success probability.
 - `expected_calibration_error(conf, outcome, bins=10)`: Expected calibration error (ECE).
-- **class `IsotonicCalibration(x_: 'np.ndarray' = None, y_: 'np.ndarray' = None) -> None`**: Monotone, non-parametric recalibration by the pool-adjacent-violators algorithm.
+- **class `IsotonicCalibration(x_: 'np.ndarray | None' = None, y_: 'np.ndarray | None' = None) -> None`**: Monotone, non-parametric recalibration by the pool-adjacent-violators algorithm.
   - `fit(self, conf, outcome)`: Fit the monotone map from confidence to success rate.
   - `transform(self, conf)`: Recalibrated confidences.
 - `max_calibration_error(conf, outcome, bins=10)`: Largest calibration gap over the non-empty bins.
@@ -245,7 +245,7 @@ Calibration of confidence signals: measure it, correct it, and bound it.
   - `fit(self, conf, outcome)`: Fit the slope and intercept.
   - `transform(self, conf)`: Recalibrated confidences.
 - `reliability_curve(conf, outcome, bins=10)`: Data of a reliability diagram.
-- **class `SplitConformalClassifier(alpha: 'float' = 0.1, qhat: 'float' = None) -> None`**: Split conformal prediction sets for any probabilistic classifier.
+- **class `SplitConformalClassifier(alpha: 'float' = 0.1, qhat: 'float | None' = None) -> None`**: Split conformal prediction sets for any probabilistic classifier.
   - `fit(self, prob, labels)`: Compute the conformal threshold from calibration data.
   - `predict_sets(self, prob)`: Prediction sets.
 - **class `TemperatureScaling(T: 'float' = 1.0) -> None`**: Multi-class recalibration by one temperature: :math:`\mathrm{softmax}(\log p / T)`.

@@ -30,12 +30,12 @@ try:                                           # Gymnasium is optional
     from gymnasium import spaces as _spaces
     _Base = _gym.Env
 except ImportError:                            # pragma: no cover - exercised only without gymnasium
-    _gym = None
-    _spaces = None
+    _gym = None  # type: ignore[assignment]
+    _spaces = None  # type: ignore[assignment]
 
-    class _Base:
+    class _Base:  # type: ignore[no-redef]
         """Minimal stand-in for gymnasium.Env."""
-        metadata = {}
+        metadata: dict = {}
 
         def reset(self, seed=None, options=None):
             if seed is not None:

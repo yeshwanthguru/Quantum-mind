@@ -1,0 +1,15 @@
+# Decide whether to ask the person before acting, from the human-model ensemble, and ask if it is worth it.
+# Goal
+string order             # question order, for example "AB"
+float64 ask_cost         # 0 = use the server default
+float64 error_cost       # 0 = use the server default
+string question          # text the robot would say
+---
+# Result
+string action            # "ask" or "act"
+string reason
+string answer            # the person's answer if asked, empty otherwise
+string decision_json     # the full reply of HumanModelService.query()
+---
+# Feedback
+string stage             # "deciding", "asking", "waiting_for_answer"

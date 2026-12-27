@@ -7,6 +7,13 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Engineering: mypy runs in CI on the whole package (`[tool.mypy]` in pyproject, 0 errors after fixing 23 type
+  errors in 8 modules); `tools/check_release.py` fails a release whose tag is not `v` + the pyproject version or whose
+  version strings (pyproject, `__version__`, CITATION.cff) disagree, used by the release workflow and in CI.
+- ROS 2 hand-over and ask action servers (`integrations/ros2`): interface package `quantum_mind_interfaces` with
+  `HandOver.action` and `Ask.action`, node `interaction_actions_node`, and ROS-free logic tested in
+  `tests/test_ros_interaction.py`. Decisions are classical (readiness threshold, expected cost under the human
+  models). Not yet built or run on a ROS 2 system.
 - Tabu search and parallel tempering QUBO solvers (`quantum_mind.computing.tabu_search`, `parallel_tempering`) and a
   scaling study beyond enumeration (`benchmarks/qubo_scaling_benchmark.py`, simulated instances up to 160 variables).
   Tabu search found the best known plan on every instance; parallel tempering and simulated annealing fell far behind

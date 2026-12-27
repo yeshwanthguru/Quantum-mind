@@ -70,7 +70,7 @@ class _Model:
     def n_params(self):
         return int(sum(np.size(v) for v in jax.tree_util.tree_leaves(self.init(jax.random.PRNGKey(0)))))
 
-    _jit_cache = {}
+    _jit_cache: dict = {}
 
     def _key(self):
         return (type(self).__name__, self.d, self.f, self.k, getattr(self, 'coherent', None), getattr(self, 'dephasing', None),

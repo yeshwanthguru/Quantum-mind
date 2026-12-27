@@ -59,7 +59,7 @@ class ConsistencyCheck:
     n: int = 3
     temperature: float = 0.8
     threshold: float = 0.5
-    last: float = field(default=None, init=False)
+    last: float | None = field(default=None, init=False)
 
     def score(self, backend, messages, first, max_tokens=None):
         """Mean agreement of ``first`` with ``n - 1`` fresh samples (``None`` when ``n < 2``)."""

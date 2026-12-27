@@ -143,29 +143,29 @@ class CCQDFModel:
         probs = np.array([abs(s[i]) ** 2 for i, s in enumerate(counter)], dtype=float)
         probs /= probs.sum()
 
-        utilities = np.asarray(
+        utilities_arr = np.asarray(
             utilities if utilities is not None else np.linspace(1.0, 0.1, len(self.actions)), dtype=float
         )
-        risk_limits = np.asarray(
+        limits_arr = np.asarray(
             risk_limits if risk_limits is not None else np.full(len(self.actions), 0.5), dtype=float
         )
-        if utilities.size != len(self.actions) or risk_limits.size != len(self.actions):
+        if utilities_arr.size != len(self.actions) or limits_arr.size != len(self.actions):
             raise ValueError("utilities and risk_limits must match the number of actions")
-        if np.any(~np.isfinite(utilities)) or np.any((risk_limits < 0) | (risk_limits > 1)):
+        if np.any(~np.isfinite(utilities_arr)) or np.any((limits_arr < 0) | (limits_arr > 1)):
             raise ValueError("invalid utilities or risk limits")
 
         risks = np.array([self._risk(probs[i], counter[i], i) for i in range(len(self.actions))])
-        safety_margins = np.array([self._safety_margin(risks[i], risk_limits[i]) for i in range(len(self.actions))])
+        safety_margins = np.array([self._safety_margin(risks[i], limits_arr[i]) for i in range(len(self.actions))])
         gains = np.array([self._ask_gain(counter[i], i) for i in range(len(self.actions))])
         interference = np.array([
             np.real(state[i].conjugate() * counter[i][i]) for i in range(len(self.actions))
         ])
-        scores = utilities * probs + self.interference * interference - self.risk_weight * risks
+        scores = utilities_arr * probs + self.interference * interference - self.risk_weight * risks
         scores += 0.25 * gains
         if self._previous_action in self.actions:
             scores -= self.inertia * (np.asarray(self.actions) != self._previous_action)
 
-        unsafe = risks > risk_limits
+        unsafe = risks > limits_arr
         scores = np.where(unsafe, -np.inf, scores)
         if not np.any(np.isfinite(scores)):
             selected = self.actions.index("ask") if "ask" in self.actions else int(np.argmin(risks))

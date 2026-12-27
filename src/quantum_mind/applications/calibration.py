@@ -264,8 +264,8 @@ class IsotonicCalibration:
     x_, y_ : numpy.ndarray
         Knots of the fitted non-decreasing step function (interpolated linearly between knots).
     """
-    x_: np.ndarray = field(default=None, repr=False)
-    y_: np.ndarray = field(default=None, repr=False)
+    x_: np.ndarray | None = field(default=None, repr=False)
+    y_: np.ndarray | None = field(default=None, repr=False)
 
     def fit(self, conf, outcome):
         """Fit the monotone map from confidence to success rate.
@@ -328,7 +328,7 @@ class SplitConformalClassifier:
         Fitted threshold on the score :math:`1 - p_{\\text{true}}`.
     """
     alpha: float = 0.1
-    qhat: float = None
+    qhat: float | None = None
 
     def fit(self, prob, labels):
         """Compute the conformal threshold from calibration data.

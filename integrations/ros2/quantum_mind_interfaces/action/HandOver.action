@@ -1,0 +1,14 @@
+# Hand an object to a person.
+# Goal
+string object_id
+float64 readiness        # probability that the person is ready to take the object (from perception), 0..1
+float64 min_readiness    # below this the robot does not offer and asks first (0 = use the server default)
+---
+# Result
+bool success
+string outcome           # "handed_over", "declined_ask_first", "timeout", "cancelled", "aborted"
+string reason
+---
+# Feedback
+string stage             # "check", "approach", "offer", "wait_for_grasp", "release", "retreat"
+float64 progress         # 0..1

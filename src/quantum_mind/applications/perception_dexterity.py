@@ -214,7 +214,7 @@ class QuantumPerceptionDexterityModel:
 
     def predict(self, value: SensorFrame | SensorSequence) -> Prediction:
         probabilities = self.predict_proba(value)
-        label = max(probabilities, key=probabilities.get)
+        label = max(probabilities, key=lambda k: probabilities[k])
         return Prediction(label=label, probabilities=probabilities)
 
 

@@ -22,7 +22,8 @@ VERBS = ('go', 'move', 'drive', 'head', 'reach')
 PREPS = ('to', 'over to', 'towards')
 NOUNS = ('block', 'one', 'object', 'thing')
 CORRECTIONS = ('no', 'sorry i mean', 'i mean', 'wait')
-WORDS = ('<pad>', '<bos>', '<eos>', 'please', 'the', 'that', 'over', 'to', 'towards', 'i', 'mean', 'sorry', 'no', 'wait') + VERBS \
+WORDS: tuple[str, ...] = ('<pad>', '<bos>', '<eos>', 'please', 'the', 'that', 'over', 'to', 'towards', 'i', 'mean', 'sorry', 'no',
+                          'wait') + VERBS \
     + COLORS + LEFT_WORDS + RIGHT_WORDS + NOUNS
 WORDS = tuple(dict.fromkeys(WORDS))
 VOCAB = {w: i for i, w in enumerate(WORDS)}
@@ -61,7 +62,7 @@ class Utterance:
     valid: list
     target: int
     kind: str
-    combo: tuple = None
+    combo: tuple | None = None
 
     @property
     def ambiguous(self):
