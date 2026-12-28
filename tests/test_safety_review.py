@@ -327,6 +327,23 @@ def test_sensing_rejects_invalid_input():
     from quantum_mind.sensing.allan import fit_allan
     with pytest.raises(ValueError):
         fit_allan([1.0, 2.0, 4.0], [0.0, 0.0, 0.0])
+    from quantum_mind.sensing.ins import ErrorStateKF
+    kf = ErrorStateKF(0.01)
+    for z, std in (([NAN, 0, 0], 0.5), ([0, 0, 0], 0.0)):
+        with pytest.raises(ValueError):
+            kf.update_position(z, std)
+    assert np.isfinite(kf.p).all()
+
+
+@pytest.mark.parametrize('action', [-1, 99])
+def test_environments_reject_invalid_actions(action):
+    pytest.importorskip('gymnasium')
+    from quantum_mind.envs import hri
+    for cls in (c for n, c in vars(hri).items() if n.endswith('Env') and n != '_Base'):
+        env = cls()
+        env.reset(seed=0)
+        with pytest.raises(ValueError):
+            env.step(action)
 
 
 # ------------------------------------------------------------------------------------------------ ROS logic and local pages

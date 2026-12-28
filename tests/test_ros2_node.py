@@ -76,6 +76,10 @@ def test_ros2_node_callbacks(monkeypatch):
     for m in _answers(30, np.random.default_rng(1)):
         node.on_answer(String(json.dumps(m)))
     node.on_answer(String('not json'))                                   # logged, not raised
+    for bad in ('[1, 2]', '3', '"text"', '{"order": ["AB"], "answers": {}}'):      # valid JSON of the wrong shape
+        node.on_answer(String(bad))
+        node.on_query(String(bad))
+        assert json.loads(published[-1].data)['action'] == 'ask'
     node.on_query(String(json.dumps({'order': 'AB', 'error_cost': 1.5})))
     reply = json.loads(published[-1].data)
     assert reply['n_answers'] == 60 and reply['action'] in ('ask', 'act') and 'prediction' in reply

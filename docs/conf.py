@@ -64,7 +64,7 @@ intersphinx_mapping = {
     'scipy': ('https://docs.scipy.org/doc/scipy/', None),
     'qiskit': ('https://quantum.cloud.ibm.com/docs/api/qiskit/', None),
 }
-intersphinx_timeout = 10
+intersphinx_timeout = 30
 
 # MyST and notebooks: the notebooks are executed by generate.py, so they are rendered as they are
 myst_enable_extensions = ['colon_fence', 'dollarmath', 'amsmath', 'deflist', 'html_image', 'attrs_inline', 'substitution']
