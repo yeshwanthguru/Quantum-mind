@@ -8,7 +8,9 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 ### Review before the release: defects fixed
 
 The whole library was reviewed for physics and statistics, quantum computing, and robotics. Every fix below has a regression test
-(`tests/test_safety_review.py`, `tests/test_computing_review.py`, `tests/test_physics_review.py`).
+(`tests/test_safety_review.py`, `tests/test_computing_review.py`, `tests/test_physics_review.py`). Seven benchmarks that use the changed code were rerun and
+none of their conclusions changed. The one-motor ask gate improved from 0.819 to 0.830 success (it now asks when no answer is credible) and its
+results are updated; the context-intent accuracies of `COBRA` moved by at most 0.001 and the QAOA results are identical.
 
 *Motor runtime and servo driver (still not run on real hardware):*
 
