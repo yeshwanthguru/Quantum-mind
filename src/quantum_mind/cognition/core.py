@@ -109,7 +109,12 @@ class _Model:
             ``False`` for padded steps of shorter sequences.
         """
         X, C, mask = _prep(X, C, mask)
-        y = jnp.asarray(y, jnp.int32)
+        labels = np.asarray(y)
+        if len(labels) != len(X) or not np.isin(labels, np.arange(self.d)).all():      # JAX would clamp a wrong index silently
+            raise ValueError('y must hold one hypothesis index in 0..%d per sequence' % (self.d - 1))
+        if not (jnp.isfinite(jnp.where(mask[..., None], X, 0.0)).all() and jnp.isfinite(jnp.where(mask[..., None], C, 0.0)).all()):
+            raise ValueError('X and C must be finite')
+        y = jnp.asarray(labels, jnp.int32)
         n = len(y)
         rng = np.random.default_rng(self.seed)
         order = rng.permutation(n)
@@ -171,6 +176,12 @@ class QuantumCognitionCore(_Model):
         super().__init__(n_hyp, n_features, n_context, **kw)
         self.coherent, self.dephasing, self.rotation_penalty = coherent, dephasing, rotation_penalty
 
+    @property
+    def n_params(self):
+        """int: number of parameters that affect the predictions (a Bayes filter does not use the rotations, phases and dephasing)."""
+        unused = {'phi', 'H', 'g'} if not self.coherent else set() if self.dephasing else {'g'}
+        return int(sum(np.size(v) for k, v in self.init(jax.random.PRNGKey(0)).items() if k not in unused))
+
     def init(self, key):
         k = jax.random.split(key, 4)
         d = self.d
@@ -178,11 +189,14 @@ class QuantumCognitionCore(_Model):
                 'b': jnp.zeros(d), 'H': 0.05 * jax.random.normal(k[2], (self.k, d, d)), 'g': jnp.asarray(-2.0)}
 
     def penalty(self, params):
-        return 1e-4 * jnp.sum(params['W'] ** 2) + self.rotation_penalty * jnp.mean(params['H'] ** 2)
+        rotation = self.rotation_penalty * jnp.mean(params['H'] ** 2) if self.coherent else 0.0
+        return 1e-4 * jnp.sum(params['W'] ** 2) + rotation
 
     def _prior(self, params):
-        amp = jnp.sqrt(jax.nn.softmax(params['a']))
-        psi = amp * jnp.exp(1j * params['phi']) if self.coherent else amp.astype(jnp.complex64)
+        prob = jax.nn.softmax(params['a'])
+        if not self.coherent:
+            return jnp.diag(prob).astype(jnp.complex64)              # a classical mixture: no coherence at any time
+        psi = jnp.sqrt(prob) * jnp.exp(1j * params['phi'])
         return jnp.outer(psi, jnp.conj(psi))
 
     def _step(self, params, rho, x, c):
@@ -221,6 +235,8 @@ class QuantumCognitionCore(_Model):
     def rotation_size(self):
         """Root-mean-square of the learned rotation generators (0 means Bayes)."""
         assert self.params is not None, 'fit the model first'
+        if not self.coherent:
+            return 0.0
         return float(jnp.sqrt(jnp.mean(self.params['H'] ** 2)))
 
 

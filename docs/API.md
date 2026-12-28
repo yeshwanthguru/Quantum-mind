@@ -72,7 +72,7 @@ Evaluation and reproducibility utilities for model comparisons.
   - `to_dict(self)`: Convert provenance metadata to a dictionary.
 - `order_contextuality(counts, n_boot=5000, confidence=0.95, rng=None)`: Degree of contextuality of question-order counts.
 - `paired_bootstrap_difference(y_true, p_a, p_b, metric, n_boot=2000, confidence=0.95, rng=None, chunk_size=256)`: Estimate a paired bootstrap CI for metric(A) - metric(B).
-- `paired_effect_size(y_true, p_a, p_b, metric)`: Return standardised paired loss difference for log loss or Brier score.
+- `paired_effect_size(y_true, p_a, p_b, metric)`: Return standardised paired loss difference for log loss or Brier score (None if every observation differs by the same amount).
 - `paired_permutation_test(y_true, p_a, p_b, metric, n_permutations=5000, rng=None)`: Run a paired randomisation test by swapping model labels per observation.
 - `sha256_file(path)`: Return the SHA-256 digest of a dataset or result file.
 - `validate_provenance(record)`: Validate a provenance mapping and return a normalised dictionary.
@@ -276,7 +276,7 @@ Calibration of confidence signals: measure it, correct it, and bound it.
 - **class `AdaptiveConformalSets(alpha=0.1, gamma=0.01, calibration_scores=None)`**: Prediction sets for a person's next answer that keep their coverage while the person changes.
   - `bound(self)`: float: the guaranteed bound on ``|miscoverage - alpha|`` after the answers so far.
   - `predict_set(self, prob)`: Answers in the prediction set.
-  - `should_ask(self, prob)`: bool: True when more than one answer is in the set.
+  - `should_ask(self, prob)`: bool: True unless exactly one answer is in the set (an empty set means that no answer is credible).
   - `update(self, prob, answer)`: Record the observed answer and correct the working level.
 - `brier_score(prob, outcome)`: Brier score (mean squared error of probabilities).
 - **class `CalibrationMonitor(bins=10, alpha=0.05, min_count=10)`**: Online calibration check of one module, with a guaranteed lower bound on its success rate.
@@ -402,7 +402,7 @@ Pilot-study tooling: from a CSV of answers to a Markdown report in one command.
 
 Study designs that tell judgement models apart: when to ask, and how many people to give each schedule.
 
-- `candidate_schedules(pieces=12, max_questions=3, regular=(4, 6, 12))`: Schedules that end after all the evidence: every one with up to ``max_questions``, and equally spaced ones.
+- `candidate_schedules(pieces=12, max_questions=3, regular=(4, 6, 12))`: Schedules that end after all the evidence: every one with up to ``max_questions``, and equally spaced ones (each ``J`` in ``regular`` that divides ``pieces``).
 - **class `DesignResult(allocation: 'dict', value: 'float', bound: 'float', per_comparison: 'list' = <factory>, iterations: 'int' = 0) -> None`**: Result of :func:`optimal_design`: ``value`` is reached by ``allocation``, ``bound`` is an upper bound on any design.
 - `discrimination(true, rival, weights, allocation, answers='all', starts=None, maxiter=400)`: Evidence per person against the best-fitting member of a rival family.
 - `kl_by_schedule(true, rival, schedules, weights, answers='all')`: Kullback-Leibler divergence of two fully specified models for each schedule.
@@ -564,6 +564,9 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
 
 - `ALLOWED` (constant)
 - `assign_targets(motor_positions, target_positions, solver='exact', balance=0.5, **kw)`: Assign each target to a motor. Returns ``(mapping, total_travel, problem)``; ``mapping[target] = motor``.
+- **class `BackgroundBrain(brain, fallback=None)`**: Run a slow brain (a language model) without holding up the control loop.
+  - `decide(self, mode, statuses, history=())`:
+  - `poll(self, mode, statuses)`: The slow brain's decision if it has arrived and still applies, else None.
 - **class `BayesSlot()`**:
   - `fit(self, batch)`:
   - `posterior(self, g0, L, ctx, mask)`:
@@ -575,23 +578,24 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
 - `cell_centres(n_cells)`:
 - `clarification(scene, rng=None, n_cells=16, pixel_noise=0.1)`: The person's answer to "which one?": a word that singles out the intended target.
 - `COLORS` (constant)
-- **class `ControlRuntime(hardware, act, brain=None, safety=None, heal=True, dt=0.05)`**: Fixed-rate loop: read, estimate, control, supervise, filter for safety, write. One :meth:`step` is one control period.
-  - `run(self, steps, schedule=None)`: Run ``steps`` periods; ``schedule`` maps a step index to a new target.
+- **class `ControlRuntime(hardware, act, brain=None, safety=None, heal=True, dt=0.05, realtime=None)`**: Control loop: read, estimate, control, supervise, filter for safety, write. One :meth:`step` is one control period.
+  - `run(self, steps, schedule=None, hold=False)`: Run ``steps`` periods; ``schedule`` maps a step index to a new target.
   - `start(self)`:
   - `step(self, target=None)`:
 - **class `Decision(action: 'str', reason: 'str' = '', source: 'str' = 'rules') -> None`**: Decision(action: 'str', reason: 'str' = '', source: 'str' = 'rules')
-- **class `DynamixelMotor(port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=<built-in function monotonic>, timeout=0.05)`**: One Dynamixel servo in PWM mode as :class:`~quantum_mind.embodied.runtime.MotorHardware`.
-  - `enable(self)`: Put the servo in PWM mode and enable torque.
+- **class `DynamixelMotor(port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=<built-in function monotonic>, timeout=0.05, bus_watchdog=0.5)`**: One Dynamixel servo in PWM mode as :class:`~quantum_mind.embodied.runtime.MotorHardware`.
+  - `enable(self)`: Put the servo in PWM mode with a goal of 0 and enable torque. Needed after :meth:`stop` before it moves again.
   - `ping(self)`: True if the servo answers.
-  - `read(self)`: Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so the runtime sees stale telemetry and the safety watchdog can trip.
+  - `read(self)`: Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so the runtime sees stale telemetry and the safety watchdog can trip. A hardware fault reported by the servo raises :class:`DynamixelHardwareFault`, which makes the runtime stop.
   - `read_register(self, name)`:
-  - `stop(self)`: Torque off. Never raises: a failure to reach the servo is counted, and the hardware e-stop must cover it.
-  - `write(self, u)`: Send the command as goal PWM. A lost or corrupt reply is counted, not raised: one bad packet must not end the loop, and persistent loss shows up as stale telemetry, which the safety watchdog catches.
+  - `stop(self)`: Torque off, then goal 0, each tried up to three times. Never raises: failures are counted, :attr:`stop_confirmed` says whether the servo acknowledged, and a hardware e-stop must cover the case that it did not.
+  - `write(self, u)`: Send the command as goal PWM. A lost or corrupt reply is counted, not raised: one bad packet must not end the loop, and persistent loss shows up as stale telemetry, which the safety watchdog catches. A command that the servo refuses is raised. Ignored after :meth:`stop` until :meth:`enable`.
   - `write_register(self, name, value)`:
 - `expert_command(target, theta, omega, kp=3.0, kd=1.0)`: Saturated PD command toward ``target`` (used as the demonstrator; it sees the true target).
 - `fuse(g_first, g_answer, eps=1e-06)`: Classical belief update after an answer: product of the two groundings, renormalised (Bayes with independent evidence).
 - **class `Health`**: Health level a sub-agent reports, from fine (``OK``) to out of service (``FAILED``).
 - **class `Heartbeat(timeout=0.5)`**: Watchdog: FAILED if no telemetry arrived within ``timeout`` seconds.
+  - `reset(self)`:
   - `update(self, ctx)`:
 - **class `JointEstimator(mode, dt=0.05, stroke=0.2, mems=None, quantum=None, enc_std=0.005, vel_process=3.0)`**: Kalman filter for (position, velocity, MEMS bias) in workspace units; ``mode`` is one of :data:`MODES`.
   - `reset(self, z0)`:
@@ -646,7 +650,7 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
 - `run_supervised_episode(act, rng, faults=(), brain=None, steps=100, switch_at=30, tol=0.0625, heal=True, dropped_telemetry_at=None)`: Two-leg move under the main brain. Returns the final error, the mode trace and the supervisor.
 - **class `SafetyLayer(limits=None, estop=None, watchdog=None, clock=<built-in function monotonic>)`**: Last line of defence between any command and the motor; independent of the AI.
   - `check(self)`: Poll the emergency stop and the watchdog; latch if either trips. Returns True if the layer is latched.
-  - `filter(self, u, position)`:
+  - `filter(self, u, *positions)`: Safe version of command ``u``. ``positions`` are readings or estimates of the position (None if unknown); an outward command is refused if any of them is past the soft limit.
   - `kick(self)`: Fresh telemetry arrived: reset the watchdog.
   - `latch(self, reason)`:
   - `release(self)`: Human action only. Refused (returns False) while the emergency stop is pressed.
@@ -658,13 +662,16 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `step(self, u)`: Advance one control step. Faults fire when time passes their ``t``: ``encoder_dropout`` (no reading), ``encoder_offset`` (reading shifted by ``mag``), ``gain_loss`` (motor gain times ``mag``), ``friction`` (Coulomb friction times ``mag``), ``push`` (extra constant external acceleration ``mag``).
   - `theta0_reading(self, theta0)`:
 - **class `SensorSubAgent(quantum_timeout=3.0, bias_limit=0.15)`**: Encoder, MEMS and quantum accelerometer health.
+  - `reset(self)`:
   - `update(self, ctx)`:
 - `sequence_batch(model, scenes, rng, person=<function person_answers>, **kw)`: Turn scenes into the arrays the slots use: instruction belief, answer likelihoods, contexts, mask, target index.
 - **class `SerialStandIn(dxl_id=1, pwm_limit=300, center=2048, half_range=1024, seed=0, theta0=0.0, drop_after=None, corrupt_every=None, **motor_kw)`**: A simulated X-series servo on a fake serial port (for tests without hardware; simulated physics).
   - `accel(self)`:
   - `read(self, n=1)`:
+  - `reset_input_buffer(self)`:
   - `write(self, data)`:
 - **class `SimulatedHardware(faults=(), seed=0, theta0=0.0, drop_telemetry_at=None, **kw)`**: The simulator behind the :class:`MotorHardware` interface.
+  - `enable(self)`:
   - `read(self)`:
   - `stop(self)`:
   - `write(self, u)`:

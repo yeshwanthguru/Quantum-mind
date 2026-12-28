@@ -24,7 +24,7 @@ much its evidence counts), `MarkovContextCore` (a context-dependent stochastic t
 ## What the benchmark found (`benchmarks/results/cognition_core/`)
 
 Five generators with a known best-possible log-loss; the table is each model's gap to it (0 is perfect), 5 seeds, 2500 training and 4000 test
-sequences, paired sign-flip tests. Parameters: Bayes 37, context weights 17, Markov 33, GRU 237, quantum core 37.
+sequences, paired sign-flip tests. Parameters: Bayes 15, context weights 17, Markov 33, GRU 237, quantum core 37.
 
 | Truth | Bayes | Context weights | Markov | GRU | Quantum core |
 |---|---|---|---|---|---|

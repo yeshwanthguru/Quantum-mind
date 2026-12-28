@@ -6,8 +6,10 @@ methods) and be validated on the bench.
 
 The safety filter (:class:`SafetyLayer`) sits between every command and the motor and does **not** depend on the learned model,
 the agent, the supervisor or a language model: it clamps the command, limits its rate of change, refuses to drive past soft
-position limits, and latches a stop that only a human releases. If the loop raises for any reason the runtime calls
-``hardware.stop()`` before the exception leaves it.
+position limits (judged by the raw encoder as well as by the estimate), and latches a stop that only a human releases. A command
+or reading that is not a finite number latches it. If the loop raises for any reason the runtime latches and calls
+``hardware.stop()`` before the exception leaves it, and :meth:`ControlRuntime.run` always ends with the motor stopped unless told
+to hold.
 
 Sensors the agent needs: a position encoder (workspace units, -1..1) and an accelerometer on the moving part (``a_mems``,
 m/s^2). A drive with an encoder only cannot run :class:`~quantum_mind.embodied.agent.MotorAgent` as it is;
@@ -16,6 +18,7 @@ optional, and no quantum accelerometer exists on a dev kit: it is simulated.
 """
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass
 from typing import Protocol
@@ -23,7 +26,7 @@ from typing import Protocol
 import numpy as np
 
 from .agent import MotorAgent
-from .brain import Mode, Supervisor
+from .brain import BackgroundBrain, LocalLLMBrain, Mode, Supervisor
 from .state import SensedMotor
 
 
@@ -37,7 +40,11 @@ class MotorHardware(Protocol):
         """Send a normalised command in [-1, 1] (the driver maps it to voltage, PWM or current)."""
 
     def stop(self) -> None:
-        """Cut torque / apply the brake. Must be safe to call at any time, repeatedly."""
+        """Cut torque / apply the brake. Must be safe to call at any time, repeatedly.
+
+        After ``stop`` the driver must ignore commands until its optional ``enable()`` is called; the runtime calls it when
+        motion is allowed again. A driver may set ``realtime = True`` to have the runtime keep wall-clock time.
+        """
 
 
 class SimulatedHardware:
@@ -64,6 +71,9 @@ class SimulatedHardware:
         self.stopped = True
         self.stop_calls += 1
 
+    def enable(self):
+        self.stopped = False
+
     @property
     def position(self):
         return self.sm.m.theta
@@ -86,7 +96,8 @@ class SafetyLayer:
         Emergency-stop input: returns True while the stop button is pressed (for example a GPIO read). A press latches
         the layer at the next :meth:`check`; :meth:`release` is refused while it is still pressed.
     watchdog : float, optional
-        Seconds without a :meth:`kick` (fresh telemetry from the drive) after which :meth:`check` latches the layer.
+        Seconds without a :meth:`kick` (fresh telemetry from the drive) after which :meth:`check` latches the layer. The time
+        also runs from the first :meth:`check` and from a :meth:`release`, so telemetry that never arrives is caught.
     clock : callable, optional
         Time source for the watchdog (default :func:`time.monotonic`).
 
@@ -107,17 +118,25 @@ class SafetyLayer:
         if not self.latched:
             if self.estop is not None and self.estop():
                 self.latch('emergency stop')
-            elif self.watchdog is not None and self.last_kick is not None and self.clock() - self.last_kick > self.watchdog:
-                self.latch('watchdog: no telemetry for %.3f s' % (self.clock() - self.last_kick))
+            elif self.watchdog is not None:
+                if self.last_kick is None:
+                    self.kick()
+                elif self.clock() - self.last_kick > self.watchdog:
+                    self.latch('watchdog: no telemetry for %.3f s' % (self.clock() - self.last_kick))
         return self.latched
 
-    def filter(self, u, position):
+    def filter(self, u, *positions):
+        """Safe version of command ``u``. ``positions`` are readings or estimates of the position (None if unknown); an outward
+        command is refused if any of them is past the soft limit."""
+        known = [p for p in positions if p is not None]
+        if not self.latched and not all(math.isfinite(v) for v in (u, *known)):
+            self.latch('command or position is not a finite number')
         if self.latched:
             self.u_prev = 0.0
             return 0.0
         u = float(np.clip(u, -self.lim.u_max, self.lim.u_max))
         u = float(np.clip(u, self.u_prev - self.lim.slew, self.u_prev + self.lim.slew))
-        if position is not None and ((position > self.lim.soft_limit and u > 0) or (position < -self.lim.soft_limit and u < 0)):
+        if any((p > self.lim.soft_limit and u > 0) or (p < -self.lim.soft_limit and u < 0) for p in known):
             self.log.append('soft limit')
             u = 0.0
         self.u_prev = u
@@ -133,62 +152,141 @@ class SafetyLayer:
             self.log.append('release refused: emergency stop pressed')
             return False
         self.latched, self.u_prev = False, 0.0
-        self.last_kick = None
+        self.kick()                                                    # the watchdog keeps running: dead telemetry latches again
         return True
 
 
 class ControlRuntime:
-    """Fixed-rate loop: read, estimate, control, supervise, filter for safety, write. One :meth:`step` is one control period."""
+    """Control loop: read, estimate, control, supervise, filter for safety, write. One :meth:`step` is one control period.
 
-    def __init__(self, hardware, act, brain=None, safety=None, heal=True, dt=0.05):
+    Parameters
+    ----------
+    hardware : MotorHardware
+    act : callable
+        ``act(target, theta, omega) -> command``.
+    brain : optional
+        Brain of the :class:`~quantum_mind.embodied.brain.Supervisor`. A
+        :class:`~quantum_mind.embodied.brain.LocalLLMBrain` is run in the background, so that a slow language model cannot
+        hold up the loop, the emergency stop or the watchdog.
+    safety : SafetyLayer, optional
+        Default: standard limits, with a 0.5 s watchdog when the loop runs in real time.
+    dt : float
+        Control period in seconds.
+    realtime : bool, optional
+        Keep wall-clock time: :meth:`run` waits for the next period and the heartbeat uses measured time. By default this is
+        what the hardware asks for (``hardware.realtime``); the simulator runs as fast as it can. A caller that uses
+        :meth:`step` directly has to keep the period itself.
+    """
+
+    def __init__(self, hardware, act, brain=None, safety=None, heal=True, dt=0.05, realtime=None):
         self.hw, self.act, self.dt = hardware, act, dt
-        self.agent, self.sup, self.safety = MotorAgent(heal=heal, dt=dt), Supervisor(brain=brain, dt=dt), safety or SafetyLayer()
+        self.realtime = bool(getattr(hardware, 'realtime', False)) if realtime is None else bool(realtime)
+        if isinstance(brain, LocalLLMBrain):
+            brain = BackgroundBrain(brain)
+        self.agent, self.sup = MotorAgent(heal=heal, dt=dt), Supervisor(brain=brain, dt=dt)
+        self.safety = safety or SafetyLayer(watchdog=0.5 if self.realtime else None)
         self.target, self.th, self.om, self.u, self.started = 0.0, 0.0, 0.0, 0.0, False
+        self.raw: float | None = None                                  # last encoder reading, before any estimation
+        self._t_prev, self._t0, self._halted = -math.inf, time.monotonic(), False
 
     def start(self):
         m = self.hw.read()
         if m.get('enc') is None or m.get('a_mems') is None:
             raise RuntimeError('the motor agent needs a position encoder and an accelerometer on the moving part; this hardware reports '
                                'enc=%r, a_mems=%r' % (m.get('enc'), m.get('a_mems')))
+        if not self._finite(m):
+            raise RuntimeError('the first reading is not a finite number: %r' % (m,))
         self.agent.reset(m['enc'])
-        self.th, self.om, self.started = m['enc'], 0.0, True
+        self._t_prev = m['t']
+        self.th, self.om, self.raw, self.started = m['enc'], 0.0, m['enc'], True
         self.safety.kick()
+
+    @staticmethod
+    def _finite(m):
+        return all(m.get(k) is None or math.isfinite(m[k]) for k in ('t', 'enc', 'a_mems', 'a_q'))
+
+    def _halt(self, reason=None):
+        """Latch first, so that nothing can drive the motor even if the driver fails to stop it."""
+        if reason is not None and not self.safety.latched:
+            self.safety.latch(reason)
+        self._halted, self.u = True, 0.0
+        self.hw.stop()
 
     def step(self, target=None):
         if target is not None:
+            if not math.isfinite(target):
+                self._halt('target is not a finite number')
+                raise ValueError('target must be a finite number')
             self.target = target
         try:
             if not self.started:
                 self.start()
-            was = self.safety.latched
-            if self.safety.check() and not was:                        # e-stop pressed or watchdog expired
-                self.hw.stop()
-            u = self.sup.limit(self.agent.control(float(self.act(self.target, self.th, self.om))))
-            u = self.safety.filter(u, self.th)
-            if self.sup.mode == Mode.SAFE_STOP and not self.safety.latched:
-                self.safety.latch('supervisor safe stop')
-                self.hw.stop()
+            u = 0.0
+            if not self.safety.check():                                # emergency stop and watchdog
+                u = self.sup.limit(self.agent.control(float(self.act(self.target, self.th, self.om))))
+                u = self.safety.filter(u, self.th, self.raw)
+            if self.sup.mode == Mode.SAFE_STOP:
+                self._halt('supervisor safe stop')
             if self.safety.latched:
-                self.hw.stop()                                         # keep torque off while latched (stop is idempotent)
+                u = 0.0
+                self._halt()                                           # keep torque off while latched (stop is idempotent)
             else:
+                if self._halted:                                       # a person released the latch, or a new run begins
+                    enable = getattr(self.hw, 'enable', None)
+                    if enable is not None:
+                        enable()
+                    self._halted = False
                 self.hw.write(u)
             m = self.hw.read()
-            fresh = m['t'] > getattr(self, '_t_prev', -1.0)
+            if not self._finite(m):
+                self._halt('reading is not a finite number')
+                return self.sup.mode
+            fresh = m['t'] > self._t_prev
             self._t_prev = m['t']
             if fresh:
                 self.safety.kick()
+                if m['enc'] is not None:
+                    self.raw = m['enc']
                 self.th, self.om = self.agent.step(dict(enc=m['enc'], a_mems=m['a_mems'], a_q=m['a_q']), u)
-            self.sup.observe(dict(t=self.sup.k * self.dt + self.dt, agent=self.agent, a_q=m['a_q'], fresh=fresh))
+            t = time.monotonic() - self._t0 if self.realtime else self.sup.k * self.dt + self.dt
+            self.sup.observe(dict(t=t, agent=self.agent, a_q=m['a_q'], fresh=fresh))
             self.u = u
+            if self.sup.mode == Mode.SAFE_STOP:                        # decided just now: do not wait for the next period
+                self._halt('supervisor safe stop')
         except BaseException:
-            self.hw.stop()
-            self.safety.latch('exception in the control loop')
+            if not self.safety.latched:
+                self.safety.latch('exception in the control loop')
+            try:
+                self._halt()
+            except Exception as e:                                     # keep the original exception
+                self.safety.log.append('stop failed: %r' % e)
             raise
         return self.sup.mode
 
-    def run(self, steps, schedule=None):
-        """Run ``steps`` periods; ``schedule`` maps a step index to a new target."""
+    def run(self, steps, schedule=None, hold=False):
+        """Run ``steps`` periods; ``schedule`` maps a step index to a new target.
+
+        The motor is stopped when the run ends, for whatever reason. With ``hold=True`` a run that ends normally leaves the last
+        command active: only for a caller that goes straight on with :meth:`step`, because nothing polls the emergency stop
+        in between.
+        """
         schedule = schedule or {}
-        for k in range(steps):
-            self.step(schedule.get(k))
+        done = False
+        if not self.safety.latched:
+            self.safety.kick()                                         # the time since the last run was not a loss of telemetry
+        due = time.monotonic()
+        try:
+            for k in range(steps):
+                self.step(schedule.get(k))
+                if self.realtime:
+                    due += self.dt
+                    wait = due - time.monotonic()
+                    if wait > 0:
+                        time.sleep(wait)
+                    else:
+                        due = time.monotonic()                         # late: do not catch up with a burst of steps
+            done = True
+        finally:
+            if not (done and hold):
+                self._halt()
         return self.sup.mode

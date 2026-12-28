@@ -2,7 +2,7 @@
 
 Simulation. 5 seeds; 2500 training and 4000 test sequences per seed; 3 steps, 3 hypotheses. Gap = test log-loss minus the oracle log-loss (0 is perfect; lower is better); mean ± std over seeds. p: paired sign-flip test on per-sequence log-loss, each model against the quantum core.
 
-Parameters: Bayes 37, Context weights 17, Markov context 33, GRU 237, Quantum core 37.
+Parameters: Bayes 15, Context weights 17, Markov context 33, GRU 237, Quantum core 37.
 
 ## Generator: control
 

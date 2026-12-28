@@ -29,6 +29,8 @@ Examples
 """
 from __future__ import annotations
 
+import re
+
 import numpy as np
 from scipy.optimize import minimize
 
@@ -69,6 +71,19 @@ def detector_likelihood(scores, hypotheses, temperature=1.0, floor=1e-3):
     return _norm(np.exp(z - z.max()), floor)
 
 
+def _mentions(text, keyword):
+    """Whether ``keyword`` (one or more words) occurs in ``text`` as whole words, plural included ("ring" is not in "bring")."""
+    return re.search(r'(?<!\w)%s(?:e?s)?(?!\w)' % re.escape(keyword.lower()), text.lower()) is not None
+
+
+def _direction(v, name):
+    v = np.asarray(v, float)
+    n = np.linalg.norm(v)
+    if not (np.isfinite(n) and n > 0):
+        raise ValueError('%s must be a finite, non-zero vector' % name)
+    return v / n
+
+
 def asr_likelihood(nbest, keywords, hypotheses, floor=0.02):
     """Likelihood over hypotheses from a speech recogniser's n-best list.
 
@@ -89,8 +104,7 @@ def asr_likelihood(nbest, keywords, hypotheses, floor=0.02):
     """
     L = np.zeros(len(hypotheses))
     for text, conf in nbest:
-        words = set(text.lower().replace(',', ' ').split())
-        hit = np.array([any(k.lower() in words or k.lower() in text.lower() for k in keywords.get(h, [])) for h in hypotheses])
+        hit = np.array([any(_mentions(text, k) for k in keywords.get(h, [])) for h in hypotheses])
         L += conf * (hit / hit.sum() if hit.any() else np.full(len(hypotheses), 1 / len(hypotheses)))
     return _norm(L, floor)
 
@@ -114,12 +128,10 @@ def direction_likelihood(direction, targets, hypotheses, kappa=5.0, floor=1e-3):
     numpy.ndarray
         :math:`\\propto \\exp(\\kappa \\cos \\angle(d, t_h))`.
     """
-    d = np.asarray(direction, float)
-    d = d / np.linalg.norm(d)
+    d = _direction(direction, 'direction')
     cos = []
     for h in hypotheses:
-        t = np.asarray(targets[h], float)
-        cos.append(float(d @ t / np.linalg.norm(t)))
+        cos.append(float(d @ _direction(targets[h], 'target %r' % (h,))))
     return _norm(np.exp(kappa * (np.array(cos) - 1)), floor)
 
 
@@ -139,6 +151,8 @@ def bayes_fusion(likelihoods, prior=None):
     """
     L = np.asarray(likelihoods, float)
     post = (np.full(L.shape[1], 1 / L.shape[1]) if prior is None else np.asarray(prior, float)) * np.prod(L, axis=0)
+    if not (np.isfinite(post).all() and post.sum() > 0):
+        raise ValueError('the cues rule out every hypothesis (or are not finite): use a floor above 0 in the likelihoods')
     return post / post.sum()
 
 
@@ -175,6 +189,8 @@ def dempster_shafer_fusion(likelihoods, reliabilities=None):
         new = m * mi + m * wi + omega * mi
         new_omega = omega * wi
         z = new.sum() + new_omega                  # 1 - conflict
+        if not z > 1e-12:
+            raise ValueError('the cues contradict each other completely: lower a reliability below 1')
         m, omega = new / z, new_omega / z
     return m + omega / K, float(omega)
 

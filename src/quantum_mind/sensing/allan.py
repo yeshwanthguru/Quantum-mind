@@ -77,6 +77,8 @@ def fit_allan(taus, adev, terms=('Q', 'N', 'B', 'K'), weights=None):
     """
     t = np.asarray(taus, float)
     v = np.asarray(adev, float) ** 2
+    if not (len(t) and np.isfinite(t).all() and np.isfinite(v).all() and (t > 0).all() and (v > 0).all()):
+        raise ValueError('taus and adev must be finite and positive (a constant or invalid signal has no noise to fit)')
     basis = {'Q': 3.0 / t ** 2, 'N': 1.0 / t, 'B': np.full_like(t, 2 * np.log(2) / np.pi), 'K': t / 3.0}
     A = np.stack([basis[k] for k in terms], axis=1)
     w = 1.0 / v * (np.ones_like(t) if weights is None else np.sqrt(np.asarray(weights, float)))

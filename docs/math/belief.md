@@ -39,7 +39,7 @@ $\sum_{i \ne j} \lvert\rho_{ij}\rvert$ measures how much phase information the b
   $P_t(z) \propto \pi_z \prod_{s \le t} e^{(W x_s + b)_z}$ (naive Bayes with log-linear likelihoods, which
   includes the shared-variance Gaussian). Reordering the frames cannot change the belief.
 * **$g = 1$.** The off-diagonals are erased after every frame. The previous frame still changes the meaning
-  of the next (through $U$), but through classical mixing only: the populations evolve by a stochastic map
+  of the next (through $U$), but through classical mixing only: the populations evolve by a normalised positive map
   $P'_i \propto \sum_j \lvert (M_t)_{ij}\rvert^2 P_j$. This is a classical, incoherent context-dependent filter.
 
 Comparing the full model with these two limits separates the effect of context from the effect of phase

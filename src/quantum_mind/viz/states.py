@@ -441,7 +441,7 @@ def bloch_tomography(qc, backend='aer', shots=4000, seed=7):
     n = qc.num_qubits; r = np.zeros((n, 3))
     for basis, c in tomography_circuits(qc).items():
         counts = run(c, backend, shots, seed); tot = sum(counts.values())
-        for q in range(n):
-            e = sum(k * (1 - 2 * int(b.replace(' ', '')[::-1][q])) for b, k in counts.items()) / tot
+        for q in range(n):                       # the tomography register was added last, so it is printed first
+            e = sum(k * (1 - 2 * int(b.replace(' ', '')[:n][::-1][q])) for b, k in counts.items()) / tot
             r[q, 'xyz'.index(basis)] = e
     return r

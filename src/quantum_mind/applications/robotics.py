@@ -210,6 +210,17 @@ class HumanModelEnsemble:
         return [{'model': type(f.model).__name__, 'weight': float(w), 'bic': f.bic} for f, w in zip(self.fits, self.weights)]
 
 
+def _cost(value, name):
+    """``value`` as a float; raises ValueError unless it is a finite, non-negative number."""
+    try:
+        v = float(value)
+    except TypeError:
+        v = float('nan')
+    if not (np.isfinite(v) and v >= 0):
+        raise ValueError('%s must be a finite, non-negative number' % name)
+    return v
+
+
 def ask_or_act(p_success, uncertainty=None, ask_cost=1.0, error_cost=5.0, max_disagreement_bits=0.05):
     """Decision rule for a robot that may ask a person before acting.
 
@@ -240,7 +251,7 @@ def ask_or_act(p_success, uncertainty=None, ask_cost=1.0, error_cost=5.0, max_di
     Raises
     ------
     ValueError
-        If ``p_success`` is not in [0, 1].
+        If ``p_success`` is not in [0, 1], a cost is negative or not finite, or the disagreement or its bound is not a number.
 
     Examples
     --------
@@ -252,8 +263,11 @@ def ask_or_act(p_success, uncertainty=None, ask_cost=1.0, error_cost=5.0, max_di
     """
     if not 0.0 <= p_success <= 1.0:
         raise ValueError('p_success must be a probability')
+    ask_cost, error_cost = _cost(ask_cost, 'ask_cost'), _cost(error_cost, 'error_cost')
     cost_act = float(error_cost * (1.0 - p_success))
     disagreement = (uncertainty or {}).get('model_disagreement_bits', 0.0)
+    if np.isnan(disagreement) or np.isnan(max_disagreement_bits):        # a NaN compares False and would mean "act"
+        raise ValueError('the model disagreement and its bound must be numbers')
     if disagreement > max_disagreement_bits:
         return {'action': 'ask', 'expected_cost_act': cost_act,
                 'reason': 'human models disagree (%.3f bits)' % disagreement}
@@ -306,7 +320,10 @@ def risk_aware_ask_or_act(p_success, hazard='medium', ask_cost=1.0, p_lower=None
     >>> risk_aware_ask_or_act(0.95, 'high')['action']         # knife: ask
     'ask'
     """
-    cost = HAZARD_COSTS[hazard] if isinstance(hazard, str) else float(hazard)
+    cost = HAZARD_COSTS[hazard] if isinstance(hazard, str) else _cost(hazard, 'hazard')
+    for name, v in (('p_success', p_success), ('p_lower', p_lower), ('max_risk', max_risk)):
+        if v is not None and not 0.0 <= v <= 1.0:
+            raise ValueError('%s must be in [0, 1]' % name)
     p = float(p_success if p_lower is None else min(p_success, p_lower))
     d = ask_or_act(p, uncertainty, ask_cost, cost, max_disagreement_bits)
     if max_risk is not None and 1 - p > max_risk and d['action'] == 'act':
@@ -381,6 +398,8 @@ class HumanModelService:
         ValueError
             If the message is malformed.
         """
+        if not isinstance(msg, dict):
+            raise ValueError('the message must be a dict')
         order = msg.get('order')
         ans = msg.get('answers')
         if order not in self.ORDERS or not isinstance(ans, (list, tuple)) or len(ans) != 2 or any(a not in (0, 1) for a in ans):
@@ -416,6 +435,8 @@ class HumanModelService:
             If the order is not ``'AB'`` or ``'BA'``.
         """
         msg = msg or {}
+        if not isinstance(msg, dict):
+            raise ValueError('the message must be a dict')
         order = msg.get('order', 'AB')
         if order not in self.ORDERS:
             raise ValueError("order must be 'AB' or 'BA'")

@@ -37,8 +37,9 @@ import numpy as np
 
 __all__ = ['COBRA', 'BeliefTrace', 'OnlineBelief', 'GaussianBayesFilter', 'min_cost_action']
 
-_EXPM_SCALE = 3      # scaling-and-squaring levels
+_EXPM_SCALE = 3      # least number of scaling-and-squaring levels
 _EXPM_ORDER = 9      # Taylor order
+_LOG_RANGE = 300.0   # largest log-likelihood ratio within one frame, so that opposite certainties do not underflow
 
 
 def _hermitian(vec, d):
@@ -54,16 +55,27 @@ def _hermitian(vec, d):
     return out
 
 
+def _levels(h):
+    """Squarings needed to keep the Taylor series accurate for generators of any size."""
+    size = float(np.sqrt((np.abs(h) ** 2).sum(axis=(-2, -1)).max(initial=0.0)))
+    return max(_EXPM_SCALE, int(np.ceil(np.log2(2 * size)))) if 0 < size < np.inf else _EXPM_SCALE
+
+
+def _relative_weights(logit):
+    """Square roots of the likelihoods relative to the largest one."""
+    return np.exp(0.5 * np.maximum(logit - logit.max(axis=1, keepdims=True), -_LOG_RANGE))
+
+
 def _expm_skew(h):
     """exp(-i h) for batched Hermitian h, by scaling and squaring."""
-    scale = 2 ** _EXPM_SCALE
-    a = (-1j / scale) * h
+    levels = _levels(h)
+    a = (-1j / 2 ** levels) * h
     term = np.broadcast_to(np.eye(h.shape[-1], dtype=complex), h.shape).copy()
     total = term.copy()
     for k in range(1, _EXPM_ORDER + 1):
         term = term @ a / k
         total += term
-    for _ in range(_EXPM_SCALE):
+    for _ in range(levels):
         total = total @ total
     return total
 
@@ -79,13 +91,13 @@ def _hermitian_grad(g, d):
 
 def _expm_skew_fwd(h):
     """:func:`_expm_skew` that also returns what the backward pass needs."""
-    scale = 2 ** _EXPM_SCALE
-    a = (-1j / scale) * h
+    levels = _levels(h)
+    a = (-1j / 2 ** levels) * h
     terms = [np.broadcast_to(np.eye(h.shape[-1], dtype=complex), h.shape).copy()]
     for k in range(1, _EXPM_ORDER + 1):
         terms.append(terms[-1] @ a / k)
     squares = [np.sum(terms, axis=0)]
-    for _ in range(_EXPM_SCALE):
+    for _ in range(levels):
         squares.append(squares[-1] @ squares[-1])
     return squares[-1], (a, terms, squares)
 
@@ -103,7 +115,7 @@ def _expm_skew_bwd(gu, cache):
     for k in range(_EXPM_ORDER, 0, -1):
         gterm[k - 1] = gterm[k - 1] + gterm[k] @ ah / k
         ga = ga + terms[k - 1].conj().swapaxes(-1, -2) @ gterm[k] / k
-    return (1j / 2 ** _EXPM_SCALE) * ga
+    return (1j / 2 ** (len(squares) - 1)) * ga
 
 
 def min_cost_action(probs, cost):
@@ -298,12 +310,15 @@ class COBRA:
         gamma = 1.0 / (1.0 + np.exp(-p['gamma'][0]))
         herm = _hermitian(p['gens'], self.d)
         logit = xt @ p['W'].T + p['b']
-        w = np.exp(0.5 * (logit - logit.max(axis=1, keepdims=True)))
+        w = _relative_weights(logit)
         gen = herm[0] + np.einsum('nk,kij->nij', np.tanh(self.beta * prev), herm[1:])
         u = _expm_skew(gen)
         meas = (u * w[:, None, :]) @ u.conj().transpose(0, 2, 1)
-        rho = meas @ rho @ meas.conj().transpose(0, 2, 1)
-        rho /= np.einsum('nii->n', rho).real[:, None, None]
+        new = meas @ rho @ meas.conj().transpose(0, 2, 1)
+        lost = np.einsum('nii->n', new).real < 1e-290              # evidence beyond floating point against the belief so far:
+        if lost.any():                                             # the past carries no usable information, start from this frame
+            new[lost] = (meas @ meas.conj().transpose(0, 2, 1))[lost]
+        rho = new / np.einsum('nii->n', new).real[:, None, None]
         diag = np.einsum('nii->ni', rho)
         return (1.0 - gamma) * rho + gamma * (diag[:, :, None] * np.eye(self.d))
 
@@ -350,7 +365,7 @@ class COBRA:
             xt = x[:, t]
             c = np.tanh(self.beta * x[:, t - 1]) if t else np.zeros_like(xt)
             logit = xt @ p['W'].T + p['b']
-            w = np.exp(0.5 * (logit - logit.max(axis=1, keepdims=True)))
+            w = _relative_weights(logit)
             gen = herm[0] + np.einsum('nk,kij->nij', c, herm[1:])
             u, ecache = _expm_skew_fwd(gen)
             uh = u.conj().swapaxes(1, 2)

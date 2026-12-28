@@ -283,12 +283,13 @@ class IsotonicCalibration:
             ``self``.
         """
         c, y = _binary_inputs(conf, outcome)
-        order = np.argsort(c)
-        c, y = c[order], y[order]
+        # equal confidences form one block from the start, so the fit does not depend on the order of the data
+        x, idx, count = np.unique(c, return_inverse=True, return_counts=True)
+        total = np.bincount(idx.ravel(), weights=y)
         # pool adjacent violators: blocks of (sum, count, x-mean)
         sums, cnts, xs = [], [], []
-        for ci, yi in zip(c, y):
-            sums.append(yi); cnts.append(1.0); xs.append(ci)
+        for ci, yi, ni in zip(x, total, count):
+            sums.append(yi); cnts.append(float(ni)); xs.append(ci)
             while len(sums) > 1 and sums[-2] / cnts[-2] > sums[-1] / cnts[-1]:
                 s, n, x = sums.pop(), cnts.pop(), xs.pop()
                 xs[-1] = (xs[-1] * cnts[-1] + x * n) / (cnts[-1] + n)
@@ -560,8 +561,8 @@ class AdaptiveConformalSets:
         return 1 - np.asarray(prob, float) <= self.threshold
 
     def should_ask(self, prob):
-        """bool: True when more than one answer is in the set."""
-        return int(np.sum(self.predict_set(prob))) > 1
+        """bool: True unless exactly one answer is in the set (an empty set means that no answer is credible)."""
+        return int(np.sum(self.predict_set(prob))) != 1
 
     def update(self, prob, answer):
         """Record the observed answer and correct the working level.

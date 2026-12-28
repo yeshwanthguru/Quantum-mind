@@ -38,6 +38,10 @@ class Qubo:
 
     def __post_init__(self):
         self.Q = np.asarray(self.Q, float)
+        if self.Q.ndim != 2 or self.Q.shape[0] != self.Q.shape[1]:
+            raise ValueError('Q must be a square matrix')
+        if not (np.isfinite(self.Q).all() and np.isfinite(self.offset)):          # NaN would keep the descent loops running forever
+            raise ValueError('Q and offset must be finite')
         if not self.labels:
             self.labels = ['x%d' % i for i in range(self.n)]
 

@@ -60,7 +60,7 @@ print(p['AB'].round(3), p['BA'].round(3))   # the joint answers depend on the or
 
 ## Where Quantum Mind fits
 
-This is the library's first pillar: twelve families of quantum-like models of judgement, decision,
+This is the library's first pillar: four groups of quantum-like models of judgement, decision,
 memory, concepts, trust and perception, each next to classical baselines, all fitted and compared the
 same way, with circuits for each.
 

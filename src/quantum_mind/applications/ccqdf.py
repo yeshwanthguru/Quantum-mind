@@ -151,7 +151,7 @@ class CCQDFModel:
         )
         if utilities_arr.size != len(self.actions) or limits_arr.size != len(self.actions):
             raise ValueError("utilities and risk_limits must match the number of actions")
-        if np.any(~np.isfinite(utilities_arr)) or np.any((limits_arr < 0) | (limits_arr > 1)):
+        if np.any(~np.isfinite(utilities_arr)) or not np.all((limits_arr >= 0) & (limits_arr <= 1)):
             raise ValueError("invalid utilities or risk limits")
 
         risks = np.array([self._risk(probs[i], counter[i], i) for i in range(len(self.actions))])

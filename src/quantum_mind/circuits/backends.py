@@ -81,7 +81,7 @@ def run_on_braket_device(qc, device, shots):
     from braket.ir.openqasm import Program
     src, t = to_qasm3(qc)
     res = device.run(Program(source=src), shots=shots).result()
-    return _braket_counts_to_qiskit(dict(res.measurement_counts), t)
+    return _braket_counts_to_qiskit(res, t)
 
 
 def to_qasm3(qc):
@@ -118,18 +118,20 @@ def to_qasm3(qc):
     return src, t
 
 
-def _braket_counts_to_qiskit(counts, qc, all_qubits=False):
-    """Map Braket bit strings (measured or all qubits, in qubit order) to the circuit's classical bits,
-    as Qiskit-style strings (highest classical bit first).
+def _braket_counts_to_qiskit(result, qc):
+    """Counts of a Braket result as Qiskit-style strings (highest classical bit first).
+
+    Braket orders the bits by ``result.measured_qubits``: the order of the measure statements, or, without any, the qubits that
+    have a gate. A measured qubit that is missing there was never touched, so it reads 0.
     """
     meas = [(qc.find_bit(i.qubits[0]).index, qc.find_bit(i.clbits[0]).index) for i in qc.data if i.operation.name == 'measure']
-    measured_qubits = list(range(qc.num_qubits)) if all_qubits else sorted({q for q, _ in meas})
-    pos = {q: k for k, q in enumerate(measured_qubits)}
+    pos = {int(q): k for k, q in enumerate(result.measured_qubits)}
     out: dict = {}
-    for bits, k in counts.items():
+    for bits, k in dict(result.measurement_counts).items():
         cl = ['0'] * qc.num_clbits
         for q, cb in meas:
-            cl[cb] = bits[pos[q]]
+            if q in pos:
+                cl[cb] = bits[pos[q]]
         key = ''.join(reversed(cl)); out[key] = out.get(key, 0) + k
     return out
 
@@ -176,7 +178,7 @@ def run(qc, backend='aer', shots=10000, seed=7):
         src, t = to_qasm3(qc)
         if backend == 'braket_local':
             res = LocalSimulator().run(Program(source=src), shots=shots).result()
-            return _braket_counts_to_qiskit(dict(res.measurement_counts), t)
+            return _braket_counts_to_qiskit(res, t)
         # noise must be inserted before measurement: drop the measurements, add noise after every
         # gate, and let the simulator measure all qubits at the end
         p = float(backend.split(':', 1)[1])
@@ -184,7 +186,7 @@ def run(qc, backend='aer', shots=10000, seed=7):
         circ = Circuit.from_ir(body)
         circ.apply_gate_noise(Noise.Depolarizing(probability=p))
         res = LocalSimulator('braket_dm').run(circ, shots=shots).result()
-        return _braket_counts_to_qiskit(dict(res.measurement_counts), t, all_qubits=True)
+        return _braket_counts_to_qiskit(res, t)
     if backend.startswith('ibm:'):
         require('qiskit_ibm_runtime')
         from qiskit_ibm_runtime import QiskitRuntimeService

@@ -139,7 +139,7 @@ class RobotLanguageModel:
         return self
 
     def _compiled(self, name, fn):
-        key = (name, self.encoder, self.d, self.n_layers, self.n_heads, self.lm_weight == 0)
+        key = (name, self.encoder, self.d, self.n_layers, self.n_heads, self.lm_weight)      # the closure holds this model's loss
         if key not in RobotLanguageModel._jit_cache:
             RobotLanguageModel._jit_cache[key] = jax.jit(fn)
         return RobotLanguageModel._jit_cache[key]

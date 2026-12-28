@@ -114,6 +114,8 @@ def multi_robot_allocation(costs, balance=0.0, penalty=None):
     C = np.asarray(costs, float)
     if C.ndim != 2 or not np.all(np.isfinite(C)):
         raise ValueError('costs must be a finite robots x tasks matrix')
+    if not (np.isfinite(balance) and balance >= 0):
+        raise ValueError('balance must be finite and non-negative')
     nr, nt = C.shape
     A = penalty or 2 * (np.abs(C).max() * nt + balance * nt ** 2 + 1)
     idx = lambda r, t: r * nt + t                                        # noqa: E731
@@ -169,6 +171,8 @@ def grasp_selection(quality, conflict, k, penalty=None):
     q = np.asarray(quality, float)
     c = np.asarray(conflict, float)
     n = len(q)
+    if not (np.isfinite(q).all() and np.isfinite(c).all()):
+        raise ValueError('quality and conflict must be finite')
     if c.shape != (n, n) or not np.allclose(c, c.T) or not 0 < k <= n:
         raise ValueError('conflict must be a symmetric n x n matrix and 0 < k <= n')
     c = c.copy()

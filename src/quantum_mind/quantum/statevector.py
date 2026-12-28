@@ -239,8 +239,14 @@ class Circuit:
 
     def _add(self, name, qubits, param=None):
         """Append a gate and return self."""
-        self.ops.append((name, tuple(qubits), param))
+        self.ops.append((name, self._check(qubits), param))
         return self
+
+    def _check(self, qubits):
+        qs = tuple(int(q) for q in qubits)
+        if len(set(qs)) != len(qs) or any(not 0 <= q < self.n for q in qs):
+            raise ValueError('qubits %s must be distinct and in 0..%d' % (qs, self.n - 1))
+        return qs
 
     # ----------------------------------------------------------------------------------- fixed gates
     def h(self, q):
@@ -321,7 +327,10 @@ class Circuit:
         Circuit
             ``self``.
         """
-        self.ops.append(('unitary', tuple(qubits), (np.asarray(M, complex), label)))
+        M, qs = np.asarray(M, complex), self._check(qubits)
+        if M.shape != (2 ** len(qs),) * 2 or not np.allclose(M @ M.conj().T, np.eye(len(M)), atol=1e-6):
+            raise ValueError('M must be a unitary matrix of size 2**len(qubits)')
+        self.ops.append(('unitary', qs, (M, label)))
         return self
 
     def diagonal(self, phases, label='D'):
@@ -361,6 +370,8 @@ class Circuit:
         Circuit
             ``self``.
         """
+        if other.n != self.n:
+            raise ValueError('cannot compose circuits on %d and %d qubits' % (self.n, other.n))
         self.ops += other.ops
         return self
 
@@ -449,7 +460,7 @@ class Circuit:
         Xa = None if X_ is None else np.atleast_2d(np.asarray(X_, float))
         B = 1 if Xa is None else Xa.shape[0]
         chunk = chunk or max(1, _CHUNK_AMPLITUDES // 2 ** self.n)
-        total, grad = 0.0, np.zeros(self.n_weights)
+        total, grad = 0.0, np.zeros(max(len(w), self.n_weights))
         for start in range(0, B, chunk):
             rows = np.arange(start, min(B, start + chunk))
             Xc = None if Xa is None else Xa[rows]

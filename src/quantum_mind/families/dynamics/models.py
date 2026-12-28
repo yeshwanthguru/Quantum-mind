@@ -250,7 +250,8 @@ class QuantumWalk(_WalkBase):
 class OpenSystemWalk(QuantumWalk):
     """Quantum walk with Lindblad dephasing.
 
-    Interpolates between the quantum walk (``lam = 0``) and Markov-like behaviour (large ``lam``).
+    Goes from the quantum walk (``lam = 0``) to an unbiased Markov walk with rate ``4 sigma**2 / lam`` (large ``lam``),
+    in which the drift ``mu`` no longer has an effect.
 
     Parameters
     ----------
@@ -383,6 +384,8 @@ class MarkovBelief(Model):
         design = design or {'final': ((1, 1, 0, 1, 0, 1), (5,))}
         out = {}
         for cond, (events, queries) in design.items():
+            if len(set(queries)) != len(queries) or any(not 0 <= q < len(events) for q in queries):
+                raise ValueError('queries must be distinct indices of events, got %r' % (queries,))
             pr = self.answer_probs(events, set(queries))
             out[cond] = np.array([pr.get(k, 0.0) for k in _answer_keys(len(queries))])
         return out
@@ -575,7 +578,8 @@ class CommitmentJudgement(ZenoJudgement):
 
     A two-state Markov chain over the evidence, cut into :math:`J` equal blocks. Within block :math:`m`
     (after :math:`m - 1` stated judgements) the evidence moves the belief to the other answer with probability
-    :math:`r (1 - \\kappa)^{m-1}` and back with the same probability; reading the answer does not change it.
+    :math:`s_J (1 - \\kappa)^{m-1}` and back with the same probability, where :math:`s_J = (1 - (1 - 2r)^{1/J})/2` makes the blocks
+    add up to :math:`r` without commitment; reading the answer does not change it.
     :math:`\\kappa = 0` is :class:`ConstantJudgement` with :math:`p = r`.
 
     Parameters

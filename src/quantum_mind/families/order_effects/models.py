@@ -260,6 +260,11 @@ class AnchoringOrderModel(Model):
               Param('wA', 'bounded', 0.2, -0.99, 0.99), Param('wB', 'bounded', 0.2, -0.99, 0.99)]
     name = 'Anchoring'
 
+    @property
+    def n_fitted(self):
+        """int: number of fitted parameters (one less with ``tied=True``)."""
+        return super().n_fitted - bool(self.options.get('tied'))
+
     def predict(self, design=None):
         """Answer distribution ``[yy, yn, ny, nn]`` for each order."""
         p = {'A': self.pA, 'B': self.pB}
@@ -358,5 +363,8 @@ def qq_test(counts):
     ab, ba = np.asarray(counts['AB'], float), np.asarray(counts['BA'], float)
     p1, p2 = (ab[1] + ab[2]) / ab.sum(), (ba[1] + ba[2]) / ba.sum()
     se = np.sqrt(p1 * (1 - p1) / ab.sum() + p2 * (1 - p2) / ba.sum())
+    if se == 0 and p1 != p2:             # everyone agrees within each order but not between them: use the pooled rate
+        p = (ab[1] + ab[2] + ba[1] + ba[2]) / (ab.sum() + ba.sum())
+        se = np.sqrt(p * (1 - p) * (1 / ab.sum() + 1 / ba.sum()))
     z = (p1 - p2) / se if se > 0 else 0.0
     return float(p1 - p2), float(z), float(2 * norm.sf(abs(z)))

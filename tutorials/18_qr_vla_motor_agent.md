@@ -132,7 +132,7 @@ hw = SimulatedHardware(theta0=-0.5, seed=1)
 rt = ControlRuntime(hw, vla.act)
 rt.run(80, {0: 0.4})
 print('target 0.4, joint at %.2f, mode %s, safety log %s' % (hw.position, rt.sup.mode.value, rt.safety.log))
-assert abs(hw.position - 0.4) < 0.15 and hw.stop_calls == 0
+assert abs(hw.position - 0.4) < 0.15 and not rt.safety.latched and hw.stopped      # the run ends with the motor stopped
 s = SafetyLayer()
 print('a full-scale command of 5.0 reaches the motor as', [round(s.filter(5.0, 0.0), 2) for _ in range(5)])
 ```

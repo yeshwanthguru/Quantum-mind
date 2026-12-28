@@ -99,6 +99,8 @@ def trust_aware_allocation(base_costs, trust, reliance, fail_cost=10.0, workload
         Variable :math:`x_{a,t}` has index ``a * n_tasks + t``.
     """
     C = expected_costs(base_costs, trust, reliance, fail_cost)
+    if not (np.isfinite(workload) and workload >= 0):
+        raise ValueError('workload must be finite and non-negative')
     na, nt = C.shape
     A = penalty or 2 * (np.abs(C).max() * nt + workload * nt ** 2 + 1)
     idx = lambda a, t: a * nt + t                                    # noqa: E731

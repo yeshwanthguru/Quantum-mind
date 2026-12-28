@@ -143,7 +143,22 @@ def fit(model_cls, data, design=None, restarts=8, rng=None, structures=None, met
         ll = -0.5 * n * (np.log(2 * np.pi * max(loss, 1e-300) / n) + 1)
     else:
         ll = -loss
-    return FitResult(model=model, loss=float(loss), loglik=float(ll), k=len(free), n=n, options=opts)
+    return FitResult(model=model, loss=float(loss), loglik=float(ll), k=model.n_fitted, n=n, options=opts)
+
+
+def _labelled(candidates):
+    """``{label: (class, fit options)}``: the class name, with the options added where two candidates share a class."""
+    pairs = [c if isinstance(c, tuple) else (c, {}) for c in candidates]
+    names = [cls.__name__ for cls, _ in pairs]
+    out = {}
+    for cls, kw in pairs:
+        label = cls.__name__
+        if names.count(label) > 1 and kw:
+            label += '(%s)' % ', '.join('%s=%r' % i for i in kw.items())
+        if label in out:
+            raise ValueError('the candidate %s is listed twice' % label)
+        out[label] = (cls, kw)
+    return out
 
 
 def compare(candidates, data, design=None, restarts=8, rng=None, criterion='bic'):
@@ -204,16 +219,16 @@ def recovery(generators, candidates, design, n, reps=20, rng=None, criterion='bi
     Returns
     -------
     dict
-        ``{generator: {candidate class name: times selected}}``.
+        ``{generator: {candidate: times selected}}``; candidates are named by class, plus their options if a class occurs twice.
     """
     rng = np.random.default_rng(0) if rng is None else rng
-    names = [c[0].__name__ if isinstance(c, tuple) else c.__name__ for c in candidates]
-    out = {g: {nm: 0 for nm in names} for g in generators}
+    named = _labelled(candidates)
+    out = {g: {nm: 0 for nm in named} for g in generators}
     for g, gen in generators.items():
         for _ in range(reps):
             data = gen.sample(design, n, rng)
-            best = compare(candidates, data, design, restarts=restarts, rng=rng, criterion=criterion)[0]
-            out[g][type(best.model).__name__] += 1
+            value = {nm: getattr(fit(cls, data, design, restarts=restarts, rng=rng, **kw), criterion) for nm, (cls, kw) in named.items()}
+            out[g][min(value, key=lambda nm: value[nm])] += 1
     return out
 
 
@@ -367,9 +382,8 @@ def compare_individuals(candidates, data_by_person, design=None, restarts=4, rng
         ``'fits'``: ``{model name: IndividualFits}``.
     """
     fits = {}
-    for c in candidates:
-        cls, kw = (c if isinstance(c, tuple) else (c, {}))
-        fits[cls.__name__] = fit_individuals(cls, data_by_person, design, restarts, rng, **kw)
+    for label, (cls, kw) in _labelled(candidates).items():
+        fits[label] = fit_individuals(cls, data_by_person, design, restarts, rng, **kw)
     counts = {m: 0 for m in fits}
     for p in data_by_person:
         best = min(fits, key=lambda m: getattr(fits[m].results[p], criterion))

@@ -70,7 +70,7 @@ def dwell_counts(dwell_times, edges):
     dwell_times : array_like
         Observed dwell times in seconds.
     edges : array_like
-        Bin edges.
+        Bin edges. A time on an edge belongs to the bin that ends there, as in the models' ``P(T <= edge)``.
 
     Returns
     -------
@@ -78,8 +78,10 @@ def dwell_counts(dwell_times, edges):
         Counts, length ``len(edges)``.
     """
     t = np.asarray(dwell_times, float)
-    c, _ = np.histogram(np.clip(t, edges[0], None), bins=edges)
-    return np.r_[c, np.sum(t >= edges[-1])]
+    edges = np.asarray(edges, float)
+    if not np.isfinite(t).all():
+        raise ValueError('dwell times must be finite')
+    return np.bincount(np.searchsorted(edges[1:], t - 1e-9 * max(1.0, edges[-1]), side='left'), minlength=len(edges))
 
 
 def _cdf_bins(cdf, edges):

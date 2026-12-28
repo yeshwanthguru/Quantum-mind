@@ -7,6 +7,7 @@ acting under the fitted human models). Robot motions and speech are callables su
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, field
 from typing import Callable, Iterator
 
@@ -18,19 +19,25 @@ class HandOverExecutor:
     """Runs one hand-over as a sequence of stages.
 
     ``motion(stage) -> bool`` performs a stage on the robot and returns False on failure; ``grasp_detected() -> bool`` is
-    polled during ``wait_for_grasp`` up to ``grasp_timeout_steps`` times; ``cancelled() -> bool`` is checked between stages.
+    polled during ``wait_for_grasp`` up to ``grasp_timeout_steps`` times and must report a grasp seen *after* that stage began
+    (``start_grasp_wait()``, if given, is called first so that the node can forget older messages); ``cancelled() -> bool`` is
+    checked between stages and while waiting for the grasp.
     """
     motion: Callable[[str], bool]
     grasp_detected: Callable[[], bool]
     min_readiness: float = 0.6
     grasp_timeout_steps: int = 50
     log: list = field(default_factory=list)
+    start_grasp_wait: Callable[[], None] | None = None
 
     def run(self, readiness: float, min_readiness: float = 0.0, cancelled: Callable[[], bool] = lambda: False
             ) -> Iterator[tuple[str, float] | dict]:
         """Yields ``(stage, progress)`` feedback and finally a result dict ``{success, outcome, reason}``."""
-        threshold = min_readiness or self.min_readiness
         yield ('check', 0.0)
+        if not (math.isfinite(min_readiness) and 0.0 <= min_readiness <= 1.0 and 0.0 <= self.min_readiness <= 1.0):
+            yield dict(success=False, outcome='aborted', reason='min_readiness must be in [0, 1]')
+            return
+        threshold = max(min_readiness, self.min_readiness)            # a goal can ask for more caution, never for less
         if not 0.0 <= readiness <= 1.0:
             yield dict(success=False, outcome='aborted', reason='readiness must be in [0, 1]')
             return
@@ -43,9 +50,15 @@ class HandOverExecutor:
                 self.motion('retreat')
                 yield dict(success=False, outcome='cancelled', reason='cancelled before %s' % stage)
                 return
+            if stage == 'wait_for_grasp' and self.start_grasp_wait is not None:
+                self.start_grasp_wait()
             yield (stage, i / len(HANDOVER_STAGES))
             if stage == 'wait_for_grasp':
                 for _ in range(self.grasp_timeout_steps):
+                    if cancelled():
+                        self.motion('retreat')
+                        yield dict(success=False, outcome='cancelled', reason='cancelled while waiting for the grasp')
+                        return
                     if self.grasp_detected():
                         break
                 else:
@@ -75,7 +88,7 @@ class AskExecutor:
         req = {'order': order, 'ask_cost': ask_cost or self.ask_cost, 'error_cost': error_cost or self.error_cost}
         try:
             reply = self.service.query(req)                       # type: ignore[attr-defined]
-        except ValueError as e:
+        except (ValueError, TypeError) as e:
             reply = {'action': 'ask', 'reason': 'bad query: %s' % e}
         decision = reply.get('decision', reply)
         action = decision.get('action', 'ask')

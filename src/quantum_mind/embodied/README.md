@@ -106,3 +106,8 @@ servo that goes silent and corrupt replies.
 layer and stops the motor; `release()` is refused while it is still pressed. The watchdog latches if no fresh telemetry
 arrived for `watchdog` seconds; a lost reply is counted rather than raised, so persistent loss is caught by the watchdog.
 Neither has been run on a real servo, and neither replaces a hardware emergency stop that cuts power on its own.
+
+`ControlRuntime.run` always ends with the motor stopped (`hold=True` opts out), and after `stop()` the driver ignores commands until
+`enable()`. The driver also arms the servo's own bus watchdog (register 98, firmware 38 or later; `bus_watchdog=None` switches it off),
+so the servo stops by itself if the program dies. `motor.stop_confirmed` tells whether the servo acknowledged the last stop. A
+`LocalLLMBrain` is run in the background, so a slow model cannot delay the emergency stop.

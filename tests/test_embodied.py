@@ -237,7 +237,7 @@ def test_runtime_runs_the_whole_system_and_fails_safe():
     act = lambda t, th, om: expert_command(t, th, om)                    # noqa: E731
     hw = SimulatedHardware(theta0=-0.5, seed=1)
     rt = ControlRuntime(hw, act)
-    assert rt.run(80, {0: 0.4}) == rt.sup.mode and abs(hw.position - 0.4) < 0.1 and hw.stop_calls == 0   # healthy: reaches the target
+    assert rt.run(80, {0: 0.4}, hold=True) == rt.sup.mode and abs(hw.position - 0.4) < 0.1 and hw.stop_calls == 0   # healthy
     hw = SimulatedHardware(theta0=-0.5, seed=1, drop_telemetry_at=1.5)   # telemetry dies: heartbeat -> safe stop -> torque cut
     rt = ControlRuntime(hw, act)
     rt.run(100, {0: 0.4})

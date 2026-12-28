@@ -81,7 +81,8 @@ initial distribution is a Gaussian bump around $0.5$.
 - *Quantum walk*: $\psi(t) = e^{-iHt}\psi(0)$, $\psi(0) = \sqrt{\phi(0)}$, with
   $H_{jj} = \mu\,x_j$ and $H_{j,j+1} = H_{j+1,j} = \sigma$; $P(\text{state } j) = \lvert\psi_j(t)\rvert^2$.
 - *Open-system walk*: the Lindblad equation with the same $H$ and dephasing jumps $L_j = \lvert j\rangle\langle j\rvert$
-  at rate $\lambda$; $\lambda = 0$ is the quantum walk, large $\lambda$ behaves like a Markov walk.
+  at rate $\lambda$; $\lambda = 0$ is the quantum walk, large $\lambda$ behaves like an *unbiased* Markov walk with
+  rate $4\sigma^2/\lambda$: the drift $\mu$ is lost, and the walk freezes as $\lambda \to \infty$.
 
 A judgement at $t_1$ collapses the state onto the chosen category $C$: $\psi \mapsto P_C\psi/\lVert P_C\psi\rVert$
 (or $\rho \mapsto P_C\rho P_C/\operatorname{tr}(P_C\rho)$). This is how an intermediate judgement changes a

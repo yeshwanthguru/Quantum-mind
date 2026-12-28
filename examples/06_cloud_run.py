@@ -40,4 +40,4 @@ for order in ('AB', 'BA'):
     cells[order] = dec(run(qc, backend, a.shots))
     print(order, 'circuit', cells[order].round(3), 'exact', m.predict()[order].round(3), 'TVD %.3f' % tvd(cells[order], m.predict()[order]))
 print('QQ value from the circuit: %.4f (exact 0)' % qq_statistic(cells['AB'], cells['BA']))
-print(json.dumps({'backend': backend, 'date': datetime.datetime.utcnow().isoformat(), 'cells': {k: v.tolist() for k, v in cells.items()}}))
+print(json.dumps({'backend': backend, 'date': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'cells': {k: v.tolist() for k, v in cells.items()}}))

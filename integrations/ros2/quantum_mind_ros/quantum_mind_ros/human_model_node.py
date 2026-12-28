@@ -38,14 +38,14 @@ class HumanModelNode(Node):
             info = self.service.add_answer(json.loads(msg.data))
             if info['refitted']:
                 self.get_logger().info('refitted human models on %d answers' % info['n_answers'])
-        except (ValueError, json.JSONDecodeError) as e:
+        except (ValueError, TypeError, AttributeError, KeyError) as e:
             self.get_logger().warning('ignored answer message: %s' % e)
 
     def on_query(self, msg):
         try:
             req = {**self.defaults, **(json.loads(msg.data) if msg.data else {})}
             reply = self.service.query(req)
-        except (ValueError, json.JSONDecodeError) as e:
+        except (ValueError, TypeError, AttributeError, KeyError) as e:
             reply = {'action': 'ask', 'reason': 'bad query: %s' % e}
         out = String(); out.data = json.dumps(reply); self.pub.publish(out)
 

@@ -72,7 +72,7 @@ def simulated_annealing(qubo, sweeps=1000, restarts=10, t_start=None, t_end=None
     restarts : int, optional
         Independent restarts; the best result is returned.
     t_start, t_end : float, optional
-        Start and end temperature (defaults from the largest energy change of one flip).
+        Start and end temperature (defaults from the mean energy change of one flip).
     seed : int, optional
 
     Returns
@@ -343,7 +343,7 @@ def qaoa(qubo, depth=2, restarts=3, shots=1000, maxiter=150, seed=0):
     k = rng.choice(len(p), size=shots, p=p / p.sum())
     k_best = int(k[np.argmin(energies[k])])
     x = np.array([(k_best >> i) & 1 for i in range(n)])
-    p_opt = float(p[np.isclose(energies, e_min)].sum())
+    p_opt = float(p[energies <= e_min + 1e-9 * max(1.0, e_max - e_min)].sum())
     ratio = (e_max - best.fun) / (e_max - e_min) if e_max > e_min else 1.0
     return SolverResult(x, float(energies[k_best]), 'QAOA (Qiskit)',
                         dict(expected_energy=float(best.fun), p_optimal=p_opt, depth=depth, ratio=float(ratio)))

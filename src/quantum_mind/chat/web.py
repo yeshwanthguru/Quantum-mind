@@ -9,6 +9,7 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from .._local_web import refusal
 from .backends import ChatError
 
 __all__ = ['make_server', 'serve']
@@ -44,7 +45,7 @@ b.textContent+=dec.decode(value);log.scrollTop=log.scrollHeight}
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();send()});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.getElementById('reset').addEventListener('click',async e=>{e.preventDefault();await fetch('/api/reset',{
-method:'POST'});log.innerHTML=''});
+method:'POST',headers:{'Content-Type':'application/json'}});log.innerHTML=''});
 </script></body></html>"""
 
 
@@ -66,13 +67,23 @@ def make_server(session, port=8765):
             self.end_headers()
             self.wfile.write(data)
 
+        def _refused(self, post=False):
+            why = refusal(self.headers, post)
+            if why:
+                self._send(403, why)
+            return why
+
         def do_GET(self):
+            if self._refused():
+                return None
             if self.path in ('/', '/index.html'):
                 self._send(200, PAGE, 'text/html; charset=utf-8')
             else:
                 self._send(404, 'not found')
 
         def do_POST(self):
+            if self._refused(post=True):
+                return None
             n = int(self.headers.get('Content-Length', 0) or 0)
             if self.path == '/api/reset':
                 with lock:
@@ -82,7 +93,7 @@ def make_server(session, port=8765):
                 return self._send(404, 'not found')
             try:
                 message = str(json.loads(self.rfile.read(n) or b'{}').get('message', '')).strip()
-            except ValueError:
+            except (ValueError, AttributeError):                             # not JSON, or not an object
                 return self._send(400, 'bad request')
             if not message:
                 return self._send(400, 'empty message')

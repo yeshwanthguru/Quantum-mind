@@ -150,6 +150,11 @@ class Model:
         def __getattr__(self, name: str) -> Any: ...
 
     # ------------------------------------------------------------------ parameters
+    @property
+    def n_fitted(self):
+        """int: number of parameters that count in AIC and BIC; a model whose options switch a parameter off returns fewer."""
+        return len(self.free_params())
+
     @classmethod
     def free_params(cls):
         """Parameters that are fitted.

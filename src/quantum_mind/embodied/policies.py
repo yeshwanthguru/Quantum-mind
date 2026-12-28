@@ -54,7 +54,7 @@ def vla_plan(model, gate=None, always_ask=False, slot=None, person=person_answer
     def plan(scene, rng):
         g = model.ground(scene.image, scene.text)
         asked = 0
-        if slot is not None and (always_ask or (gate is not None and gate.predict_sets(g[None])[0].sum() > 1)):
+        if slot is not None and (always_ask or (gate is not None and gate.predict_sets(g[None])[0].sum() != 1)):
             cells = sorted(scene.cells)
             m = len(cells)
             g0, L, ctx, mask = np.zeros((1, K)), np.zeros((1, 2, K)), np.zeros((1, 2), int), np.zeros((1, K))
@@ -65,7 +65,7 @@ def vla_plan(model, gate=None, always_ask=False, slot=None, person=person_answer
                     L[0, j, :m] = 1.0 / m                                  # unasked: uninformative
             post = slot.posterior(g0, L, ctx, mask)[0, :m]
             return (lambda th, om, t=float(xs[cells][int(np.argmax(post))]): float(model.act(t, th, om))), n_questions
-        if always_ask or (gate is not None and gate.predict_sets(g[None])[0].sum() > 1):
+        if always_ask or (gate is not None and gate.predict_sets(g[None])[0].sum() != 1):
             text2, _ = clarification(scene)
             g = fuse(g, model.ground(scene.image, text2))
             asked = 1

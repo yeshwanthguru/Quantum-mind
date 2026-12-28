@@ -36,7 +36,7 @@ solver. See `benchmarks/results/robot_quantum_computing/` for the table; the rea
 * **Random sampling with the same 1000 shots solves 24 of 30.** On a search space of 512 to 4096 bit strings, drawing 1000 samples
   is already a strong baseline. Simulated annealing (single flips across a penalty barrier) solves only 16 of 30.
 * **QAOA solves 24, 26 and 26 of 30 at depths 1, 2 and 3**, which is within noise of random sampling and below greedy descent. Its
-  approximation ratio is 0.82 to 0.96, but the probability it puts on the optimum is small (1% to 14%).
+  approximation ratio is 0.82 to 0.96, but the probability it puts on the optimum is small (0.1% to 14%).
 * **QAOA does improve with depth on slot scheduling** (probability on the optimum 0.036, 0.098, 0.143 at depths 1 to 3), so the
   circuit is doing something; it just does not beat the classical baselines on problems this small.
 * All of this is an exact simulation of a noiseless device on problems that can be enumerated. It says nothing about larger

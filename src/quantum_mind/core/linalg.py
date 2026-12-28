@@ -46,7 +46,8 @@ def normalize(v):
 def projector(basis):
     """Orthogonal projector onto the span of a set of vectors.
 
-    The vectors are orthonormalised first (QR decomposition), so any spanning set may be passed.
+    The vectors are orthonormalised first (singular value decomposition), so any spanning set may be passed, also a linearly
+    dependent one.
 
     Parameters
     ----------
@@ -66,9 +67,8 @@ def projector(basis):
            [0.5, 0.5]])
     """
     B = np.atleast_2d(np.asarray(basis))
-    Q, _ = np.linalg.qr(B.T)
-    rank = np.linalg.matrix_rank(B)
-    Q = Q[:, :rank]                      # keep only the columns that span the subspace
+    U, s, _ = np.linalg.svd(B.T, full_matrices=False)
+    Q = U[:, s > s.max() * max(B.shape) * np.finfo(float).eps]      # keep only the directions that span the subspace
     return Q @ Q.conj().T
 
 
@@ -262,6 +262,8 @@ def dephase(rho, strength, basis_projectors=None):
     numpy.ndarray
         The dephased density matrix.
     """
+    if not -1e-12 <= strength <= 1 + 1e-12:
+        raise ValueError('strength must be in [0, 1]')
     if basis_projectors is None:
         D = np.diag(np.diag(rho))
     else:
@@ -310,6 +312,8 @@ def lindblad_superoperator(H, jumps, rates):
     H = np.asarray(H, complex)
     n = H.shape[0]
     I = np.eye(n)
+    if any(not g >= 0 for g in rates):
+        raise ValueError('rates must be non-negative')
     # vec(A rho B) = (A kron B^T) vec(rho) for the row-stacked vec
     L = -1j * (np.kron(H, I) - np.kron(I, H.T))
     for Lk, g in zip(jumps, rates):

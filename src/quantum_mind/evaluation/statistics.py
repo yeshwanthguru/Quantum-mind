@@ -71,7 +71,7 @@ def paired_permutation_test(y_true, p_a, p_b, metric, n_permutations=5000, rng=N
     for _ in range(n_permutations):
         swap = generator.integers(0, 2, size=len(y), dtype=np.int8).astype(bool)
         statistic = _paired_metric(y, np.where(swap, b, a), np.where(swap, a, b), metric)
-        extreme += int(abs(statistic) >= abs(observed))
+        extreme += int(abs(statistic) >= abs(observed) - 1e-12)          # ties must survive rounding
     return {
         "difference": observed,
         "p_value": float((1.0 + extreme) / (n_permutations + 1.0)),
@@ -80,7 +80,7 @@ def paired_permutation_test(y_true, p_a, p_b, metric, n_permutations=5000, rng=N
 
 
 def paired_effect_size(y_true, p_a, p_b, metric):
-    """Return standardised paired loss difference for log loss or Brier score."""
+    """Return standardised paired loss difference for log loss or Brier score (None if every observation differs by the same amount)."""
     y, a = _validate_binary(y_true, p_a)
     _, b = _validate_binary(y_true, p_b)
     loss_a = _per_observation_losses(y, a, metric)
@@ -89,7 +89,10 @@ def paired_effect_size(y_true, p_a, p_b, metric):
         return {"effect_size": None}
     delta = loss_a - loss_b
     scale = float(np.std(delta, ddof=1))
-    return {"effect_size": float(np.mean(delta) / scale) if scale > 0 else 0.0}
+    mean = float(np.mean(delta))
+    if scale <= 1e-12 * max(1.0, abs(mean)):
+        return {"effect_size": 0.0 if abs(mean) <= 1e-12 else None}
+    return {"effect_size": mean / scale}
 
 
 def holm_bonferroni(p_values, alpha=0.05):
@@ -128,6 +131,8 @@ def compare_models(y_true, predictions, metric, n_boot=2000, n_permutations=5000
             "model_a": a, "model_b": b, **bootstrap, **permutation,
             **paired_effect_size(y_true, predictions[a], predictions[b], metric)
         })
+    if not results:                                       # a single model has nothing to be compared with
+        return results
     correction = holm_bonferroni([r["p_value"] for r in results])
     for result, adjusted, significant in zip(
         results, correction["adjusted_p_values"], correction["significant"]

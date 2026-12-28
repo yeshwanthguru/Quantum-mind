@@ -74,7 +74,7 @@ def test_emergency_stop_latches_and_blocks_release_while_pressed():
     pressed = {'v': False}
     hw = SimulatedHardware()
     rt = ControlRuntime(hw, pd, safety=SafetyLayer(estop=lambda: pressed['v']))
-    rt.run(10, {0: 0.5})
+    rt.run(10, {0: 0.5}, hold=True)
     assert not rt.safety.latched and hw.stop_calls == 0
     pressed['v'] = True
     rt.step()

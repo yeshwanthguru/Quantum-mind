@@ -44,26 +44,31 @@ class InteractionActions(Node):
         self.service = HumanModelService()
         self.say_pub = self.create_publisher(String, '~/say', 10)
         self.stage_pub = self.create_publisher(String, '~/motion_stage', 10)
-        self.create_subscription(String, '~/answers', lambda m: self._safe(self.service.add_answer, json.loads(m.data)), 10)
+        self.create_subscription(String, '~/answers', lambda m: self._safe(lambda: self.service.add_answer(json.loads(m.data))), 10)
         self.create_subscription(Bool, '~/grasp', lambda m: setattr(self, 'grasp', bool(m.data)), 10, callback_group=group)
         self.create_subscription(String, '~/heard', lambda m: setattr(self, 'heard', m.data), 10, callback_group=group)
         self.handover = HandOverExecutor(motion=self._motion, grasp_detected=self._grasp_poll, min_readiness=p('min_readiness'),
-                                         grasp_timeout_steps=max(1, int(p('grasp_timeout_s') / 0.1)))
+                                         grasp_timeout_steps=max(1, int(p('grasp_timeout_s') / 0.1)),
+                                         start_grasp_wait=self._forget_grasp)
         self.ask = AskExecutor(self.service, self._say_and_listen, p('ask_cost'), p('error_cost'))
         self.answer_timeout = p('answer_timeout_s')
         ActionServer(self, HandOver, '~/hand_over', self.run_handover, callback_group=group,
                      cancel_callback=lambda _: CancelResponse.ACCEPT)
         ActionServer(self, Ask, '~/ask', self.run_ask, callback_group=group, cancel_callback=lambda _: CancelResponse.ACCEPT)
 
-    def _safe(self, f, *a):
+    def _safe(self, f):
         try:
-            f(*a)
-        except (ValueError, KeyError) as e:
+            f()
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
             self.get_logger().warning('ignored message: %s' % e)
 
     def _motion(self, stage):
         self.stage_pub.publish(String(data=stage))
         return True
+
+    def _forget_grasp(self):
+        """A grasp reported before the object was offered must not release it."""
+        self.grasp = False
 
     def _grasp_poll(self):
         time.sleep(0.1)

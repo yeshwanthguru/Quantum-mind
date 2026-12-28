@@ -267,7 +267,9 @@ def belief_circuit(model, events, queries, form='dynamic'):
     decode : callable
         ``decode(counts)`` -> P(yes) at the last query.
     """
-    queries = list(queries); nq = len(queries)
+    queries = sorted(set(queries)); nq = len(queries)
+    if not queries or queries[0] < 0 or queries[-1] >= len(events):       # an unwritten bit would read as "yes"
+        raise ValueError('queries must be indices of events')
     s = QuantumRegister(1, 'sys')
     if form == 'dynamic':
         anc = QuantumRegister(1, 'deph'); qa = None

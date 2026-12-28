@@ -268,3 +268,11 @@ what a person still has to do.
 - Partial: "complete type hints" — only about 40 of 867 functions carry annotations; `disallow_untyped_defs` would
   need annotations across about 90 modules.
 - For a person: build and run the ROS 2 packages on a ROS 2 (Humble or later) machine with an arm controller.
+
+## 14. Review of the whole library before 3.2.0 — done
+
+- Three reviews (physics and statistics, quantum computing, robotics) by running the code: about 50 findings, reproduced, fixed and covered
+  by `tests/test_safety_review.py`, `tests/test_computing_review.py` and `tests/test_physics_review.py`. The list is in CHANGELOG.md.
+- The maths of the simulator, the QUBO encodings, QAOA, the path models and the manuscript's numbers were checked independently and held.
+- Existing tests changed: two motor-runtime tests now pass `hold=True`, because a finished run stops the motor.
+- For a person: the servo driver, the ROS 2 nodes and the paid quantum backends have still not been run on the real thing.

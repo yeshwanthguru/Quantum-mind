@@ -526,6 +526,8 @@ def disturbance_test(groups, pieces=12, permutations=10000, rng=None):
             y, f = ans[asked, t], (pieces // J)[asked] == t
             if f.any() and (~f).any():
                 parts.append((y, f))
+        if not parts:                                               # no single experiment has both kinds of people here
+            continue
         total = sum(len(y) for y, _ in parts)
         per[t] = [(float(y[f].mean()), int(f.sum()), float(y[~f].mean()), int((~f).sum())) for y, f in parts]
         obs[t] = sum(len(y) / total * (y[f].mean() - y[~f].mean()) for y, f in parts)
@@ -535,6 +537,7 @@ def disturbance_test(groups, pieces=12, permutations=10000, rng=None):
             s = y[order].sum(1)
             d += len(y) / total * (s / f.sum() - (y.sum() - s) / (~f).sum())
         null[t] = d
+    points = list(obs)
     out: dict = {t: {'difference': float(obs[t]), 'p': float((1 + np.sum(np.abs(null[t]) >= abs(obs[t]) - 1e-12)) / (permutations + 1)),
                      'per_group': per[t]} for t in points}
     if points:                                                      # Holm over the points

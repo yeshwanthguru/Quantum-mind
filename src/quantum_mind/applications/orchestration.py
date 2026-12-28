@@ -102,6 +102,8 @@ class ConfidenceGate:
             Same shape.
         """
         c = np.array(conf, float, copy=True)
+        if np.isnan(c).any():                                  # argmax would pick the module that reported NaN
+            raise ValueError('confidences must be numbers, not NaN')
         for k, cal in enumerate(self.calibrators):
             if cal is not None:
                 c[..., k] = cal.transform(c[..., k])

@@ -51,10 +51,13 @@ class BayesNet:
         done: set = set()
         order: list = []
         while len(order) < len(self.variables):
+            before = len(order)
             for v in self.variables:
                 if v not in done and all(p in done for p in self.parents.get(v, [])):
                     order.append(v)
                     done.add(v)
+            if len(order) == before:
+                raise ValueError('the network has a cycle or an unknown parent: %s' % sorted(set(self.variables) - done, key=str))
         return order
 
     def prob(self, var, value, assignment):
@@ -168,6 +171,8 @@ def quantum_like_marginal(net, query, evidence=None, phases=None):
     hid = _hidden(net, query, evidence)
     configs = list(net.configurations(hid))
     phases = np.zeros(len(configs)) if phases is None else np.asarray(phases, float)
+    if len(phases) != len(configs):
+        raise ValueError('expected %d phases, one per hidden configuration, got %d' % (len(configs), len(phases)))
     out = {}
     for val in net.variables[query]:
         # sum of amplitudes, not of probabilities: this is where interference enters

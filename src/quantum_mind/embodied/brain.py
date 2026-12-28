@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -127,11 +128,14 @@ class SensorSubAgent:
     name = 'sensors'
 
     def __init__(self, quantum_timeout=3.0, bias_limit=0.15):
-        self.quantum_timeout, self.bias_limit, self.last_q = quantum_timeout, bias_limit, 0.0
+        self.quantum_timeout, self.bias_limit, self.last_q = quantum_timeout, bias_limit, None
+
+    def reset(self):
+        self.last_q = None
 
     def update(self, ctx):
         a, t = ctx['agent'], ctx['t']
-        if ctx.get('a_q') is not None:
+        if ctx.get('a_q') is not None or self.last_q is None:
             self.last_q = t
         if not a.enc_ok:
             return Status(self.name, Health.FAULT, 'encoder unusable', {'encoder': False})
@@ -158,10 +162,13 @@ class Heartbeat:
     name = 'heartbeat'
 
     def __init__(self, timeout=0.5):
-        self.timeout, self.last = timeout, 0.0
+        self.timeout, self.last = timeout, None
+
+    def reset(self):
+        self.last = None                                                 # the time runs from the next update
 
     def update(self, ctx):
-        if ctx.get('fresh', True):
+        if ctx.get('fresh', True) or self.last is None:
             self.last = ctx['t']
         if ctx['t'] - self.last > self.timeout:
             return Status(self.name, Health.FAILED, 'telemetry lost for %.2f s' % (ctx['t'] - self.last))
@@ -232,6 +239,51 @@ class LocalLLMBrain:
         return Decision(action, str(out.get('reason', '')), 'llm')
 
 
+class BackgroundBrain:
+    """Run a slow brain (a language model) without holding up the control loop.
+
+    :meth:`decide` answers at once with the rule brain and asks the slow brain in a thread. The supervisor collects the reply
+    with :meth:`poll` and uses it only if the situation it was asked about has not changed; other replies are dropped
+    (``stale``). At most one question is open at a time; while one is open the rules decide alone (``busy``).
+    """
+    source = 'llm'
+
+    def __init__(self, brain, fallback=None):
+        self.brain, self.fallback = brain, fallback or RuleBrain()
+        self.stats, self._lock, self._thread = dict(asked=0, busy=0, stale=0, used=0), threading.Lock(), None
+        self._reply: tuple | None = None
+
+    @staticmethod
+    def _key(mode, statuses):
+        return mode, tuple((s.name, s.health) for s in statuses)
+
+    def decide(self, mode, statuses, history=()):
+        if self._thread is not None and self._thread.is_alive():
+            self.stats['busy'] += 1
+        else:
+            self.stats['asked'] += 1
+            self._thread = threading.Thread(target=self._ask, args=(mode, list(statuses), list(history)), daemon=True)
+            self._thread.start()
+        return self.fallback.decide(mode, statuses, history)
+
+    def _ask(self, mode, statuses, history):
+        d = self.brain.decide(mode, statuses, history)
+        with self._lock:
+            self._reply = (self._key(mode, statuses), d)
+
+    def poll(self, mode, statuses):
+        """The slow brain's decision if it has arrived and still applies, else None."""
+        with self._lock:
+            reply, self._reply = self._reply, None
+        if reply is None:
+            return None
+        if reply[0] != self._key(mode, statuses):
+            self.stats['stale'] += 1
+            return None
+        self.stats['used'] += 1
+        return reply[1]
+
+
 def ollama_generate(model='llama3.2', host='http://localhost:11434', timeout=30.0):
     """A ``generate`` function for a local Ollama server (needs Ollama running on this machine; not exercised in the test suite)."""
     import urllib.request
@@ -258,6 +310,9 @@ class Supervisor:
         self.sm = StateMachine()
         self.k, self.ok_run, self.action, self.statuses = 0, 0, 'continue', []
         self.incidents, self.decisions, self._last_key = [], [], None
+        for s in self.subs:                                                      # timers must not carry over a human reset
+            if hasattr(s, 'reset'):
+                s.reset()
         self.sm.fire('start', 0.0)
 
     @property
@@ -301,17 +356,25 @@ class Supervisor:
         key = (self.mode, tuple((s.name, s.health) for s in self.statuses))
         if worst > 0 or self.mode == Mode.HOLD:                                  # consult the brain only when something is not OK
             if key != self._last_key:
-                d = self.brain.decide(self.mode, self.statuses, [e[1:] for e in self.incidents])
-                self._note(t, d.action, d.reason, d.source)
-                self.action = d.action
-                if d.action == 'safe_stop':
-                    self.sm.fire('failure', t)
-                elif d.action == 'resume' and self.mode == Mode.HOLD:
-                    self.sm.fire('clarified', t)
+                self._apply(self.brain.decide(self.mode, self.statuses, [e[1:] for e in self.incidents]), t, perception_warn)
+            elif hasattr(self.brain, 'poll'):                                    # a slow brain may have answered by now
+                late = self.brain.poll(self.mode, self.statuses)
+                if late is not None:
+                    self._apply(late, t, perception_warn)
         else:
             self.action = 'continue'
         self._last_key = key
         return self.mode
+
+    def _apply(self, d, t, waiting):
+        if d.action == 'resume' and waiting:                                     # hard rule: never move on an unclear instruction
+            d = Decision('hold', 'the instruction is still ambiguous', 'rules')
+        self._note(t, d.action, d.reason, d.source)
+        self.action = d.action
+        if d.action == 'safe_stop':
+            self.sm.fire('failure', t)
+        elif d.action == 'resume' and self.mode == Mode.HOLD:
+            self.sm.fire('clarified', t)
 
     def _note(self, t, action, reason, source):
         self.decisions.append((round(t, 2), action, source))

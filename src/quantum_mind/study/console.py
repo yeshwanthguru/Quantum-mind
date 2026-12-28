@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -60,8 +61,8 @@ class WizardSession:
     def __init__(self, participant_id, condition, domain, order, log_path=None, clock=time.time):
         from ..applications.robotics import HRI_DOMAINS, TRUST_PROTOCOL
         from . import ORDERS, TRUST_CONDITIONS
-        if not participant_id or '@' in participant_id or ' ' in participant_id:
-            raise ValueError('participant_id must be a non-identifying code such as p01')
+        if not isinstance(participant_id, str) or not re.fullmatch(r'\w[\w.-]*', participant_id):   # also keeps formulas out of the CSV
+            raise ValueError('participant_id must be a non-identifying code such as p01 (letters, digits, . _ -)')
         if condition not in TRUST_CONDITIONS or order not in ORDERS or domain not in HRI_DOMAINS:
             raise ValueError('unknown condition, domain or order')
         self.participant_id, self.condition, self.domain, self.order = participant_id, condition, domain, order
@@ -208,6 +209,7 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
     """Create (but do not start) the console's HTTP server; see :func:`serve`."""
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+    from .._local_web import refusal
     from ..applications.robotics import HRI_DOMAINS
     if host not in LOCAL_HOSTS:
         raise ValueError('the console only listens on this computer (127.0.0.1, localhost or ::1)')
@@ -236,7 +238,15 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
             self.end_headers()
             self.wfile.write(data)
 
+        def _refused(self, post=False):
+            why = refusal(self.headers, post)
+            if why:
+                self._send(403, {'error': why})
+            return why
+
         def do_GET(self):
+            if self._refused():
+                return None
             s = state['session']
             if self.path == '/':
                 return self._send(200, page, 'text/html; charset=utf-8')
@@ -248,9 +258,13 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
             return self._send(404, {'error': 'not found'})
 
         def do_POST(self):
+            if self._refused(post=True):
+                return None
             try:
                 n = int(self.headers.get('Content-Length', 0))
                 body = json.loads(self.rfile.read(n) or b'{}')
+                if not isinstance(body, dict):
+                    raise ValueError('the request body must be a JSON object')
                 s = state['session']
                 if self.path == '/api/start':
                     if s and not (s.done or s.aborted):
@@ -273,7 +287,7 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
                 else:
                     return self._send(404, {'error': 'not found'})
                 return self._send(200, s.state())
-            except (ValueError, RuntimeError, json.JSONDecodeError) as e:
+            except (ValueError, RuntimeError, TypeError) as e:
                 return self._send(400, {'error': str(e)})
 
     return ThreadingHTTPServer((host, port), Handler)

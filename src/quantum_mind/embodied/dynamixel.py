@@ -22,10 +22,11 @@ import time
 
 import numpy as np
 
-__all__ = ['crc16', 'make_packet', 'parse_status', 'DynamixelError', 'DynamixelMotor', 'SerialStandIn', 'ADDR']
+__all__ = ['crc16', 'make_packet', 'parse_status', 'DynamixelError', 'DynamixelHardwareFault', 'DynamixelRefused',
+           'DynamixelMotor', 'SerialStandIn', 'ADDR']
 
 #: X-series control-table addresses (address, size in bytes).
-ADDR = {'operating_mode': (11, 1), 'torque_enable': (64, 1), 'hardware_error': (70, 1), 'goal_pwm': (100, 2),
+ADDR = {'operating_mode': (11, 1), 'torque_enable': (64, 1), 'hardware_error': (70, 1), 'bus_watchdog': (98, 1), 'goal_pwm': (100, 2),
         'present_velocity': (128, 4), 'present_position': (132, 4)}
 PING, READ, WRITE, STATUS = 0x01, 0x02, 0x03, 0x55
 HEADER = bytes([0xFF, 0xFF, 0xFD, 0x00])
@@ -34,6 +35,14 @@ PWM_MODE = 16
 
 class DynamixelError(RuntimeError):
     """Bad packet, timeout or an error reported by the servo."""
+
+
+class DynamixelHardwareFault(DynamixelError):
+    """The servo reports a hardware fault (overload, overheating, voltage, encoder or electrical shock)."""
+
+
+class DynamixelRefused(DynamixelError):
+    """The servo received the instruction and refused it (for example goal PWM after its own bus watchdog has tripped)."""
 
 
 def crc16(data: bytes) -> int:
@@ -78,6 +87,8 @@ def _read_packet(port, timeout=0.05):
     """Read one packet from ``port``; returns ``(id, instruction, params)``."""
     buf, t0 = bytearray(), time.monotonic()
     while True:
+        if time.monotonic() - t0 > timeout:                         # also when a noisy line keeps sending bytes
+            raise DynamixelError('timeout waiting for a packet')
         chunk = port.read(1)
         if chunk:
             buf += chunk
@@ -87,22 +98,28 @@ def _read_packet(port, timeout=0.05):
                 need = 7 + (buf[5] | buf[6] << 8)
                 if len(buf) >= need:
                     break
-        elif time.monotonic() - t0 > timeout:
-            raise DynamixelError('timeout waiting for a packet')
     pkt = bytes(buf)
     if crc16(pkt[:-2]) != (pkt[-2] | pkt[-1] << 8):
         raise DynamixelError('CRC mismatch')
     return pkt[4], pkt[7], _unstuff(pkt[8:-2])
 
 
-def parse_status(port, dxl_id, timeout=0.05):
-    """Read a status packet from servo ``dxl_id``; returns its parameters or raises on a reported error."""
+def _read_status(port, dxl_id, timeout=0.05):
+    """``(alert, parameters)`` of a status packet; the alert bit says that the servo has a hardware fault."""
     pid, inst, params = _read_packet(port, timeout)
     if inst != STATUS or pid != dxl_id:
         raise DynamixelError('unexpected packet (id %d, instruction 0x%02x)' % (pid, inst))
-    if params[0] & 0x7F:
-        raise DynamixelError('servo reported error 0x%02x' % params[0])
-    return params[1:]
+    if not params:
+        raise DynamixelError('status packet without an error byte')
+    code = params[0] & 0x7F
+    if code:                                                        # 0x03: our packet arrived damaged, which a retry can cure
+        raise (DynamixelError if code == 0x03 else DynamixelRefused)('servo reported error 0x%02x' % params[0])
+    return bool(params[0] & 0x80), params[1:]
+
+
+def parse_status(port, dxl_id, timeout=0.05):
+    """Read a status packet from servo ``dxl_id``; returns its parameters or raises on a reported error."""
+    return _read_status(port, dxl_id, timeout)[1]
 
 
 def _le(value, size):
@@ -126,18 +143,35 @@ class DynamixelMotor:
         Goal PWM sent for a command of 1 (X-series maximum 885; start low).
     clock : callable
         Time source for the ``t`` field (default :func:`time.monotonic`).
+    bus_watchdog : float or None
+        Seconds without any packet after which the **servo itself** stops (register 98, firmware 38 or later), so that a
+        killed program or a pulled cable cannot leave the motor running. None switches it off.
+
+    Attributes
+    ----------
+    stop_confirmed : bool
+        Whether the servo acknowledged the last :meth:`stop`. If False, use the hardware emergency stop.
     """
 
     def __init__(self, port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=time.monotonic,
-                 timeout=0.05):
+                 timeout=0.05, bus_watchdog=0.5):
         self.port, self.id, self.accel, self.clock, self.timeout = port, int(dxl_id), accel, clock, timeout
         self.center, self.half_range, self.pwm_limit = int(center), float(half_range), int(pwm_limit)
-        self.errors, self.torque = 0, False
+        if bus_watchdog is not None and not 0.02 <= bus_watchdog <= 2.54:
+            raise ValueError('bus_watchdog must be between 0.02 and 2.54 seconds')
+        self.bus_watchdog = bus_watchdog
+        self.errors, self.torque, self.alert = 0, False, False
+        self.halted, self.stop_confirmed = False, False
+        self.realtime = not getattr(port, 'simulated', False)
         self._last = dict(t=-1.0, enc=None, a_mems=None, a_q=None)
 
     def _txn(self, instruction, params=b''):
+        flush = getattr(self.port, 'reset_input_buffer', None)
+        if flush is not None:                                       # drop late replies, or every later answer is off by one
+            flush()
         self.port.write(make_packet(self.id, instruction, params))
-        return parse_status(self.port, self.id, self.timeout)
+        self.alert, data = _read_status(self.port, self.id, self.timeout)
+        return data
 
     def write_register(self, name, value):
         addr, size = ADDR[name]
@@ -146,7 +180,9 @@ class DynamixelMotor:
     def read_register(self, name):
         addr, size = ADDR[name]
         data = self._txn(READ, _le(addr, 2) + _le(size, 2))
-        return int.from_bytes(data[:size], 'little', signed=True)
+        if len(data) != size:
+            raise DynamixelError('expected %d bytes for %s, got %d' % (size, name, len(data)))
+        return int.from_bytes(data, 'little', signed=True)
 
     def ping(self):
         """True if the servo answers."""
@@ -157,42 +193,65 @@ class DynamixelMotor:
             return False
 
     def enable(self):
-        """Put the servo in PWM mode and enable torque."""
+        """Put the servo in PWM mode with a goal of 0 and enable torque. Needed after :meth:`stop` before it moves again."""
         self.write_register('torque_enable', 0)                    # the mode can only change with torque off
         self.write_register('operating_mode', PWM_MODE)
+        self.write_register('bus_watchdog', 0)                     # clear an earlier watchdog stop
+        self.write_register('goal_pwm', 0)
+        if self.bus_watchdog is not None:
+            self.write_register('bus_watchdog', int(round(self.bus_watchdog / 0.02)))
+        self.stop_confirmed = False
         self.write_register('torque_enable', 1)
-        self.torque = True
+        self.torque, self.halted = True, False
 
     def read(self):
         """Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so
-        the runtime sees stale telemetry and the safety watchdog can trip."""
+        the runtime sees stale telemetry and the safety watchdog can trip. A hardware fault reported by the servo raises
+        :class:`DynamixelHardwareFault`, which makes the runtime stop."""
         try:
             pos = self.read_register('present_position')
+            fault = self.read_register('hardware_error') & 0xFF if self.alert else 0
         except DynamixelError:
             self.errors += 1
             return dict(self._last)
+        if fault:
+            raise DynamixelHardwareFault('hardware error status 0x%02x' % fault)
         self._last = dict(t=float(self.clock()), enc=float((pos - self.center) / self.half_range),
                           a_mems=None if self.accel is None else float(self.accel()), a_q=None)
         return dict(self._last)
 
     def write(self, u):
         """Send the command as goal PWM. A lost or corrupt reply is counted, not raised: one bad packet must not end the
-        loop, and persistent loss shows up as stale telemetry, which the safety watchdog catches."""
+        loop, and persistent loss shows up as stale telemetry, which the safety watchdog catches. A command
+        that the servo refuses is raised. Ignored after :meth:`stop` until :meth:`enable`."""
+        if not np.isfinite(u):
+            raise ValueError('the command must be a finite number')
+        if self.halted:
+            return
         try:
             if not self.torque:
                 self.enable()
             self.write_register('goal_pwm', int(round(float(np.clip(u, -1, 1)) * self.pwm_limit)))
+        except DynamixelRefused:
+            raise
         except DynamixelError:
             self.errors += 1
 
     def stop(self):
-        """Torque off. Never raises: a failure to reach the servo is counted, and the hardware e-stop must cover it."""
-        self.torque = False
-        try:
-            self.write_register('goal_pwm', 0)
-            self.write_register('torque_enable', 0)
-        except Exception:                                           # noqa: BLE001 - stop must be safe to call at any time
-            self.errors += 1
+        """Torque off, then goal 0, each tried up to three times. Never raises: failures are counted, :attr:`stop_confirmed`
+        says whether the servo acknowledged, and a hardware e-stop must cover the case that it did not."""
+        self.torque, self.halted = False, True
+        self.stop_confirmed = self._try_write('torque_enable', 0)   # first, and whatever happens to the other write
+        self._try_write('goal_pwm', 0)
+
+    def _try_write(self, name, value, tries=3):
+        for _ in range(tries):
+            try:
+                self.write_register(name, value)
+                return True
+            except Exception:                                       # noqa: BLE001 - stop must be safe to call at any time
+                self.errors += 1
+        return False
 
 
 class SerialStandIn:
@@ -204,13 +263,15 @@ class SerialStandIn:
     (a cable pulled out); ``corrupt_every`` flips one byte of every n-th reply.
     """
 
+    simulated = True                                                  # no wall-clock time to keep
+
     def __init__(self, dxl_id=1, pwm_limit=300, center=2048, half_range=1024, seed=0, theta0=0.0, drop_after=None,
                  corrupt_every=None, **motor_kw):
         from .state import SensedMotor
         self.id, self.pwm_limit, self.center, self.half_range = dxl_id, pwm_limit, center, half_range
         self.sm = SensedMotor(**motor_kw)
         self.sm.reset(theta0, np.random.default_rng(seed))
-        self.regs = {'operating_mode': 3, 'torque_enable': 0, 'hardware_error': 0, 'goal_pwm': 0}
+        self.regs = {'operating_mode': 3, 'torque_enable': 0, 'hardware_error': 0, 'goal_pwm': 0, 'bus_watchdog': 0}
         self.out, self.inbuf, self.n_packets, self.drop_after, self.corrupt_every = bytearray(), bytearray(), 0, drop_after, corrupt_every
         self._a, self.writes = 0.0, []
 
@@ -234,6 +295,9 @@ class SerialStandIn:
             self._handle(pkt)
         return len(data)
 
+    def reset_input_buffer(self):
+        self.out = bytearray()
+
     def read(self, n=1):
         chunk, self.out = bytes(self.out[:n]), self.out[n:]
         return chunk
@@ -242,6 +306,7 @@ class SerialStandIn:
         self.n_packets += 1
         if self.drop_after is not None and self.n_packets > self.drop_after:
             return
+        err |= 0x80 if self.regs['hardware_error'] else 0
         pkt = bytearray(make_packet(self.id, STATUS, bytes([err]) + params))
         if self.corrupt_every and self.n_packets % self.corrupt_every == 0:
             pkt[-3] ^= 0x01

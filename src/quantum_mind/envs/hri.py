@@ -208,6 +208,8 @@ class ClarificationEnv(_Base):
         observation, reward, terminated, truncated, info
         """
         action = int(action)
+        if not self.action_space.contains(action):
+            raise ValueError('invalid action %d' % action)
         if action < self.Q:
             q = self.model.questions[action]
             a = int(self.np_random.random() < self.model.p_yes(self.target, self.history, q))
@@ -309,6 +311,8 @@ class TrustHandoverEnv(_Base):
         observation, reward, terminated, truncated, info
         """
         action = int(action)
+        if not self.action_space.contains(action):
+            raise ValueError('invalid action %d' % action)
         reward = 0.0
         if action in (0, 1):
             p_fail = (1 - self.p_trust) * (self.slow_factor if action == 1 else 1.0)

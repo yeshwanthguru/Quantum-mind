@@ -59,8 +59,8 @@ def split_rhat(chains):
     n = x.shape[1]
     w = x.var(axis=1, ddof=1).mean()
     b = n * x.mean(axis=1).var(ddof=1)
-    if w <= 0:
-        return 1.0
+    if w <= 0:                                       # constant chains: fine only if they are all at the same value
+        return 1.0 if b <= 0 else float('inf')
     return float(np.sqrt(((n - 1) / n * w + b / n) / w))
 
 
@@ -156,7 +156,8 @@ class HierarchicalPosterior:
         """Convergence summary.
 
         ``max_rhat`` and ``min_ess`` cover every parameter (population mean, log population variances, person
-        parameters); ``max_rhat_predictive`` and ``min_ess_predictive`` cover every person's predicted outcome
+        parameters); ``max_rhat_predictive`` and ``min_ess_predictive`` (a lower bound, from about 100
+        draws per chain) cover every person's predicted outcome
         probabilities, which are identified even when the parameters are not (a design that cannot separate
         two parameters leaves a ridge; periodic angles leave copies). For prediction the second pair matters.
         """
@@ -178,7 +179,7 @@ class HierarchicalPosterior:
                         for o, v in enumerate(np.ravel(p)):
                             pred_series.setdefault((i, cond, o), {}).setdefault(c, []).append(float(v))
         pr = [split_rhat(np.array([v[c] for c in sorted(v)])) for v in pred_series.values()]
-        pe = [effective_sample_size(np.array([v[c] for c in sorted(v)])) * thin for v in pred_series.values()]
+        pe = [effective_sample_size(np.array([v[c] for c in sorted(v)])) for v in pred_series.values()]
         out['max_rhat_predictive'] = float(max(pr))
         out['min_ess_predictive'] = float(min(pe))
         return out

@@ -115,6 +115,9 @@ AIC, each model in its better version over both experiments (d = with discount):
 - Without the discount the qubit is the worst model in both experiments.
 - Against the accumulators alone, the discounted qubit would have won in total. The conclusion depends on including a strong
   and simple classical rival.
+- The discounted qubit's spread between people sits at its lower bound in both experiments, so it effectively uses three parameters, and
+  the discount adds nothing to the reset chain in experiment 1. Counting three instead of four lowers the qubit's AIC by 2 per experiment
+  and changes no conclusion.
 - Slowing: without the discount $k$ = 1.09 and 1.11, compatible with no slowing (p = 0.37 and 0.23). With it, $k$ = 1.09 (p = 0.36) and
   1.39 (p = 0.016), so experiment 2 gives weak, uncorrected evidence of some slowing. $k = 2$, the projective case, is
   rejected in all four fits (p ≤ 0.0012).
@@ -146,7 +149,7 @@ Take the reset chain and the qubit as fitted to experiment 2. In the original de
 0.00002 nats per person in either direction: more than 300,000 people would be needed to identify the right model with 90%
 probability. Six proportions can be matched by either model. The whole sequences from the same people give 0.027 to 0.046 nats, or about 75
 to 135 people. The optimised design gives 0.049 to 0.073 nats, or about 40 to 65 people, and no design in the candidate set
-can improve its smaller direction by more than 5%:
+can improve its smaller direction by more than 5% (a bound that holds if every refit found the closest rival model):
 
 | Ask after piece | Share of people |
 |---|---|

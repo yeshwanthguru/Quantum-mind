@@ -30,9 +30,12 @@ __all__ = ['candidate_schedules', 'schedule_probs', 'kl_by_schedule', 'discrimin
 
 
 def candidate_schedules(pieces=12, max_questions=3, regular=(4, 6, 12)):
-    """Schedules that end after all the evidence: every one with up to ``max_questions``, and equally spaced ones."""
+    """Schedules that end after all the evidence: every one with up to ``max_questions``, and equally spaced ones
+    (each ``J`` in ``regular`` that divides ``pieces``)."""
     out = [c + (pieces,) for k in range(max_questions) for c in combinations(range(1, pieces), k)]
     for J in regular:
+        if pieces % J:
+            continue
         s = tuple(range(pieces // J, pieces + 1, pieces // J))
         if s not in out:
             out.append(s)

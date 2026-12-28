@@ -9,8 +9,8 @@ saw. The bridge uses it in two limited ways and checks everything it says:
   ``none``); anything else is rejected.
 
 :class:`LLMBridge` compares the small model's belief with the LLM's reading. When they disagree, or when the LLM's reply is
-unusable, the robot should ask the person rather than trust either (``result.ask``). If the LLM is unavailable the small model
-works alone.
+unusable, the robot should ask the person rather than trust either (``result.ask``). If the LLM is unavailable (no ``generate``, or
+the call fails) the small model works alone on requests that are already in its vocabulary.
 
 ``generate`` is any ``str -> str`` function, for example :func:`quantum_mind.embodied.ollama_generate`. The test suite uses
 scripted replies only: no language model was run while this was written."""
@@ -121,10 +121,13 @@ class LLMBridge:
 
     def ground(self, text, image, cells, colors):
         """Ground ``text`` for a scene given its image strip and the object cells and colours (left to right)."""
-        sentence = text if all(w in C.VOCAB for w in text.split()) else None
+        words = text.split()
+        sentence = text if words and len(words) <= C.MAX_WORDS and all(w in C.VOCAB for w in words) else None
         if sentence is None and self.generate is not None:
             self.stats['calls'] += 1
-            sentence = normalise(text, self.generate)
+            sentence = normalise(text, self.generate) if words else None
+            if sentence is not None and len(sentence.split()) > C.MAX_WORDS:
+                sentence = None
             self.stats['rewrites' if sentence else 'rejected_rewrites'] += 1
         if sentence is None:
             return BridgeResult(np.full(C.N_CELLS, 1 / C.N_CELLS), None, None, None, True,
@@ -132,10 +135,19 @@ class LLMBridge:
         lm_b = self.lm.ground_text(sentence, image)
         llm_b = None
         if self.generate is not None:
-            ref = llm_parse(text, self.generate)
-            llm_b = belief_from_parse(ref, cells, colors)
+            down = []
+
+            def generate(prompt):
+                try:
+                    return self.generate(prompt)
+                except Exception:
+                    down.append(True)
+                    raise
+            llm_b = belief_from_parse(llm_parse(text, generate), cells, colors)
             if llm_b is None:
                 self.stats['rejected_parses'] += 1
+                if not down:
+                    return BridgeResult(lm_b, lm_b, None, sentence, True, 'the LLM found no usable object in the request')
         if llm_b is None:
             return BridgeResult(lm_b, lm_b, None, sentence, False, 'small model alone')
         tv = 0.5 * np.abs(lm_b - llm_b).sum()

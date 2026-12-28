@@ -28,6 +28,7 @@ WORDS: tuple[str, ...] = ('<pad>', '<bos>', '<eos>', 'please', 'the', 'that', 'o
 WORDS = tuple(dict.fromkeys(WORDS))
 VOCAB = {w: i for i, w in enumerate(WORDS)}
 MAX_LEN = 20
+MAX_WORDS = MAX_LEN - 2                              # room for <bos> and <eos>
 HELD_OUT = {('blue', 'right'), ('red', 'left')}      # colour x side combinations never seen in a conjunction during training
 
 

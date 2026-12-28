@@ -172,6 +172,8 @@ class ErrorStateKF:
 
     def update_position(self, z, std):
         """Correct with a position fix ``z`` (navigation frame) of standard deviation ``std``."""
+        if not (np.isfinite(z).all() and np.isfinite(std) and std > 0):
+            raise ValueError('a position fix must be finite, with a positive standard deviation')
         H = np.zeros((3, 15))
         H[:, 0:3] = np.eye(3)
         S = H @ self.P @ H.T + std ** 2 * np.eye(3)

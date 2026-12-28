@@ -1,9 +1,51 @@
 # Changelog
 
-## 3.2.0 (unreleased)
+## 3.2.0 (2026-12-28)
 
 Version 3.2 adds the trainable quantum-cognition core, a monitoring and self-healing agent for the motor, a state-machine supervisor with an
 optional local-LLM decision layer, a hardware interface with an independent safety layer, and a complete API reference.
+
+### Review before the release: defects fixed
+
+The whole library was reviewed for physics and statistics, quantum computing, and robotics. Every fix below has a regression test
+(`tests/test_safety_review.py`, `tests/test_computing_review.py`, `tests/test_physics_review.py`).
+
+*Motor runtime and servo driver (still not run on real hardware):*
+
+- `ControlRuntime.run` ends with the motor stopped (before, the last command stayed active); `hold=True` opts out.
+- `DynamixelMotor.stop` switches torque off first, retries, and reports `stop_confirmed`; after a stop, commands are ignored until
+  `enable()`. The servo's own bus watchdog (register 98) is armed by default. Late or short replies, a noisy line, a refused command
+  and the servo's hardware-error status are detected.
+- Values that are not finite (command, target, reading) latch the safety layer. The watchdog and heartbeat keep working after a release with
+  dead telemetry. The layer latches before it calls the driver, a safe stop acts in the same period, and the soft limit
+  also looks at the raw encoder.
+- A local language model runs in the background (`BackgroundBrain`) and cannot hold up the loop; no brain can resume motion while the
+  instruction is ambiguous. The runtime keeps real time on real hardware.
+
+*Decisions that failed towards acting:*
+
+- NaN or negative costs, hazards, bounds, trust or risk limits raise `ValueError` in `ask_or_act`, `risk_aware_ask_or_act`,
+  `TrustAwareHandover`, `ConfidenceGate` and `CCQDFModel`; before, they could mean "act".
+- An empty conformal set now means "ask". `LLMBridge` asks when the LLM's reply is unusable or the request is empty or too long.
+- ROS 2 hand-over: a grasp reported before the offer no longer releases the object, a goal cannot lower the readiness threshold, and
+  malformed messages no longer stop the nodes.
+- The study console and chat page refuse requests from other web sites; participant codes cannot carry spreadsheet formulas.
+
+*Wrong results without a warning:*
+
+- Braket counts were assigned to the wrong classical bits when measurements were not in qubit order or a qubit had no gate.
+- `bloch_tomography` misread circuits with a mid-circuit measurement; `belief_circuit` returned 1.0 for repeated or missing queries.
+- `RobotLanguageModel` reused another instance's non-zero `lm_weight`. QAOA `p_optimal` counted near-ties when costs were large.
+- `projector` returned the wrong subspace for linearly dependent vectors. `paired_permutation_test` missed ties and gave p-values that were
+  too small. `qq_test` returned p = 1 for the strongest possible violation.
+- `dwell_counts` put times that fall on a bin edge in the wrong bin (and the last one twice), which biased fits of the Zeno model.
+- `IsotonicCalibration` depended on the order of equal confidences. `split_rhat` reported 1.0 for chains stuck at different values.
+- `COBRA` gave NaN after opposite extreme evidence and used an inaccurate matrix exponential for large generators.
+- Parameter counts: the Bayes core has 15 parameters, not 37, and `AnchoringOrderModel(tied=True)` has 3, not 4 (this affects its AIC and BIC).
+  `min_ess_predictive` was overstated tenfold in the hierarchical benchmark; the stored values are corrected.
+
+*Checks added:* non-finite or non-square QUBOs (they made solvers hang), negative balance or workload, invalid qubits and non-unitary
+matrices in `Circuit`, cycles in `BayesNet`, invalid environment actions, and contradictory cues in fusion.
 
 ### Added
 

@@ -15,6 +15,10 @@ At each step the policy compares the expected cost of four actions:
 ``wait``           costs ``wait_cost``; the belief keeps dephasing toward its mixed state
 =================  ==========================================================================
 
+Waiting does not change :math:`p_{\text{trust}}` in this model, so with a one-step look-ahead and a positive
+``wait_cost`` it is never the cheapest action: it is reported in ``costs`` for comparison and for simulations that
+call :meth:`TrustAwareHandover.wait` themselves.
+
 The same policy can run on the classical :class:`~quantum_mind.families.dynamics.MarkovBelief`, where asking
 only reads trust; comparing the two shows when the order-aware model changes the robot's behaviour.
 
@@ -63,6 +67,8 @@ class TrustAwareHandover:
     """
 
     def __init__(self, model, fail_cost=10.0, slow_cost=1.0, ask_cost=0.5, wait_cost=0.3, slow_factor=0.5):
+        if not all(np.isfinite(c) and c >= 0 for c in (fail_cost, slow_cost, ask_cost, wait_cost, slow_factor)):
+            raise ValueError('costs and slow_factor must be finite and non-negative')
         self.model = model
         self.fail_cost, self.slow_cost, self.ask_cost = fail_cost, slow_cost, ask_cost
         self.wait_cost, self.slow_factor = wait_cost, slow_factor
@@ -142,6 +148,8 @@ class TrustAwareHandover:
             ``action`` (the cheapest), ``costs`` (``{action: expected cost}``) and ``p_trust``.
         """
         p = self.p_trust
+        if not np.isfinite(p):
+            raise ValueError('the trust belief is not a finite number')
         normal, slow = self._handover_costs(p)
         # asking: pay ask_cost, then hand over optimally given the collapsed answer
         after_yes, after_no = min(self._handover_costs(1.0)), min(self._handover_costs(0.0))
