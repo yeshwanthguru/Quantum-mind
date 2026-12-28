@@ -1,0 +1,10 @@
+{
+ "delta_c": -1.1102230246251565e-16,
+ "ci": [
+  -0.5833333333333334,
+  0.33333333333333326
+ ],
+ "direct_influence": 0.16666666666666685,
+ "contextual": false,
+ "contextual_supported": false
+}

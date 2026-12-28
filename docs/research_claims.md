@@ -9,6 +9,7 @@ scientifically demonstrated.
 | CLAIM-002 | Quantum-like models outperform classical models for HRI prediction. | Unverified | Held-out human/HRI data and paired statistical comparison. |
 | CLAIM-003 | Quantum-like uncertainty improves robot ask-vs-act decisions. | Unverified | Same held-out observations, calibrated probabilities, decision-cost analysis and uncertainty intervals. |
 | CLAIM-004 | Quantum computing provides an advantage for robot decision-making. | Not established | Matched classical baseline, scaling, resource accounting, noise/hardware evidence and statistical uncertainty. |
+| CLAIM-006 | Repeated judgements show a quantum Zeno effect in human belief. | Not supported in the public data (exploratory): classical chains of answers fit better | Preregistered replication with whole answer sequences and a design that separates the models. |
 | CLAIM-005 | Synthetic HRI experiments demonstrate human behaviour. | False / prohibited claim | Synthetic experiments are debugging and sensitivity evidence only. |
 
 A result should only upgrade a claim's status when its dataset provenance,

@@ -1,0 +1,304 @@
+{
+ "pair": [
+  "ResetChain",
+  "WeakMeasurementQubit"
+ ],
+ "allocation": [
+  [
+   [
+    5,
+    6,
+    12
+   ],
+   0.5636561908230981
+  ],
+  [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   0.2382100653463808
+  ],
+  [
+   [
+    10,
+    11,
+    12
+   ],
+   0.19813374383052107
+  ]
+ ],
+ "value": 0.049028982364231824,
+ "bound": 0.05142254985485018,
+ "iterations": 6,
+ "comparisons": [
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 2,
+   "answers": "all",
+   "nats_per_person": 0.0316427727882961,
+   "people_90": 125
+  },
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 2,
+   "answers": "last",
+   "nats_per_person": 1.5978909222973538e-06,
+   "people_90": 2056100
+  },
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 1,
+   "answers": "all",
+   "nats_per_person": 0.04559047780843585,
+   "people_90": 75
+  },
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 1,
+   "answers": "last",
+   "nats_per_person": 6.688510904945143e-07,
+   "people_90": 4912354
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 2,
+   "answers": "all",
+   "nats_per_person": 0.02672046101500454,
+   "people_90": 135
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 2,
+   "answers": "last",
+   "nats_per_person": 5.8864174072617444e-06,
+   "people_90": 557978
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 1,
+   "answers": "all",
+   "nats_per_person": 0.043679758216509615,
+   "people_90": 83
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 1,
+   "answers": "last",
+   "nats_per_person": 1.0101592607703766e-05,
+   "people_90": 325165
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 2,
+   "answers": "all",
+   "nats_per_person": 0.049437381885430266,
+   "people_90": 63
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 2,
+   "answers": "last",
+   "nats_per_person": 8.849514166076052e-11,
+   "people_90": 37117670981
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 1,
+   "answers": "all",
+   "nats_per_person": 0.06111215485494047,
+   "people_90": 54
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "rival": "WeakMeasurementQubit",
+   "params_from": 1,
+   "answers": "last",
+   "nats_per_person": 8.460519324671363e-11,
+   "people_90": 38824323443
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 2,
+   "answers": "all",
+   "nats_per_person": 0.0536696765423944,
+   "people_90": 52
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 2,
+   "answers": "last",
+   "nats_per_person": 7.04530503677226e-12,
+   "people_90": 466278433930
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 1,
+   "answers": "all",
+   "nats_per_person": 0.07341517367408837,
+   "people_90": 37
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "rival": "ResetChain",
+   "params_from": 1,
+   "answers": "last",
+   "nats_per_person": 5.719496206996644e-12,
+   "people_90": 574327326078
+  }
+ ],
+ "check": [
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "people": 50,
+   "correct": 84,
+   "reps": 100
+  },
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "people": 100,
+   "correct": 93,
+   "reps": 100
+  },
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "people": 200,
+   "correct": 100,
+   "reps": 100
+  },
+  {
+   "design": "original",
+   "true": "ResetChain",
+   "people": 400,
+   "correct": 98,
+   "reps": 100
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "people": 50,
+   "correct": 63,
+   "reps": 100
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "people": 100,
+   "correct": 75,
+   "reps": 100
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "people": 200,
+   "correct": 94,
+   "reps": 100
+  },
+  {
+   "design": "original",
+   "true": "WeakMeasurementQubit",
+   "people": 400,
+   "correct": 100,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "people": 50,
+   "correct": 86,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "people": 100,
+   "correct": 97,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "people": 200,
+   "correct": 100,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "ResetChain",
+   "people": 400,
+   "correct": 100,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "people": 50,
+   "correct": 81,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "people": 100,
+   "correct": 93,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "people": 200,
+   "correct": 100,
+   "reps": 100
+  },
+  {
+   "design": "optimised",
+   "true": "WeakMeasurementQubit",
+   "people": 400,
+   "correct": 100,
+   "reps": 100
+  }
+ ]
+}

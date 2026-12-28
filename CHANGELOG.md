@@ -7,6 +7,19 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 
 ### Added
 
+- Path-level models of repeated judgements (`quantum_mind.families.dynamics.paths`): the likelihood of a person's whole answer
+  sequence on any question schedule, for a weak-measurement qubit and six rivals, with a model-free test of whether answering
+  changes people. On the real data of Yearsley & Pothos (2016) two classical chains of answers fit better than the qubit
+  in both experiments (AIC lead 31 and 27 at equal size); person-level prediction tests are not significant after correction.
+- Study designs that tell such models apart (`quantum_mind.study.discrimination`), with a bound on what any other design could
+  reach. Simulated: last answers alone cannot separate the best classical and quantum-like models at any feasible sample; whole
+  sequences need about 75-135 people and the optimised schedule about 40-65.
+- `quantum_mind.applications.reactive_asking`: value of a question split into information and change of the person, with
+  the change estimated from a randomised ask / no-ask trial. Simulated: with a small effect it only pays from about 400 people.
+- `quantum_mind.evaluation.order_contextuality`: the Contextuality-by-Default diagnostic for two questions in two orders, with a
+  bootstrap interval. No support for contextuality in the bundled 96-person data.
+- The bundled Zeno data now include every answer (`answers`) and the mean evidence ratings. Results:
+  `benchmarks/repeated_judgement_paths_benchmark.py`; manuscript draft: `paper/manuscript.md`.
 - Drapebot task-phase logs (`quantum_mind.data.drapebot.load_drapebot_phases`, `trials`; issue 20) and
   `benchmarks/drapebot_phases_benchmark.py`: transport phases are paced by the robot and only confirm the speed
   manipulation; in the worker-paced draping phase people got faster over trials (16 of 20, Holm p < 0.001), with no

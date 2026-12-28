@@ -70,6 +70,7 @@ Evaluation and reproducibility utilities for model comparisons.
 - `log_loss(y_true, y_prob)`: Mean binary log loss; lower is better.
 - **class `ModelProvenance(model_id: 'str', category: 'str', original_reference: 'Optional[str]' = None, doi: 'Optional[str]' = None, original_algorithm: 'Optional[str]' = None, quantum_mind_extension: 'Optional[str]' = None, classical_baseline: 'Optional[str]' = None, validated_against: 'Optional[str]' = None, simulation_only: 'bool' = True, hardware_validated: 'bool' = False, human_data_validated: 'bool' = False) -> None`**: Evidence and implementation metadata for one benchmark model.
   - `to_dict(self)`: Convert provenance metadata to a dictionary.
+- `order_contextuality(counts, n_boot=5000, confidence=0.95, rng=None)`: Degree of contextuality of question-order counts.
 - `paired_bootstrap_difference(y_true, p_a, p_b, metric, n_boot=2000, confidence=0.95, rng=None, chunk_size=256)`: Estimate a paired bootstrap CI for metric(A) - metric(B).
 - `paired_effect_size(y_true, p_a, p_b, metric)`: Return standardised paired loss difference for log loss or Brier score.
 - `paired_permutation_test(y_true, p_a, p_b, metric, n_permutations=5000, rng=None)`: Run a paired randomisation test by swapping model labels per observation.
@@ -127,15 +128,22 @@ Quantum-like Bayesian networks (see README.md in this folder).
 
 Belief dynamics: Markov, quantum and open-system models (see README.md in this folder).
 
+- `all_paths(schedule)`: Every answer sequence of a schedule as keys ``(schedule, answers)``.
+- **class `BoundedRotationQubit(discount=False, nodes=None, grid=100, **params)`**: :class:`WeakMeasurementQubit` whose rotation stops at "yes". Not a unitary evolution (see the module notes).
+- **class `CommitmentAccumulator(*args, **kw)`**: Evidence accumulation in which each stated answer pushes the belief by ``kappa`` toward that answer.
 - **class `CommitmentJudgement(**params)`**: Classical rival: each stated answer makes the person less responsive to the evidence that follows.
   - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
 - **class `ConstantJudgement(**params)`**: Classical baseline: the final answer does not depend on how often the person was asked.
   - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
+- `disturbance_test(groups, pieces=12, permutations=10000, rng=None)`: Does having been asked before change the answer? A permutation test that assumes no model of the belief.
 - `final_yes(model, events, queries)`: P(yes) at the last query, marginalised over the earlier answers.
+- `fit_paths(cls, counts, weights, discount=False, starts=None, maxiter=600, nodes=None, grid=100, fixed=None)`: Maximum-likelihood fit of a path model.
+- **class `GainLossAccumulator(*args, **kw)`**: Evidence accumulation in which each stated answer multiplies the weight of later evidence by ``1 - lam``.
 - **class `MarkovBelief(**params)`**: Classical baseline: a yes-probability updated by each event.
   - `answer_probs(self, events, queries)`: Probabilities of the answer sequences.
   - `predict(self, design=None)`: Distribution over answer sequences for each condition.
   - `step(self, p, e)`: Update the yes-probability after one event.
+- **class `MarkovSwitching(discount=False, nodes=None, grid=100, **params)`**: Two-state Markov process read without disturbance: the simplest classical account of a sequence of answers.
 - **class `MarkovWalk(**kw)`**: Classical baseline: Markov random walk over N belief states.
   - `joint(self, t1, t2)`: Joint distribution of judgements at two times.
   - `state_probs(self, t)`: Distribution over belief states.
@@ -146,14 +154,45 @@ Belief dynamics: Markov, quantum and open-system models (see README.md in this f
   - `state_probs(self, t)`: Distribution over belief states at time ``t`` under Lindblad dynamics.
 - **class `PartialZenoJudgement(**params)`**: Zeno model with partial collapse: each intermediate judgement keeps a fraction ``1 - eta`` of the coherence.
   - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
+- `PATH_MODELS` (constant)
+- **class `PathFit(model: 'Any', loglik: 'float', k: 'int', n: 'int') -> None`**: Result of :func:`fit_paths`.
 - **class `QuantumWalk(**kw)`**: Quantum walk over N belief states (Busemeyer, Kvam and Pleskac).
   - `U(self, t)`: Unitary :math:`e^{-iHt}`.
   - `joint(self, t1, t2)`: Joint distribution of judgements at ``t1`` and ``t2``, with collapse at ``t1`` (Lüders rule).
   - `state_probs(self, t)`: Distribution over belief states at time ``t`` (Born rule).
 - `question_effect(model, events, last, intermediate)`: Effect of an intermediate question on a later answer.
+- **class `ResetChain(discount=False, nodes=None, grid=100, **params)`**: Two-state chain of stated answers: each answer resets the evidence, and only what is read after it counts.
+- `simulate_paths(model, people, weights, rng=None)`: Simulated path counts. ``people`` is ``{schedule: number of people}``.
+- **class `UndisturbedAccumulator(*args, **kw)`**: Evidence accumulation; answering reads the belief without changing it.
+- **class `VariableCommitmentAccumulator(*args, **kw)`**: :class:`CommitmentAccumulator` in which ``kappa`` also differs between people (normal, standard deviation ``kappa_sd``).
+  - `path_probs(self, paths, weights)`: Probability of each path.
+- **class `WeakMeasurementQubit(discount=False, nodes=None, grid=100, **params)`**: Qubit rotated by the evidence and measured unsharply by each judgement.
 - **class `ZenoJudgement(**params)`**: Quantum Zeno model of repeated judgements during evidence accumulation.
   - `p_switch(self, J)`: Probability that the final answer differs from the initial one after ``J`` judgements.
   - `predict(self, design=None)`: ``[P(other answer), P(initial answer)]`` at the end for each condition ``{name: J}``.
+
+## `quantum_mind.families.dynamics.paths`
+
+Path-level models of repeated yes/no judgements: the likelihood of a person's whole sequence of answers.
+
+- `all_paths(schedule)`: Every answer sequence of a schedule as keys ``(schedule, answers)``.
+- **class `BoundedRotationQubit(discount=False, nodes=None, grid=100, **params)`**: :class:`WeakMeasurementQubit` whose rotation stops at "yes". Not a unitary evolution (see the module notes).
+- **class `CommitmentAccumulator(*args, **kw)`**: Evidence accumulation in which each stated answer pushes the belief by ``kappa`` toward that answer.
+- `disturbance_test(groups, pieces=12, permutations=10000, rng=None)`: Does having been asked before change the answer? A permutation test that assumes no model of the belief.
+- `fit_paths(cls, counts, weights, discount=False, starts=None, maxiter=600, nodes=None, grid=100, fixed=None)`: Maximum-likelihood fit of a path model.
+- **class `GainLossAccumulator(*args, **kw)`**: Evidence accumulation in which each stated answer multiplies the weight of later evidence by ``1 - lam``.
+- **class `MarkovSwitching(discount=False, nodes=None, grid=100, **params)`**: Two-state Markov process read without disturbance: the simplest classical account of a sequence of answers.
+- `PATH_MODELS` (constant)
+- **class `PathFit(model: 'Any', loglik: 'float', k: 'int', n: 'int') -> None`**: Result of :func:`fit_paths`.
+- **class `PathModel(discount=False, nodes=None, grid=100, **params)`**: Base class. Parameters are given by name; :attr:`PARAMS` maps names to ``(kind, default, lower, upper)``.
+  - `loglik(self, counts, weights)`: Log-likelihood of ``{path: count}``.
+  - `path_probs(self, paths, weights)`: Probability of each path.
+- **class `ResetChain(discount=False, nodes=None, grid=100, **params)`**: Two-state chain of stated answers: each answer resets the evidence, and only what is read after it counts.
+- `simulate_paths(model, people, weights, rng=None)`: Simulated path counts. ``people`` is ``{schedule: number of people}``.
+- **class `UndisturbedAccumulator(*args, **kw)`**: Evidence accumulation; answering reads the belief without changing it.
+- **class `VariableCommitmentAccumulator(*args, **kw)`**: :class:`CommitmentAccumulator` in which ``kappa`` also differs between people (normal, standard deviation ``kappa_sd``).
+  - `path_probs(self, paths, weights)`: Probability of each path.
+- **class `WeakMeasurementQubit(discount=False, nodes=None, grid=100, **params)`**: Qubit rotated by the evidence and measured unsharply by each judgement.
 
 ## `quantum_mind.families.perception`
 
@@ -299,6 +338,19 @@ Adaptive questioning: which question a robot should ask next, and when to stop a
   - `simulate(self, truth_model, true_h, rng, max_questions=10)`: Run the planner against a simulated person.
   - `value_of_information(self, q, history)`: Expected reduction of the error cost from asking one more question.
 
+## `quantum_mind.applications.reactive_asking`
+
+Value of a question when asking also changes the person.
+
+- **class `AskValue(information: 'float', change: 'float', cost: 'float') -> None`**: Expected reduction in cost from asking, split into its parts (``total = information + change - cost``).
+- `estimate_shift(asked, not_asked, hit=0.9, false_yes=0.1, prior=0.5)`: Estimate how asking changes people from a randomised ask / no-ask trial.
+- **class `ReactiveQuestion(costs, hit=0.9, false_yes=0.1, up=0.0, down=0.0, ask_cost=0.0)`**: A yes/no question that may change the state it asks about.
+  - `act(self, p_yes)`: Best action and its expected cost for a belief.
+  - `after(self, p_yes, answer, up=None, down=None)`: ``(probability of the answer, belief that the state is now "yes")``.
+  - `realised_cost(self, p_yes, ask, planner=None)`: True expected cost at a belief if the robot asks or not, acting on the beliefs of ``planner``.
+  - `should_ask(self, p_yes)`: Whether asking lowers the expected cost.
+  - `value(self, p_yes)`: :class:`AskValue` at a belief.
+
 ## `quantum_mind.applications.personalisation`
 
 Personalised human models: start from the population, adapt to each person.
@@ -345,6 +397,19 @@ Pilot-study tooling: from a CSV of answers to a Markdown report in one command.
 - `report_markdown(res, source='answers')`: Markdown report of :func:`analyse` results.
 - `simulate_pilot(n_participants=48, seed=0, trust_model=None, domains=None)`: Simulated answers in the pilot-study schema (every row is marked ``simulated=true``).
 - `write_pilot_csv(rows, path)`: Write rows (dicts with the :data:`COLUMNS` keys) as a pilot-study CSV.
+
+## `quantum_mind.study.discrimination`
+
+Study designs that tell judgement models apart: when to ask, and how many people to give each schedule.
+
+- `candidate_schedules(pieces=12, max_questions=3, regular=(4, 6, 12))`: Schedules that end after all the evidence: every one with up to ``max_questions``, and equally spaced ones.
+- **class `DesignResult(allocation: 'dict', value: 'float', bound: 'float', per_comparison: 'list' = <factory>, iterations: 'int' = 0) -> None`**: Result of :func:`optimal_design`: ``value`` is reached by ``allocation``, ``bound`` is an upper bound on any design.
+- `discrimination(true, rival, weights, allocation, answers='all', starts=None, maxiter=400)`: Evidence per person against the best-fitting member of a rival family.
+- `kl_by_schedule(true, rival, schedules, weights, answers='all')`: Kullback-Leibler divergence of two fully specified models for each schedule.
+- `optimal_design(comparisons, weights, schedules=None, answers='all', tol=0.05, max_iter=25, maxiter=250)`: Allocation of people to schedules that maximises the smallest :func:`discrimination` over the comparisons.
+- `people_needed(true, rival, weights, allocation, probability=0.9, answers='all')`: People needed for the true model to have the higher likelihood with the given probability.
+- `round_allocation(allocation, people, smallest=0.02)`: Whole numbers of people per schedule (largest remainder), dropping shares below ``smallest``.
+- `schedule_probs(model, schedules, weights, answers='all')`: ``{schedule: array of outcome probabilities}``; ``answers='last'`` keeps only the last answer.
 
 ## `quantum_mind.study.console`
 
@@ -872,7 +937,10 @@ Repeated guilt judgements from Yearsley and Pothos (2016), "Zeno's paradox in de
 - `COMPREHENSION_KEY` (constant)
 - `derive_from_xlsx(path, experiment)`: One record per participant from an original spreadsheet.
 - `download_zeno_judgements(cache_dir=None, verify=True)`: Download the two original spreadsheets into the cache and return their paths ``{experiment: path}``.
+- `EVIDENCE_STRENGTH` (constant)
+- `evidence_strength(path)`: Mean rating of each of the 12 pieces of evidence in an original spreadsheet (see :data:`EVIDENCE_STRENGTH`).
 - `load_zeno_judgements(paths=None, comprehension_only=False, verify=True)`: Participant records, from the bundled table or from the original spreadsheets.
+- `path_counts(records, experiment=None)`: ``{(J, answers): number of people}``, the data format of :mod:`quantum_mind.families.dynamics.paths`.
 - `switch_counts(records, experiment=None)`: ``{'J=<n>': [guilty, innocent]}`` counts, the data format of the judgement models in the dynamics family.
 - `ZENO_CITATION` (constant)
 - `ZENO_FILES` (constant)

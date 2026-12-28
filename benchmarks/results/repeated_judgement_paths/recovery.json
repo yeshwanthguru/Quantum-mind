@@ -1,0 +1,69 @@
+{
+ "reps": 24,
+ "people": 516,
+ "chosen_by_aic": {
+  "MarkovSwitching": {
+   "MarkovSwitching": 23,
+   "UndisturbedAccumulator": 0,
+   "CommitmentAccumulator": 0,
+   "GainLossAccumulator": 0,
+   "ResetChain": 1,
+   "WeakMeasurementQubit": 0,
+   "BoundedRotationQubit": 0
+  },
+  "UndisturbedAccumulator": {
+   "MarkovSwitching": 0,
+   "UndisturbedAccumulator": 21,
+   "CommitmentAccumulator": 3,
+   "GainLossAccumulator": 0,
+   "ResetChain": 0,
+   "WeakMeasurementQubit": 0,
+   "BoundedRotationQubit": 0
+  },
+  "CommitmentAccumulator": {
+   "MarkovSwitching": 0,
+   "UndisturbedAccumulator": 0,
+   "CommitmentAccumulator": 19,
+   "GainLossAccumulator": 5,
+   "ResetChain": 0,
+   "WeakMeasurementQubit": 0,
+   "BoundedRotationQubit": 0
+  },
+  "GainLossAccumulator": {
+   "MarkovSwitching": 0,
+   "UndisturbedAccumulator": 2,
+   "CommitmentAccumulator": 7,
+   "GainLossAccumulator": 15,
+   "ResetChain": 0,
+   "WeakMeasurementQubit": 0,
+   "BoundedRotationQubit": 0
+  },
+  "ResetChain": {
+   "MarkovSwitching": 4,
+   "UndisturbedAccumulator": 0,
+   "CommitmentAccumulator": 0,
+   "GainLossAccumulator": 0,
+   "ResetChain": 20,
+   "WeakMeasurementQubit": 0,
+   "BoundedRotationQubit": 0
+  },
+  "WeakMeasurementQubit": {
+   "MarkovSwitching": 0,
+   "UndisturbedAccumulator": 0,
+   "CommitmentAccumulator": 0,
+   "GainLossAccumulator": 0,
+   "ResetChain": 0,
+   "WeakMeasurementQubit": 24,
+   "BoundedRotationQubit": 0
+  },
+  "BoundedRotationQubit": {
+   "MarkovSwitching": 0,
+   "UndisturbedAccumulator": 0,
+   "CommitmentAccumulator": 0,
+   "GainLossAccumulator": 0,
+   "ResetChain": 0,
+   "WeakMeasurementQubit": 0,
+   "BoundedRotationQubit": 24
+  }
+ }
+}

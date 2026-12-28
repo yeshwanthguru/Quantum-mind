@@ -159,6 +159,19 @@ PAGES['quantum_like'] = ('Quantum-like families',
     mk["constant · commitment (classical)"]:::base -.-> out''',
       'ConstantJudgement, CommitmentJudgement', 'Yearsley, J. M., & Pothos, E. M. (2016). Zeno\'s paradox in decision-making. '
       'Proc. R. Soc. B, 283, 20160291.', None),
+    M('Repeated judgements, whole sequences', ['quantum_mind.families.dynamics.paths.WeakMeasurementQubit',
+                                                'quantum_mind.families.dynamics.paths.BoundedRotationQubit'],
+      'The probability of every answer a person gives, on any question schedule. An unsharp measurement partly collapses the '
+      'belief qubit at each answer. On real data (Yearsley & Pothos, 2016) two classical chains of answers fit better in both '
+      'experiments, and questions do not measurably slow the switch.',
+      '''flowchart LR
+    s0["belief: initial answer"]:::hum --> R["evidence rotates the qubit<br/>angle differs between people"]:::op
+    R --> K["unsharp judgement<br/>K(yes), K(no), error ε"]:::op
+    K -->|"back-action"| R
+    K --> out["probability of the sequence"]:::out
+    mk["Markov chains · accumulators (classical)"]:::base -.-> out''',
+      'MarkovSwitching, ResetChain, UndisturbedAccumulator, CommitmentAccumulator, VariableCommitmentAccumulator, GainLossAccumulator',
+      'Yearsley, J. M., & Pothos, E. M. (2016). Zeno\'s paradox in decision-making. Proc. R. Soc. B, 283, 20160291.', None),
 ])
 
 # ------------------------------------------------------------------------------------------- belief
@@ -434,6 +447,15 @@ PAGES['robotics'] = ('Robot decision layer',
     mk["Markov-based policy · always hand over"]:::base -.-> a''',
       'Markov-based policy, always hand over', 'Hancock, P. A., et al. (2011). Human Factors, 53(5), 517-527.',
       '03_trust_on_a_qubit'),
+    M('Asking when the question changes the person', ['quantum_mind.applications.reactive_asking.ReactiveQuestion'],
+      'Value of a question split into information and change of state, with the change estimated from a randomised ask / '
+      'no-ask trial. A classical one-step decision; with no change it is ordinary value of information.',
+      '''flowchart LR
+    b["belief about the person"]:::hum --> i["information value"]:::op --> v["ask or act"]:::out
+    b --> c["value of the change<br/>caused by asking (±)"]:::op --> v
+    t[("ask / no-ask trial")]:::in --> c
+    p["passive value of information"]:::base -.-> v''',
+      'passive value of information, never ask, always ask', 'Mangalindan, D., Rovira, E., & Srivastava, V. (2025). arXiv:2410.20496.'),
     M('CCQDF hand-over decisions (prototype)', ['quantum_mind.applications.ccqdf.CCQDFModel'],
       'Ordered context channels rotate a complex decision field; each action gets a counterfactual rotation, and hand-set utility, interference, risk and information terms pass a hard risk gate before a softmax choice. Nothing is fitted to outcomes; in the simulated benchmark it costs more than a fitted expected-cost policy.',
       '''flowchart LR
@@ -604,6 +626,7 @@ ORIGIN = {
     'Trust belief (open system)': ('extended', _ALL + '; used for robot hand-over decisions'),
     'Bistable perception (quantum Zeno)': ('extended', _ALL),
     'Repeated judgements (quantum Zeno)': ('published', None),
+    'Repeated judgements, whole sequences': ('extended', 'likelihood of every answer, differences between people, any question schedule'),
     # COBRA belief filter
     'Context-rotated belief filter (COBRA)': ('unique', None),
     'Online belief': ('unique', None),
@@ -654,6 +677,7 @@ ORIGIN = {
     'Bloch-sphere viewer': ('tool', None),
     # ported from the quantum-cognition branch
     'CCQDF hand-over decisions (prototype)': ('unique', None),
+    'Asking when the question changes the person': ('extended', 'split into information and change of state, estimation from a no-ask control'),
     'PID profile supervisor (prototype)': ('unique', None),
     'Perception-dexterity classifier (QPDM, prototype)': ('unique', None),
     'Hierarchical Bayesian inference': ('published', None),
@@ -702,6 +726,7 @@ CATEGORY = {
     'Trust belief (open system)': 'quantum-like',
     'Bistable perception (quantum Zeno)': 'quantum-like',
     'Repeated judgements (quantum Zeno)': 'quantum-like',
+    'Repeated judgements, whole sequences': 'mixed',
     # COBRA belief filter
     'Context-rotated belief filter (COBRA)': 'quantum-like',
     'Online belief': 'quantum-like',
@@ -749,6 +774,7 @@ CATEGORY = {
     'Bloch-sphere viewer': 'quantum',
     # ported from the quantum-cognition branch
     'CCQDF hand-over decisions (prototype)': 'quantum-like',
+    'Asking when the question changes the person': 'classical',
     'PID profile supervisor (prototype)': 'mixed',
     'Perception-dexterity classifier (QPDM, prototype)': 'mixed',
     'Hierarchical Bayesian inference': 'classical',

@@ -48,4 +48,4 @@ def test_bundled_data_match_the_published_condition_means():
     assert c2['J=1'][0] / c2['J=1'].sum() == pytest.approx(0.34444444444444444)
     assert c2['J=12'][0] / c2['J=12'].sum() == pytest.approx(0.23287671232876711)
     assert len(load_zeno_judgements(comprehension_only=True)) == 915
-    assert to_csv(recs[:1]).splitlines()[0] == 'experiment,judgements,guilty,comprehension'
+    assert to_csv(recs[:1]).splitlines()[0] == 'experiment,judgements,guilty,comprehension,answers'

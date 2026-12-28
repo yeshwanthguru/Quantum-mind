@@ -224,6 +224,22 @@ References: Gibbs, I., & Candès, E. (2021). Adaptive conformal inference under 
 *Advances in Neural Information Processing Systems*, 34. Lucas, A. (2014). Ising formulations of many NP
 problems. *Frontiers in Physics*, 2, 5.
 
+## Asking when the question changes the person
+
+The person's state is "yes" with belief $p$. An answer $a$ has likelihoods $\ell_a^1, \ell_a^0$; then "no" turns into "yes" with
+probability $u$ and "yes" into "no" with probability $d$. After the answer the belief is
+$b_a = \bigl(p\,\ell_a^1(1-d) + (1-p)\,\ell_a^0 u\bigr)/P(a)$. With $L(b)$ the cost of the best action at belief $b$, and $b_a^0$ the
+belief for $u = d = 0$,
+
+$$
+V_{\text{ask}} = \underbrace{L(p) - \sum_a P(a) L(b_a^0)}_{\text{information}} +
+\underbrace{\sum_a P(a)\bigl(L(b_a^0) - L(b_a)\bigr)}_{\text{change of state}} - c .
+$$
+
+$p$, $u$ and $d$ are identified by a trial that randomly asks some people and not others: people not asked give $p$, and in the
+asked group the share ending in "yes" after each answer gives two equations for $u$ and $d$. (`ReactiveQuestion`,
+`estimate_shift`)
+
 ## CCQDF hand-over decisions (prototype)
 
 A complex field $\psi\in\mathbb C^{K}$ over $K$ actions starts uniform. Each ordered context channel $c_j$ is resized

@@ -21,6 +21,23 @@ assistants, customer satisfaction over a service episode, opinion change during 
 | `ConstantJudgement` | p | no | Classical baseline |
 | `CommitmentJudgement` | r, kappa | yes (classical) | Each stated answer reduces responsiveness to later evidence |
 
+Path models (`paths.py`) give the probability of a person's whole sequence of answers, on any question schedule, with
+differences between people:
+
+| Class | Parameters | Answering changes people | Notes |
+|---|---|---|---|
+| `MarkovSwitching` | up, down | no | Simplest classical baseline: constant switching rates |
+| `UndisturbedAccumulator` | mu, spread, noise | no | Classical baseline: drift and diffusion to a threshold |
+| `CommitmentAccumulator` | + kappa | yes (classical) | A stated answer pushes the belief toward it |
+| `GainLossAccumulator` | + lam | yes (classical) | A stated answer reduces sensitivity to later evidence |
+| `ResetChain` | rate, shape, back | yes for shape ≠ 1 (classical) | Each answer resets the evidence; a projective qubit is close to shape 2 |
+| `WeakMeasurementQubit` | theta, spread, eps | yes | Unitary rotation, unsharp measurement with back-action |
+| `BoundedRotationQubit` | theta, spread, eps | yes | As above, but rotation stops at "yes": not a unitary evolution |
+
+`fit_paths`, `simulate_paths` and `disturbance_test` (a model-free test) go with them;
+`quantum_mind.study.discrimination` finds question schedules that tell them apart. Results:
+`benchmarks/results/repeated_judgement_paths/`.
+
 Options for walks: `n_states` (default 21), `n_categories` (3), `initial_width` (0.15).
 
 ## Data format

@@ -1,5 +1,18 @@
 # Progress log
 
+## Whole answer sequences and better designs (after the queue)
+
+Built after a literature check of six ideas. None was new in its broad form; the open gap was an analysis of the public Zeno data
+with strong classical rivals, and designs that separate such models. Constraint-preserving QAOA mixers and quantum-like residuals on
+a classical backbone were **not** built: close work already exists.
+
+- Built: path models, disturbance test, optimal designs, reactive asking, contextuality diagnostic, manuscript draft
+  (`paper/manuscript.md`).
+- Found (real data, exploratory): two classical chains of answers beat the weak-measurement qubit in both experiments; paired
+  prediction tests are not significant after correction. An interim comparison without the chains favoured the qubit over the accumulators.
+- Before submission: read the full text of Yearsley & Pothos (2016) and compare their model, outcome and exclusions; repeat the
+  literature search; preregister a replication.
+
 ## Final summary
 
 All 13 queue items were worked through on `develop`, with one commit per finished piece of work, each pushed. Items 1–6

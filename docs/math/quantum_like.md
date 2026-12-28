@@ -128,6 +128,36 @@ without disturbance, gives the same final distribution for every $J$. *Commitmen
 symmetric two-state chain over $J$ blocks; block $m$ flips with $s_J (1-\kappa)^{m-1}$, where
 $s_J = \tfrac12\bigl(1 - (1 - 2r)^{1/J}\bigr)$ makes $J$ uncommitted blocks give $r$.
 
+### Whole answer sequences
+
+`quantum_mind.families.dynamics.paths` gives $P(a_1, \dots, a_J)$ for questions asked after pieces of evidence
+$t_1 < \dots < t_J$. Let $e_m$ be the evidence between two questions (all evidence sums to 1). In the accumulators and
+qubits people differ in one parameter, which is integrated out.
+
+*Accumulators.* The belief starts at $x = -1$ and moves by $\mathcal N(g_m d\, e_m,\; g_m^2 \sigma^2 e_m)$ with
+$d \sim \mathcal N(\mu, s^2)$ across people; the answer is "yes" when $x > 0$. *Undisturbed*: $g_m = 1$. *Commitment*: after
+each answer $x \mapsto x \pm \kappa$ toward the answer. *Gain loss*: $g_m = (1 - \lambda)^{m-1}$.
+
+*Chains.* `MarkovSwitching` moves between the answers at rates $u$ and $v$ per unit of evidence, so
+$P(\text{no} \to \text{yes}) = \tfrac{u}{u+v}\bigl(1 - e^{-(u+v)e_m}\bigr)$, and answering changes nothing. In `ResetChain` each
+answer resets the evidence: $P(\text{no} \to \text{yes}) = 1 - e^{-(r e_m)^k}$ and $P(\text{yes} \to \text{no}) = b$. With $k = 1$ questions do
+not slow the switch; $k > 1$ gives a classical Zeno-like slowing. A projective qubit is itself such a chain, with
+$\sin^2(\theta e_m) \approx (\theta e_m)^2$ in both directions, that is $k \approx 2$.
+
+*Weak-measurement qubit.* A real qubit starts in "no" and rotates by $\theta_i e_m$, $\log\theta_i \sim \mathcal N(\log\theta, s^2)$.
+An answer applies $K_{\text{no}} = \operatorname{diag}(\sqrt{1-\varepsilon}, \sqrt{\varepsilon})$ or
+$K_{\text{yes}} = \operatorname{diag}(\sqrt{\varepsilon}, \sqrt{1-\varepsilon})$, and a sequence has probability
+$\lVert K_{a_J} R(\theta_i e_J) \cdots K_{a_1} R(\theta_i e_1) \lvert 0\rangle \rVert^2$. *Bounded rotation* stops the rotation at
+$\lvert 1\rangle$; the map is then nonlinear in the state and is not quantum mechanics.
+
+*Model-free test.* If answering changes nothing, people randomly assigned to different schedules must give the same share
+of "yes" at any point $t$, whether or not they were asked before.
+
+*Design.* With a share $w_s$ of people on schedule $s$, the evidence per person for a true model $m$ against a refitted rival is
+$D(w) = \min_{\theta_r} \sum_s w_s \mathrm{KL}(P_m \Vert P_r(\theta_r))$. $D$ is concave in $w$, so
+`quantum_mind.study.discrimination.optimal_design` maximises the smallest $D$ over comparisons by cutting planes, which also
+give an upper bound for every other design. The result depends on the parameters assumed for $m$.
+
 ## Bistable perception (quantum Zeno)
 
 The percept is a qubit whose basis states are the two interpretations. Between observations, every
