@@ -214,6 +214,22 @@ Re-analysis of repeated judgements: the original quantum Zeno model next to clas
 - `survival_counts(counts)`: The outcome of the original study from path counts: all judgements "no" (kept as a path) or anything else (``(J, 'other')``).
 - **class `ZenoQubit(discount=False, nodes=None, grid=100, **params)`**: The original two-state quantum model, for whole sequences, with differences between people.
 
+## `quantum_mind.families.dynamics.memory_cost`
+
+How much classical memory does it take to imitate a quantum-like mind?
+
+- `all_answers(L)`: All ``2**L`` answer sequences as rows of 0 and 1.
+- **class `ClassicalMachine(start, T)`**: Any classical machine with ``d`` states.
+  - `next_yes(self, seqs)`: Probability that the next answer is 1 after each of the given sequences.
+  - `probs(self, seqs)`: Probability of each answer sequence (rows of 0 and 1).
+  - `simulate(self, n, L, rng=None)`: Answers of ``n`` simulated people to ``L`` questions.
+- `fit_machine(seqs, weights=None, states=2, quantum=False, starts=8, init=(), seed=0, maxiter=2000)`: The machine that makes the given sequences most likely.
+- `imitation(target, L, states=2, starts=8, seed=0, power=0.9)`: How well can a classical machine with ``states`` states imitate ``target`` over ``L`` questions?
+- **class `MachineFit(machine: 'Any', loglik: 'float', starts: 'int', spread: 'float' = nan) -> None`**: Result of :func:`fit_machine`. ``loglik`` is the weighted sum of log-probabilities; ``spread`` the gap between the two best starts.
+- `one_tick(L)`: The sequence ``0...01`` as a one-row array.
+- **class `QubitMachine(rho, K)`**: Any two-level quantum system asked the same yes/no question repeatedly.
+- `zeno_instrument(angle, eps, coherence=1.0)`: The quantum Zeno model of judgement as a machine: rotate by ``angle``, then an unsharp judgement with error ``eps``.
+
 ## `quantum_mind.families.perception`
 
 Bistable perception: quantum Zeno model versus Markov switching and gamma renewal (see README.md).

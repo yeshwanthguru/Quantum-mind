@@ -1,5 +1,11 @@
 # Progress log
 
+## Classical memory needed to imitate a quantum-like mind — in progress
+
+- Question: can any classical mind with few internal states, whatever asking does to it, give the same answers as a quantum-like one?
+- Done: protocol (`paper/protocols/classical_memory.md`, written before any human data were used) and method (`memory_cost`), tested against published bounds.
+- To do: benchmark (fitted qubit, map, real people, power, prediction), results, paper section.
+
 ## Whole-library paper: judgement, asking, planning
 
 - Question: when does a quantum-like model or quantum algorithm beat an equally strong classical one, and does it matter for a robot's decision?

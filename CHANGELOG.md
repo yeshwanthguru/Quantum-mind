@@ -4,6 +4,9 @@
 
 ### Added
 
+- `quantum_mind.families.dynamics.memory_cost`: the nearest classical machine with `d` internal states, or the nearest qubit, to a set of repeated answers, and
+  how many people it takes to tell a quantum-like model from its best classical imitation. Checked against published bounds (Vieira & Budroni, 2022). The study
+  on human data is planned in `paper/protocols/classical_memory.md` and has not been run yet.
 - `quantum_mind.computing.fair_benchmark` and `benchmarks/qaoa_evaluation_choices_benchmark.py`: QAOA and classical solvers on four robot problems with the same
   number of evaluated candidates (simulated, 16 to 18 qubits), and how eleven common evaluation choices change the verdict. Penalty QAOA of depth 2 does worse than
   random feasible plans. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations.
