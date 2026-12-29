@@ -18,27 +18,27 @@ People asked for the first time after piece *t* against people asked before; sha
 
 | model | kind | k | exp. 1 log-lik | exp. 1 AIC | exp. 2 log-lik | exp. 2 AIC | summed AIC |
 |---|---|---|---|---|---|---|---|
-| MarkovSwitching | classical | 2 | -550.54 | 1105.1 | -623.08 | 1250.2 | 2355.2 |
-| UndisturbedAccumulator | classical | 3 | -567.55 | 1141.1 | -650.53 | 1307.1 | 2448.2 |
-| CommitmentAccumulator | classical | 4 | -561.55 | 1131.1 | -638.88 | 1285.8 | 2416.9 |
-| GainLossAccumulator | classical | 4 | -566.12 | 1140.2 | -645.75 | 1299.5 | 2439.7 |
-| ResetChain | classical | 3 | -543.30 | 1092.6 | -619.79 | 1245.6 | 2338.2 (lowest) |
-| WeakMeasurementQubit | quantum-like | 3 | -570.34 | 1146.7 | -657.91 | 1321.8 | 2468.5 |
-| BoundedRotationQubit | collapse, not unitary | 3 | -557.67 | 1121.3 | -652.40 | 1310.8 | 2432.1 |
+| MarkovSwitching | classical | 2 | -549.78 | 1103.6 | -622.67 | 1249.3 | 2352.9 |
+| UndisturbedAccumulator | classical | 3 | -563.52 | 1133.0 | -646.71 | 1299.4 | 2432.5 |
+| CommitmentAccumulator | classical | 4 | -558.56 | 1125.1 | -636.50 | 1281.0 | 2406.1 |
+| GainLossAccumulator | classical | 4 | -562.42 | 1132.8 | -642.60 | 1293.2 | 2426.1 |
+| ResetChain | classical | 3 | -541.80 | 1089.6 | -618.93 | 1243.9 | 2333.5 (lowest) |
+| WeakMeasurementQubit | quantum-like | 3 | -566.61 | 1139.2 | -653.15 | 1312.3 | 2451.5 |
+| BoundedRotationQubit | collapse, not unitary | 3 | -557.07 | 1120.1 | -653.26 | 1312.5 | 2432.6 |
 
 ## The same with an evidence discount (one more parameter)
 
 | model | kind | k | exp. 1 log-lik | exp. 1 AIC | exp. 2 log-lik | exp. 2 AIC | summed AIC |
 |---|---|---|---|---|---|---|---|
-| MarkovSwitching | classical | 3 | -550.58 | 1107.2 | -623.08 | 1252.2 | 2359.3 |
-| UndisturbedAccumulator | classical | 4 | -567.57 | 1143.1 | -650.53 | 1309.1 | 2452.2 |
-| CommitmentAccumulator | classical | 5 | -561.56 | 1133.1 | -637.15 | 1284.3 | 2417.4 |
-| GainLossAccumulator | classical | 5 | -566.13 | 1142.3 | -645.07 | 1300.1 | 2442.4 |
-| ResetChain | classical | 4 | -543.32 | 1094.6 | -617.59 | 1243.2 | 2337.8 (lowest) |
-| WeakMeasurementQubit | quantum-like | 4 | -558.67 | 1125.3 | -631.08 | 1270.2 | 2395.5 |
-| BoundedRotationQubit | collapse, not unitary | 4 | -556.05 | 1120.1 | -642.35 | 1292.7 | 2412.8 |
+| MarkovSwitching | classical | 3 | -549.82 | 1105.6 | -622.68 | 1251.4 | 2357.0 |
+| UndisturbedAccumulator | classical | 4 | -563.55 | 1135.1 | -646.71 | 1301.4 | 2436.5 |
+| CommitmentAccumulator | classical | 5 | -558.58 | 1127.2 | -634.88 | 1279.8 | 2406.9 |
+| GainLossAccumulator | classical | 5 | -562.44 | 1134.9 | -641.97 | 1293.9 | 2428.8 |
+| ResetChain | classical | 4 | -541.81 | 1091.6 | -615.95 | 1239.9 | 2331.5 (lowest) |
+| WeakMeasurementQubit | quantum-like | 4 | -554.41 | 1116.8 | -625.01 | 1258.0 | 2374.8 |
+| BoundedRotationQubit | collapse, not unitary | 4 | -554.32 | 1116.6 | -639.76 | 1287.5 | 2404.2 |
 
-Without the people who failed a comprehension question, summed AIC: MarkovSwitching 2276.3, ResetChain 2260.2, WeakMeasurementQubit 2316.3.
+Without the people who failed a comprehension question, summed AIC: MarkovSwitching 2274.3, ResetChain 2254.6, WeakMeasurementQubit 2297.0.
 
 ## Do questions slow the switch? (real data)
 
@@ -46,10 +46,10 @@ Likelihood-ratio tests in the reset chain: shape = 1 is no slowing, and a projec
 
 | experiment | discount | fitted shape | p, shape = 1 | p, shape = 2 |
 |---|---|---|---|---|
-| 1 | no | 1.09 | 0.369 | 8.8e-20 |
-| 2 | no | 1.11 | 0.225 | 1.2e-21 |
-| 1 | yes | 1.09 | 0.361 | 2.5e-09 |
-| 2 | yes | 1.39 | 0.016 | 1.2e-03 |
+| 1 | no | 1.11 | 0.250 | 1.4e-18 |
+| 2 | no | 1.13 | 0.156 | 1.5e-20 |
+| 1 | yes | 1.11 | 0.243 | 8.8e-08 |
+| 2 | yes | 1.49 | 0.005 | 1.8e-02 |
 
 ## Absolute fit (real data)
 
@@ -57,9 +57,9 @@ Parametric bootstrap of G-squared, 400 samples, refitted. A small p means that t
 
 | model | exp. 1 G2 | exp. 1 p | exp. 2 G2 | exp. 2 p |
 |---|---|---|---|---|
-| MarkovSwitching | 136.9 | 0.0025 | 85.1 | 0.1796 |
-| ResetChain | 122.5 | 0.0100 | 74.1 | 0.5511 |
-| WeakMeasurementQubit | 153.2 | 0.0025 | 101.1 | 0.0748 |
+| MarkovSwitching | 135.4 | 0.0050 | 84.3 | 0.2170 |
+| ResetChain | 119.5 | 0.0150 | 70.9 | 0.6035 |
+| WeakMeasurementQubit | 144.7 | 0.0025 | 89.0 | 0.2494 |
 
 ## Predicting the other experiment (real data)
 
@@ -67,19 +67,19 @@ Log loss per person of the whole sequence, each model in its better version; a n
 
 |  | MarkovSwitching | UndisturbedAccumulator | CommitmentAccumulator | GainLossAccumulator | ResetChain | WeakMeasurementQubit | BoundedRotationQubit |
 |---|---|---|---|---|---|---|---|
-| fit 1, predict 2 | 1.2089 | 1.2624 | 1.2411 | 1.2546 | 1.2024 | 1.2317 | 1.2515 |
-| fit 2, predict 1 | 1.2999 | 1.3404 | 1.3277 | 1.3386 | 1.2936 | 1.3266 | 1.3173 |
+| fit 1, predict 2 | 1.2081 | 1.2551 | 1.2364 | 1.2486 | 1.2008 | 1.2205 | 1.2458 |
+| fit 2, predict 1 | 1.2981 | 1.3310 | 1.3206 | 1.3299 | 1.2914 | 1.3165 | 1.3121 |
 
 |  | comparison | difference | p | Holm p |
 |---|---|---|---|---|
-| fit 1, predict 2 | WeakMeasurementQubit - MarkovSwitching | +0.0228 | 0.1358 | 0.6789 |
-| fit 1, predict 2 | WeakMeasurementQubit - ResetChain | +0.0293 | 0.0280 | 0.1960 |
-| fit 1, predict 2 | ResetChain - MarkovSwitching | -0.0065 | 0.1840 | 0.7359 |
-| fit 1, predict 2 | CommitmentAccumulator - UndisturbedAccumulator | -0.0213 | 0.0019 | 0.0152 |
-| fit 2, predict 1 | WeakMeasurementQubit - MarkovSwitching | +0.0267 | 0.2482 | 0.7445 |
-| fit 2, predict 1 | WeakMeasurementQubit - ResetChain | +0.0330 | 0.0802 | 0.4812 |
-| fit 2, predict 1 | ResetChain - MarkovSwitching | -0.0063 | 0.4469 | 0.7445 |
-| fit 2, predict 1 | CommitmentAccumulator - UndisturbedAccumulator | -0.0127 | 0.2762 | 0.7445 |
+| fit 1, predict 2 | WeakMeasurementQubit - MarkovSwitching | +0.0124 | 0.3966 | 1.0000 |
+| fit 1, predict 2 | WeakMeasurementQubit - ResetChain | +0.0197 | 0.1056 | 0.7391 |
+| fit 1, predict 2 | ResetChain - MarkovSwitching | -0.0073 | 0.1616 | 0.9659 |
+| fit 1, predict 2 | CommitmentAccumulator - UndisturbedAccumulator | -0.0186 | 0.0031 | 0.0248 |
+| fit 2, predict 1 | WeakMeasurementQubit - MarkovSwitching | +0.0184 | 0.3919 | 1.0000 |
+| fit 2, predict 1 | WeakMeasurementQubit - ResetChain | +0.0251 | 0.1610 | 0.9659 |
+| fit 2, predict 1 | ResetChain - MarkovSwitching | -0.0067 | 0.4555 | 1.0000 |
+| fit 2, predict 1 | CommitmentAccumulator - UndisturbedAccumulator | -0.0103 | 0.3373 | 1.0000 |
 
 ## Person-level measurement strength (real data)
 
@@ -87,8 +87,8 @@ Letting the commitment strength differ between people adds one parameter.
 
 | experiment | gain in log-likelihood | fitted sd of kappa |
 |---|---|---|
-| 1 | 1.54 | 0.126 |
-| 2 | 0.31 | 0.090 |
+| 1 | 1.63 | 0.131 |
+| 2 | 0.31 | 0.086 |
 
 ## Can the original design tell the models apart? (simulated)
 
@@ -96,41 +96,41 @@ Letting the commitment strength differ between people adds one parameter.
 
 | true model | MarkovSwitching | UndisturbedAccumulator | CommitmentAccumulator | GainLossAccumulator | ResetChain | WeakMeasurementQubit | BoundedRotationQubit |
 |---|---|---|---|---|---|---|---|
-| MarkovSwitching | 96% | 0% | 0% | 0% | 4% | 0% | 0% |
-| UndisturbedAccumulator | 0% | 88% | 12% | 0% | 0% | 0% | 0% |
-| CommitmentAccumulator | 0% | 0% | 79% | 21% | 0% | 0% | 0% |
-| GainLossAccumulator | 0% | 8% | 29% | 62% | 0% | 0% | 0% |
+| MarkovSwitching | 92% | 0% | 0% | 0% | 8% | 0% | 0% |
+| UndisturbedAccumulator | 0% | 75% | 17% | 8% | 0% | 0% | 0% |
+| CommitmentAccumulator | 0% | 0% | 42% | 58% | 0% | 0% | 0% |
+| GainLossAccumulator | 0% | 0% | 46% | 54% | 0% | 0% | 0% |
 | ResetChain | 17% | 0% | 0% | 0% | 83% | 0% | 0% |
 | WeakMeasurementQubit | 0% | 0% | 0% | 0% | 0% | 100% | 0% |
 | BoundedRotationQubit | 0% | 0% | 0% | 0% | 0% | 0% | 100% |
 
 ## A design that separates the best classical and the best quantum-like model (simulated)
 
-ResetChain against WeakMeasurementQubit. Smallest evidence 0.0490 nats per person; no design in the candidate set can exceed 0.0514.
+ResetChain against WeakMeasurementQubit. Smallest evidence 0.0434 nats per person; no design in the candidate set can exceed 0.0453.
 
 | ask after piece | share of people |
 |---|---|
-| 5, 6, 12 | 56% |
-| 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | 24% |
-| 10, 11, 12 | 20% |
+| 6, 7, 12 | 68% |
+| 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | 19% |
+| 10, 11, 12 | 13% |
 
 | design | answers used | true model | parameters from exp. | nats per person | people for 90%, approx. |
 |---|---|---|---|---|---|
-| original | all | ResetChain | 2 | 0.0316 | 125 |
-| original | last | ResetChain | 2 | 0.0000 | 2,056,100 |
-| original | all | ResetChain | 1 | 0.0456 | 75 |
-| original | last | ResetChain | 1 | 0.0000 | cannot be told apart |
-| original | all | WeakMeasurementQubit | 2 | 0.0267 | 135 |
-| original | last | WeakMeasurementQubit | 2 | 0.0000 | 557,978 |
-| original | all | WeakMeasurementQubit | 1 | 0.0437 | 83 |
-| original | last | WeakMeasurementQubit | 1 | 0.0000 | 325,165 |
-| optimised | all | ResetChain | 2 | 0.0494 | 63 |
+| original | all | ResetChain | 2 | 0.0227 | 136 |
+| original | last | ResetChain | 2 | 0.0000 | 331,238 |
+| original | all | ResetChain | 1 | 0.0390 | 85 |
+| original | last | ResetChain | 1 | 0.0000 | 2,977,098 |
+| original | all | WeakMeasurementQubit | 2 | 0.0243 | 139 |
+| original | last | WeakMeasurementQubit | 2 | 0.0000 | 450,738 |
+| original | all | WeakMeasurementQubit | 1 | 0.0417 | 85 |
+| original | last | WeakMeasurementQubit | 1 | 0.0000 | cannot be told apart |
+| optimised | all | ResetChain | 2 | 0.0439 | 72 |
 | optimised | last | ResetChain | 2 | 0.0000 | cannot be told apart |
-| optimised | all | ResetChain | 1 | 0.0611 | 54 |
+| optimised | all | ResetChain | 1 | 0.0507 | 62 |
 | optimised | last | ResetChain | 1 | 0.0000 | cannot be told apart |
-| optimised | all | WeakMeasurementQubit | 2 | 0.0537 | 52 |
+| optimised | all | WeakMeasurementQubit | 2 | 0.0469 | 51 |
 | optimised | last | WeakMeasurementQubit | 2 | 0.0000 | cannot be told apart |
-| optimised | all | WeakMeasurementQubit | 1 | 0.0734 | 37 |
+| optimised | all | WeakMeasurementQubit | 1 | 0.0617 | 41 |
 | optimised | last | WeakMeasurementQubit | 1 | 0.0000 | cannot be told apart |
 
 Check by simulation with whole sequences: both models refitted to each simulated study, higher likelihood wins.
@@ -138,19 +138,19 @@ Check by simulation with whole sequences: both models refitted to each simulated
 | design | true model | people | correct |
 |---|---|---|---|
 | original | ResetChain | 50 | 84 of 100 |
-| original | ResetChain | 100 | 93 of 100 |
-| original | ResetChain | 200 | 100 of 100 |
-| original | ResetChain | 400 | 98 of 100 |
-| original | WeakMeasurementQubit | 50 | 63 of 100 |
-| original | WeakMeasurementQubit | 100 | 75 of 100 |
-| original | WeakMeasurementQubit | 200 | 94 of 100 |
+| original | ResetChain | 100 | 87 of 100 |
+| original | ResetChain | 200 | 96 of 100 |
+| original | ResetChain | 400 | 100 of 100 |
+| original | WeakMeasurementQubit | 50 | 65 of 100 |
+| original | WeakMeasurementQubit | 100 | 87 of 100 |
+| original | WeakMeasurementQubit | 200 | 87 of 100 |
 | original | WeakMeasurementQubit | 400 | 100 of 100 |
-| optimised | ResetChain | 50 | 86 of 100 |
+| optimised | ResetChain | 50 | 87 of 100 |
 | optimised | ResetChain | 100 | 97 of 100 |
 | optimised | ResetChain | 200 | 100 of 100 |
 | optimised | ResetChain | 400 | 100 of 100 |
-| optimised | WeakMeasurementQubit | 50 | 81 of 100 |
-| optimised | WeakMeasurementQubit | 100 | 93 of 100 |
+| optimised | WeakMeasurementQubit | 50 | 79 of 100 |
+| optimised | WeakMeasurementQubit | 100 | 90 of 100 |
 | optimised | WeakMeasurementQubit | 200 | 100 of 100 |
 | optimised | WeakMeasurementQubit | 400 | 100 of 100 |
 

@@ -91,3 +91,9 @@ People are measured once each with 1-12 answers, so person effects are weakly id
    of the pooled models moved by at most 1.2; no ranking changed.
 10. Dropped from the plan: nothing. Changed: "fitted values" in the recovery study (see 4). All stages were rerun from scratch at the end.
 11. Added last, after the like-for-like table: the manuscript's test of the slowing (shape 1 and shape 2) repeated with misreport allowed.
+12. (After the first complete run.) The accepted manuscript was read in full (https://openaccess.city.ac.uk/id/eprint/13724/). It corrects
+    three things here. (a) The values in items 1 and 3 were misread from excerpts: beta is 0.010 (exp. 1) and 0.0285 (exp. 2), with a squared
+    discount in both. (b) Our weights followed the alphabetical columns of the spreadsheet instead of the reading order; they now follow Table S1.
+    (c) Our version of their Bayesian survival formula differed from eq. 4. A stage `original` with their constants was added, and every
+    stage was run again. The tables show only the corrected runs. The conclusion under the decision rule above is the same ("weakens": the chains lead
+    on whole sequences in all cells, a qubit leads slightly on the other outcomes); the lead on whole sequences went from 57 to 43 AIC points.

@@ -6,11 +6,11 @@
  "allocation": [
   [
    [
-    5,
     6,
+    7,
     12
    ],
-   0.5636561908230981
+   0.6826131152452543
   ],
   [
    [
@@ -27,7 +27,7 @@
     11,
     12
    ],
-   0.2382100653463808
+   0.19072389283651514
   ],
   [
    [
@@ -35,11 +35,11 @@
     11,
     12
    ],
-   0.19813374383052107
+   0.1266629919182306
   ]
  ],
- "value": 0.049028982364231824,
- "bound": 0.05142254985485018,
+ "value": 0.04336710887410964,
+ "bound": 0.04529423668896838,
  "iterations": 6,
  "comparisons": [
   {
@@ -48,8 +48,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 2,
    "answers": "all",
-   "nats_per_person": 0.0316427727882961,
-   "people_90": 125
+   "nats_per_person": 0.022735304452904028,
+   "people_90": 136
   },
   {
    "design": "original",
@@ -57,8 +57,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 2,
    "answers": "last",
-   "nats_per_person": 1.5978909222973538e-06,
-   "people_90": 2056100
+   "nats_per_person": 9.913914581094751e-06,
+   "people_90": 331238
   },
   {
    "design": "original",
@@ -66,8 +66,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 1,
    "answers": "all",
-   "nats_per_person": 0.04559047780843585,
-   "people_90": 75
+   "nats_per_person": 0.03899775754202256,
+   "people_90": 85
   },
   {
    "design": "original",
@@ -75,8 +75,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 1,
    "answers": "last",
-   "nats_per_person": 6.688510904945143e-07,
-   "people_90": 4912354
+   "nats_per_person": 1.1037180267120092e-06,
+   "people_90": 2977098
   },
   {
    "design": "original",
@@ -84,8 +84,8 @@
    "rival": "ResetChain",
    "params_from": 2,
    "answers": "all",
-   "nats_per_person": 0.02672046101500454,
-   "people_90": 135
+   "nats_per_person": 0.024342533403653905,
+   "people_90": 139
   },
   {
    "design": "original",
@@ -93,8 +93,8 @@
    "rival": "ResetChain",
    "params_from": 2,
    "answers": "last",
-   "nats_per_person": 5.8864174072617444e-06,
-   "people_90": 557978
+   "nats_per_person": 7.2883704976373326e-06,
+   "people_90": 450738
   },
   {
    "design": "original",
@@ -102,8 +102,8 @@
    "rival": "ResetChain",
    "params_from": 1,
    "answers": "all",
-   "nats_per_person": 0.043679758216509615,
-   "people_90": 83
+   "nats_per_person": 0.04165916847084916,
+   "people_90": 85
   },
   {
    "design": "original",
@@ -111,8 +111,8 @@
    "rival": "ResetChain",
    "params_from": 1,
    "answers": "last",
-   "nats_per_person": 1.0101592607703766e-05,
-   "people_90": 325165
+   "nats_per_person": 4.935443553071154e-07,
+   "people_90": 6655086
   },
   {
    "design": "optimised",
@@ -120,8 +120,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 2,
    "answers": "all",
-   "nats_per_person": 0.049437381885430266,
-   "people_90": 63
+   "nats_per_person": 0.04389196481795566,
+   "people_90": 72
   },
   {
    "design": "optimised",
@@ -129,8 +129,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 2,
    "answers": "last",
-   "nats_per_person": 8.849514166076052e-11,
-   "people_90": 37117670981
+   "nats_per_person": 3.1308729643614725e-13,
+   "people_90": 10499404544363
   },
   {
    "design": "optimised",
@@ -138,8 +138,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 1,
    "answers": "all",
-   "nats_per_person": 0.06111215485494047,
-   "people_90": 54
+   "nats_per_person": 0.0506719443290485,
+   "people_90": 62
   },
   {
    "design": "optimised",
@@ -147,8 +147,8 @@
    "rival": "WeakMeasurementQubit",
    "params_from": 1,
    "answers": "last",
-   "nats_per_person": 8.460519324671363e-11,
-   "people_90": 38824323443
+   "nats_per_person": 6.909869247098799e-12,
+   "people_90": 475394233015
   },
   {
    "design": "optimised",
@@ -156,8 +156,8 @@
    "rival": "ResetChain",
    "params_from": 2,
    "answers": "all",
-   "nats_per_person": 0.0536696765423944,
-   "people_90": 52
+   "nats_per_person": 0.04688844251641421,
+   "people_90": 51
   },
   {
    "design": "optimised",
@@ -165,8 +165,8 @@
    "rival": "ResetChain",
    "params_from": 2,
    "answers": "last",
-   "nats_per_person": 7.04530503677226e-12,
-   "people_90": 466278433930
+   "nats_per_person": 1.8621006042148053e-11,
+   "people_90": 176396738557
   },
   {
    "design": "optimised",
@@ -174,8 +174,8 @@
    "rival": "ResetChain",
    "params_from": 1,
    "answers": "all",
-   "nats_per_person": 0.07341517367408837,
-   "people_90": 37
+   "nats_per_person": 0.06173086555517793,
+   "people_90": 41
   },
   {
    "design": "optimised",
@@ -183,8 +183,8 @@
    "rival": "ResetChain",
    "params_from": 1,
    "answers": "last",
-   "nats_per_person": 5.719496206996644e-12,
-   "people_90": 574327326078
+   "nats_per_person": 6.308196573443108e-14,
+   "people_90": 52011014202816
   }
  ],
  "check": [
@@ -199,42 +199,42 @@
    "design": "original",
    "true": "ResetChain",
    "people": 100,
-   "correct": 93,
+   "correct": 87,
    "reps": 100
   },
   {
    "design": "original",
    "true": "ResetChain",
    "people": 200,
-   "correct": 100,
+   "correct": 96,
    "reps": 100
   },
   {
    "design": "original",
    "true": "ResetChain",
    "people": 400,
-   "correct": 98,
+   "correct": 100,
    "reps": 100
   },
   {
    "design": "original",
    "true": "WeakMeasurementQubit",
    "people": 50,
-   "correct": 63,
+   "correct": 65,
    "reps": 100
   },
   {
    "design": "original",
    "true": "WeakMeasurementQubit",
    "people": 100,
-   "correct": 75,
+   "correct": 87,
    "reps": 100
   },
   {
    "design": "original",
    "true": "WeakMeasurementQubit",
    "people": 200,
-   "correct": 94,
+   "correct": 87,
    "reps": 100
   },
   {
@@ -248,7 +248,7 @@
    "design": "optimised",
    "true": "ResetChain",
    "people": 50,
-   "correct": 86,
+   "correct": 87,
    "reps": 100
   },
   {
@@ -276,14 +276,14 @@
    "design": "optimised",
    "true": "WeakMeasurementQubit",
    "people": 50,
-   "correct": 81,
+   "correct": 79,
    "reps": 100
   },
   {
    "design": "optimised",
    "true": "WeakMeasurementQubit",
    "people": 100,
-   "correct": 93,
+   "correct": 90,
    "reps": 100
   },
   {

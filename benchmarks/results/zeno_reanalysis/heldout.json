@@ -6,96 +6,96 @@
  "loss": {
   "new people": {
    "Reset chain, misreport": [
-    1.2861888200740335,
-    1.2106227809306422,
-    1.2447078879485123
+    1.2827556624823209,
+    1.2078011924687269,
+    1.241610442772731
    ],
    "Reset chain, pooled, both": [
-    1.2857719747163738,
-    1.210620648745276,
-    1.2445186936513881
+    1.282128109301694,
+    1.207800401236203,
+    1.2413269418955306
    ],
    "Markov switching, misreport": [
-    1.2950671236299658,
-    1.2193362377585333,
-    1.2534957011728816
+    1.293366272884749,
+    1.2185654841742353,
+    1.2523054144011052
    ],
    "Markov switching, pooled, both": [
-    1.2842222277670383,
-    1.2193354769266187,
-    1.2486035432631484
+    1.2826886558570505,
+    1.2185651086989953,
+    1.2474889214596496
    ],
    "Bayesian switch, pooled, both": [
-    1.3066793675374735,
-    1.2583052325501474,
-    1.2801250551401753
+    1.303118526473292,
+    1.2586483630065828,
+    1.278707245251141
    ],
    "Qubit, collapse + misreport, misreport": [
-    1.3581558400344604,
-    1.2474390053314055,
-    1.2973793648144856
+    1.3450404430538636,
+    1.2349919654512707,
+    1.2846308532209507
    ],
    "Qubit, collapse + misreport, pooled, both": [
-    1.3523063227148786,
-    1.2474389888856312,
-    1.2947408501022277
+    1.339267209316067,
+    1.2349924494183935,
+    1.2820270219679823
    ],
    "Qubit, square-root POVM, misreport": [
-    1.322759794024707,
-    1.229939907479769,
-    1.2718076009851453
+    1.312923150598911,
+    1.2175221995054435,
+    1.2605541178710078
    ],
    "Qubit, square-root POVM, pooled, both": [
-    1.326190574891289,
-    1.2394024135678896,
-    1.2785494139946145
+    1.3161338168839165,
+    1.2175222561385073,
+    1.2620023643896279
    ]
   },
   "new experiment": {
    "Reset chain, misreport": [
-    1.2876209405553454,
-    1.2030647037548607,
-    1.2412049637584837
+    1.2850494812552566,
+    1.2009945207189447,
+    1.2389086731310683
    ],
    "Reset chain, pooled, both": [
-    1.287620904341786,
-    1.2039866384542435,
-    1.2417110307269221
+    1.2850492261230555,
+    1.201987634187725,
+    1.2394537139542998
    ],
    "Markov switching, misreport": [
-    1.289109468880159,
-    1.209001994716293,
-    1.2451355788072285
+    1.287188035569729,
+    1.2079492483609084,
+    1.2436909991870146
    ],
    "Markov switching, pooled, both": [
-    1.2891094578234807,
-    1.2107582179845364,
-    1.2460996282948686
+    1.2871880264299773,
+    1.2097306883635617,
+    1.2446688919169233
    ],
    "Bayesian switch, pooled, both": [
-    1.2933575646274345,
-    1.2371771526273359,
-    1.262518104423125
+    1.2898264779139312,
+    1.2350580730924223,
+    1.2597621195225497
    ],
    "Qubit, collapse + misreport, misreport": [
-    1.359575358192055,
-    1.2439696567565401,
-    1.296115207191283
+    1.3458020960347559,
+    1.2312425522137584,
+    1.2829162187883358
    ],
    "Qubit, collapse + misreport, pooled, both": [
-    1.359575299913676,
-    1.2464207408738142,
-    1.29746066963222
+    1.345802079110626,
+    1.2334251726048189,
+    1.2841143304329699
    ],
    "Qubit, square-root POVM, misreport": [
-    1.326604216524956,
-    1.2317305090533668,
-    1.2745246068916158
+    1.3165222296352557,
+    1.220472805692783,
+    1.2637972267051325
    ],
    "Qubit, square-root POVM, pooled, both": [
-    1.3247989279249852,
-    1.2311902554622443,
-    1.273413741764587
+    1.3165222785854214,
+    1.2201160509334952,
+    1.2636014131935127
    ]
   }
  },
@@ -104,26 +104,26 @@
    "sample": "new people",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Reset chain, pooled, both",
-   "difference": 0.03403072034322614,
-   "se": 0.009367548598451559,
-   "p": 9.999000099990002e-05,
-   "holm_p": 0.0013998600139986002
+   "difference": 0.02067542249409719,
+   "se": 0.008930241739637867,
+   "p": 0.019098090190980903,
+   "holm_p": 0.21007899210078992
   },
   {
    "sample": "new people",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Markov switching, pooled, both",
-   "difference": 0.029945870731465946,
-   "se": 0.011324602820330511,
-   "p": 0.006899310068993101,
-   "holm_p": 0.068993100689931
+   "difference": 0.014513442929978177,
+   "se": 0.011091005110835463,
+   "p": 0.19468053194680532,
+   "holm_p": 1.0
   },
   {
    "sample": "new people",
    "a": "Qubit, collapse + misreport, pooled, both",
    "b": "Reset chain, pooled, both",
-   "difference": 0.05022215645083961,
-   "se": 0.009536526021621484,
+   "difference": 0.04070008007245149,
+   "se": 0.00838403497703957,
    "p": 9.999000099990002e-05,
    "holm_p": 0.0013998600139986002
   },
@@ -131,62 +131,62 @@
    "sample": "new people",
    "a": "Reset chain, pooled, both",
    "b": "Markov switching, pooled, both",
-   "difference": -0.004084849611760198,
-   "se": 0.00424426615015611,
-   "p": 0.3391660833916608,
+   "difference": -0.006161979564119011,
+   "se": 0.00454184881081597,
+   "p": 0.17738226177382263,
    "holm_p": 1.0
   },
   {
    "sample": "new people",
    "a": "Reset chain, pooled, both",
    "b": "Reset chain, misreport",
-   "difference": -0.00018919429712406445,
-   "se": 0.001786998510286472,
-   "p": 0.9186081391860814,
+   "difference": -0.0002835008772000631,
+   "se": 0.0017009236800808146,
+   "p": 0.8736126387361264,
    "holm_p": 1.0
   },
   {
    "sample": "new people",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Qubit, square-root POVM, misreport",
-   "difference": 0.006741813009469002,
-   "se": 0.00392224562222029,
-   "p": 0.0542945705429457,
-   "holm_p": 0.4343565643435656
+   "difference": 0.0014482465186203602,
+   "se": 0.000956857364763672,
+   "p": 0.14078592140785923,
+   "holm_p": 1.0
   },
   {
    "sample": "new people",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Bayesian switch, pooled, both",
-   "difference": -0.0015756411455611122,
-   "se": 0.0161823521360891,
-   "p": 0.9257074292570743,
+   "difference": -0.016704880861512963,
+   "se": 0.016298625690735636,
+   "p": 0.3347665233476652,
    "holm_p": 1.0
   },
   {
    "sample": "new experiment",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Reset chain, pooled, both",
-   "difference": 0.03170271103766477,
-   "se": 0.009186157977957597,
-   "p": 0.00039996000399960006,
-   "holm_p": 0.004399560043995601
+   "difference": 0.02414769923921324,
+   "se": 0.008499216369045682,
+   "p": 0.0038996100389961006,
+   "holm_p": 0.046795320467953205
   },
   {
    "sample": "new experiment",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Markov switching, pooled, both",
-   "difference": 0.027314113469718265,
-   "se": 0.01105394336637015,
-   "p": 0.0131986801319868,
-   "holm_p": 0.11878812118788121
+   "difference": 0.01893252127658948,
+   "se": 0.010361963860510168,
+   "p": 0.0690930906909309,
+   "holm_p": 0.690930906909309
   },
   {
    "sample": "new experiment",
    "a": "Qubit, collapse + misreport, pooled, both",
    "b": "Reset chain, pooled, both",
-   "difference": 0.05574963890529781,
-   "se": 0.009349601666915034,
+   "difference": 0.04466061647867038,
+   "se": 0.008136370583649386,
    "p": 9.999000099990002e-05,
    "holm_p": 0.0013998600139986002
   },
@@ -194,93 +194,93 @@
    "sample": "new experiment",
    "a": "Reset chain, pooled, both",
    "b": "Markov switching, pooled, both",
-   "difference": -0.004388597567946499,
-   "se": 0.004144153611965214,
-   "p": 0.2870712928707129,
+   "difference": -0.005215177962623752,
+   "se": 0.00452754991115498,
+   "p": 0.24447555244475552,
    "holm_p": 1.0
   },
   {
    "sample": "new experiment",
    "a": "Reset chain, pooled, both",
    "b": "Reset chain, misreport",
-   "difference": 0.0005060669684387545,
-   "se": 0.0009433735796543131,
-   "p": 0.5802419758024198,
+   "difference": 0.0005450408232312676,
+   "se": 0.0009329665613151745,
+   "p": 0.5551444855514449,
    "holm_p": 1.0
   },
   {
    "sample": "new experiment",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Qubit, square-root POVM, misreport",
-   "difference": -0.0011108651270285597,
-   "se": 0.0015610534520842548,
-   "p": 0.5055494450554945,
+   "difference": -0.00019581351161952453,
+   "se": 0.0012393288490206774,
+   "p": 0.8854114588541145,
    "holm_p": 1.0
   },
   {
    "sample": "new experiment",
    "a": "Qubit, square-root POVM, pooled, both",
    "b": "Bayesian switch, pooled, both",
-   "difference": 0.010895637341462004,
-   "se": 0.01409078681000163,
-   "p": 0.44655534446555345,
+   "difference": 0.003839293670963234,
+   "se": 0.013605617944133555,
+   "p": 0.78002199780022,
    "holm_p": 1.0
   }
  ],
  "next": {
   "Reset chain, misreport": {
-   "log_loss": 0.2796427855333656,
+   "log_loss": 0.2789468967988449,
    "accuracy": 0.9053537284894837,
    "decisions_unlike_chain": 0.0,
-   "mean_gap_to_chain": 0.0006413989394029414
+   "mean_gap_to_chain": 0.0006232731057109911
   },
   "Reset chain, pooled, both": {
-   "log_loss": 0.2796002801224438,
+   "log_loss": 0.27888320396314514,
    "accuracy": 0.9053537284894837,
    "decisions_unlike_chain": 0.0,
    "mean_gap_to_chain": 0.0
   },
   "Markov switching, misreport": {
-   "log_loss": 0.28161710303597237,
+   "log_loss": 0.2813496867918353,
    "accuracy": 0.9048757170172084,
    "decisions_unlike_chain": 0.0004780114722753346,
-   "mean_gap_to_chain": 0.01200323158748554
+   "mean_gap_to_chain": 0.013737518613414273
   },
   "Markov switching, pooled, both": {
-   "log_loss": 0.28051800446160596,
+   "log_loss": 0.2802675875172253,
    "accuracy": 0.9053537284894837,
    "decisions_unlike_chain": 0.0,
-   "mean_gap_to_chain": 0.011841012046496454
+   "mean_gap_to_chain": 0.013571012060847631
   },
   "Bayesian switch, pooled, both": {
-   "log_loss": 0.28759979728292656,
-   "accuracy": 0.9041586998087954,
-   "decisions_unlike_chain": 0.0016730401529636712,
-   "mean_gap_to_chain": 0.01707451100591766
+   "log_loss": 0.2872812644684686,
+   "accuracy": 0.904397705544933,
+   "decisions_unlike_chain": 0.0019120458891013384,
+   "mean_gap_to_chain": 0.017503549718073354
   },
   "Qubit, collapse + misreport, misreport": {
-   "log_loss": 0.29147624352906704,
+   "log_loss": 0.288612094174879,
    "accuracy": 0.9053537284894837,
    "decisions_unlike_chain": 0.0,
-   "mean_gap_to_chain": 0.026544977217123726
+   "mean_gap_to_chain": 0.022583910188905217
   },
   "Qubit, collapse + misreport, pooled, both": {
-   "log_loss": 0.2908834605870206,
-   "accuracy": 0.9053537284894837,
-   "decisions_unlike_chain": 0.0004780114722753346,
-   "mean_gap_to_chain": 0.02667241219656588
+   "log_loss": 0.28802710340580867,
+   "accuracy": 0.9055927342256214,
+   "decisions_unlike_chain": 0.0002390057361376673,
+   "mean_gap_to_chain": 0.022730481101432002
   },
   "Qubit, square-root POVM, misreport": {
-   "log_loss": 0.28573115318499914,
-   "accuracy": 0.9017686424474187,
-   "decisions_unlike_chain": 0.0040630975143403445,
-   "mean_gap_to_chain": 0.021527100195554504
-  },
-  "Qubit, square-root POVM, pooled, both": {
-   "log_loss": 0.28724580524735593,
+   "log_loss": 0.28320288499014035,
    "accuracy": 0.902963671128107,
    "decisions_unlike_chain": 0.0028680688336520078,
-   "mean_gap_to_chain": 0.021862661281993455
+   "mean_gap_to_chain": 0.018547330456044907
+  },
+  "Qubit, square-root POVM, pooled, both": {
+   "log_loss": 0.2835282558619145,
+   "accuracy": 0.90368068833652,
+   "decisions_unlike_chain": 0.0021510516252390057,
+   "mean_gap_to_chain": 0.018905970821301424
   },
   "repeat the last answer": {
    "accuracy": 0.9053537284894837,

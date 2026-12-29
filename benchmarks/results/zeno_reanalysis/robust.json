@@ -3,27 +3,27 @@
   "label": "weights ratings, misreport on, everyone",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2334.4203410540968,
-   "Markov switching": 2349.3328407629906,
-   "Qubit, collapse + misreport": 2432.7201865512925,
-   "Qubit, square-root POVM": 2391.4997588368724
+   "Reset chain": 2327.8805813429076,
+   "Markov switching": 2346.6465688392136,
+   "Qubit, collapse + misreport": 2408.416980130989,
+   "Qubit, square-root POVM": 2370.8339334328134
   },
   "loglik": {
    "Reset chain": [
-    -540.104268552456,
-    -617.1059019745925
+    -538.6743706802079,
+    -615.2659199912459
    ],
    "Markov switching": [
-    -544.6345736054726,
-    -622.0318467760228
+    -543.8776760144448,
+    -621.4456084051621
    ],
    "Qubit, collapse + misreport": [
-    -572.7063355679702,
-    -637.6537577076762
+    -567.0869746413811,
+    -631.1215154241135
    ],
    "Qubit, square-root POVM": [
-    -558.6693581113536,
-    -631.0805213070827
+    -554.4115160174927,
+    -625.005450698914
    ]
   }
  },
@@ -31,27 +31,27 @@
   "label": "weights ratings, misreport on, comprehension failures out",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2257.623996963153,
-   "Markov switching": 2271.4020589374104,
-   "Qubit, collapse + misreport": 2352.7818755614994,
-   "Qubit, square-root POVM": 2312.307779957271
+   "Reset chain": 2251.862961736816,
+   "Markov switching": 2269.1881436147614,
+   "Qubit, collapse + misreport": 2330.1006701239758,
+   "Qubit, square-root POVM": 2293.015074588033
   },
   "loglik": {
    "Reset chain": [
-    -520.2398651209354,
-    -598.572133360641
+    -518.9671721028418,
+    -596.9643087655663
    ],
    "Markov switching": [
-    -524.8174775324503,
-    -602.8835519362548
+    -524.2148405079547,
+    -602.379231299426
    ],
    "Qubit, collapse + misreport": [
-    -552.4437324636575,
-    -617.9472053170922
+    -547.2271834248543,
+    -611.8231516371337
    ],
    "Qubit, square-root POVM": [
-    -538.4817314718186,
-    -611.6721585068169
+    -534.5561920773964,
+    -605.95134521662
    ]
   }
  },
@@ -59,27 +59,27 @@
   "label": "weights ratings, misreport off, everyone",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2337.807508223238,
-   "Markov switching": 2359.321630137005,
-   "Qubit, collapse + misreport": 2453.3255313703353,
-   "Qubit, square-root POVM": 2453.3255313703353
+   "Reset chain": 2331.5220207544626,
+   "Markov switching": 2356.983014587106,
+   "Qubit, collapse + misreport": 2427.8202470841243,
+   "Qubit, square-root POVM": 2427.8202470841243
   },
   "loglik": {
    "Reset chain": [
-    -543.317852004766,
-    -617.5859021068529
+    -541.811780674791,
+    -615.9492297024403
    ],
    "Markov switching": [
-    -550.5793958809885,
-    -623.081419187514
+    -549.8153532727212,
+    -622.6761540208319
    ],
    "Qubit, collapse + misreport": [
-    -583.0520334132046,
-    -639.610732271963
+    -576.7606540068189,
+    -633.1494695352434
    ],
    "Qubit, square-root POVM": [
-    -583.0520334132046,
-    -639.610732271963
+    -576.7606540068189,
+    -633.1494695352434
    ]
   }
  },
@@ -87,27 +87,27 @@
   "label": "weights ratings, misreport off, comprehension failures out",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2260.1918060728394,
-   "Markov switching": 2280.350783082716,
-   "Qubit, collapse + misreport": 2372.775794578546,
-   "Qubit, square-root POVM": 2372.775794578546
+   "Reset chain": 2254.589150183746,
+   "Markov switching": 2278.3675136264246,
+   "Qubit, collapse + misreport": 2348.855254787935,
+   "Qubit, square-root POVM": 2348.855254787935
   },
   "loglik": {
    "Reset chain": [
-    -523.0337339954414,
-    -599.0621690409783
+    -521.6374420049743,
+    -597.6571330868985
    ],
    "Markov switching": [
-    -530.211011013905,
-    -603.964380527453
+    -529.5388905167277,
+    -603.6448662964846
    ],
    "Qubit, collapse + misreport": [
-    -562.3035171992982,
-    -620.0843800899748
+    -556.3900789493144,
+    -614.037548444653
    ],
    "Qubit, square-root POVM": [
-    -562.3035171992982,
-    -620.0843800899748
+    -556.3900789493144,
+    -614.037548444653
    ]
   }
  },
@@ -227,27 +227,27 @@
   "label": "weights fitted, misreport on, everyone",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2335.2508139204256,
-   "Markov switching": 2352.757604724259,
-   "Qubit, collapse + misreport": 2409.3000696389663,
-   "Qubit, square-root POVM": 2370.067805072977
+   "Reset chain": 2330.9694124729644,
+   "Markov switching": 2348.3735009434217,
+   "Qubit, collapse + misreport": 2409.1205352891666,
+   "Qubit, square-root POVM": 2370.6367119211172
   },
   "loglik": {
    "Reset chain": [
-    -539.4727427444873,
-    -616.1526642157254
+    -538.4443225835768,
+    -615.0403836529055
    ],
    "Markov switching": [
-    -544.4558791146176,
-    -621.9229232475121
+    -543.4446721974698,
+    -620.7420782742411
    ],
    "Qubit, collapse + misreport": [
-    -565.7748981899483,
-    -630.8751366295348
+    -565.9718307354665,
+    -630.5884369091167
    ],
    "Qubit, square-root POVM": [
-    -553.0130151673951,
-    -624.0208873690934
+    -553.2632576659754,
+    -624.0550982945832
    ]
   }
  },
@@ -255,27 +255,27 @@
   "label": "weights fitted, misreport on, comprehension failures out",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2259.0219702708246,
-   "Markov switching": 2275.0080616559935,
-   "Qubit, collapse + misreport": 2331.3786572731424,
-   "Qubit, square-root POVM": 2293.180917488493
+   "Reset chain": 2254.8276297729626,
+   "Markov switching": 2270.7378345430934,
+   "Qubit, collapse + misreport": 2331.00291561195,
+   "Qubit, square-root POVM": 2293.465539998132
   },
   "loglik": {
    "Reset chain": [
-    -519.6950224891726,
-    -597.8159626462397
+    -518.7437035018098,
+    -596.6701113846715
    ],
    "Markov switching": [
-    -524.6908955342507,
-    -602.813135293746
+    -523.7897486196368,
+    -601.5791686519098
    ],
    "Qubit, collapse + misreport": [
-    -545.9313384983789,
-    -611.7579901381924
+    -546.0860030406415,
+    -611.4154547653335
    ],
    "Qubit, square-root POVM": [
-    -533.390886926168,
-    -605.1995718180783
+    -533.5532503835927,
+    -605.1795196154734
    ]
   }
  },
@@ -283,27 +283,27 @@
   "label": "weights fitted, misreport off, everyone",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2339.337019944403,
-   "Markov switching": 2363.0138419161503,
-   "Qubit, collapse + misreport": 2429.6924840391216,
-   "Qubit, square-root POVM": 2429.6924840391216
+   "Reset chain": 2333.759962443821,
+   "Markov switching": 2357.3286278913565,
+   "Qubit, collapse + misreport": 2429.1138089416363,
+   "Qubit, square-root POVM": 2429.1138089416363
   },
   "loglik": {
    "Reset chain": [
-    -542.8060645300001,
-    -616.8624454422014
+    -541.3249523712759,
+    -615.5550288506347
    ],
    "Markov switching": [
-    -550.4549146686643,
-    -623.0520062894109
+    -549.0834844992814,
+    -621.5808294463967
    ],
    "Qubit, collapse + misreport": [
-    -575.5400865726956,
-    -633.3061554468652
+    -575.7259451495028,
+    -632.8309593213155
    ],
    "Qubit, square-root POVM": [
-    -575.5400865726956,
-    -633.3061554468652
+    -575.7259451495028,
+    -632.8309593213155
    ]
   }
  },
@@ -311,27 +311,27 @@
   "label": "weights fitted, misreport off, comprehension failures out",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2262.1008560135406,
-   "Markov switching": 2284.0776361126163,
-   "Qubit, collapse + misreport": 2350.8116534592086,
-   "Qubit, square-root POVM": 2350.8116534592086
+   "Reset chain": 2256.79314863418,
+   "Markov switching": 2278.706584313191,
+   "Qubit, collapse + misreport": 2350.0934117236657,
+   "Qubit, square-root POVM": 2350.0934117236657
   },
   "loglik": {
    "Reset chain": [
-    -522.5343404297045,
-    -598.516087577066
+    -521.2298353512865,
+    -597.1667389658035
    ],
    "Markov switching": [
-    -530.0847600756371,
-    -603.9540579806711
+    -528.9383454608467,
+    -602.4149466957488
    ],
    "Qubit, collapse + misreport": [
-    -555.0353097842608,
-    -614.3705169453435
+    -555.2251749277293,
+    -613.8215309341035
    ],
    "Qubit, square-root POVM": [
-    -555.0353097842608,
-    -614.3705169453435
+    -555.2251749277293,
+    -613.8215309341035
    ]
   }
  },
@@ -339,27 +339,27 @@
   "label": "no discount",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2335.0380780777905,
-   "Markov switching": 2345.2426310687315,
-   "Qubit, collapse + misreport": 2561.5403982529187,
-   "Qubit, square-root POVM": 2472.2182963439163
+   "Reset chain": 2330.2171286626944,
+   "Markov switching": 2342.5570506177937,
+   "Qubit, collapse + misreport": 2542.170587963783,
+   "Qubit, square-root POVM": 2455.459855331108
   },
   "loglik": {
    "Reset chain": [
-    -540.0875462712687,
-    -619.4314927676267
+    -538.6626626663099,
+    -618.4459016650375
    ],
    "Markov switching": [
-    -544.5937225275313,
-    -622.0275930068345
+    -543.8380398952938,
+    -621.4404854136031
    ],
    "Qubit, collapse + misreport": [
-    -594.6238180160723,
-    -682.1463811103871
+    -589.8778697571396,
+    -677.2074242247519
    ],
    "Qubit, square-root POVM": [
-    -570.336122734704,
-    -661.7730254372541
+    -566.612556534401,
+    -657.1173711311529
    ]
   }
  },
@@ -367,27 +367,27 @@
   "label": "discount not squared",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2336.051671908046,
-   "Markov switching": 2349.256631842724,
-   "Qubit, collapse + misreport": 2412.4274989675555,
-   "Qubit, square-root POVM": 2382.4437599245757
+   "Reset chain": 2328.281950638224,
+   "Markov switching": 2346.570850168536,
+   "Qubit, collapse + misreport": 2386.8565303493506,
+   "Qubit, square-root POVM": 2360.533557325551
   },
   "loglik": {
    "Reset chain": [
-    -540.089284950309,
-    -617.936551003714
+    -538.6636536560967,
+    -615.4773216630153
    ],
    "Markov switching": [
-    -544.5984889685577,
-    -622.0298269528042
+    -543.8426495608061,
+    -621.4427755234617
    ],
    "Qubit, collapse + misreport": [
-    -566.0908238986302,
-    -634.1229255851475
+    -559.9287851162786,
+    -627.4994800583967
    ],
    "Qubit, square-root POVM": [
-    -555.2068911436284,
-    -630.0149888186596
+    -550.6214310394992,
+    -623.6453476232764
    ]
   }
  },
@@ -395,231 +395,231 @@
   "label": "without the 1-judgement group",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2112.625657181351,
-   "Markov switching": 2125.7722330086035,
-   "Qubit, collapse + misreport": 2190.0778652124204,
-   "Qubit, square-root POVM": 2162.3727909870768
+   "Reset chain": 2107.0377330977117,
+   "Markov switching": 2123.008122615533,
+   "Qubit, collapse + misreport": 2166.8159127738973,
+   "Qubit, square-root POVM": 2141.8124320182437
   },
   "loglik": {
    "Reset chain": [
-    -487.77512850878566,
-    -558.5377000818899
+    -486.51822703435454,
+    -557.0006395145012
    ],
    "Markov switching": [
-    -490.87159927951586,
-    -564.014517224786
+    -490.0612716284245,
+    -563.442789679342
    ],
    "Qubit, collapse + misreport": [
-    -511.2184565943145,
-    -577.8204760118957
+    -505.6697582446905,
+    -571.738198142258
    ],
    "Qubit, square-root POVM": [
-    -502.31642846313383,
-    -572.8699670304045
+    -498.098806429896,
+    -566.8074095792259
    ]
   },
   "left_out_loss": {
-   "Reset chain": 0.7198985867274937,
-   "Markov switching": 0.6799303029139633,
-   "Qubit, collapse + misreport": 0.8912197907575422,
-   "Qubit, square-root POVM": 0.8181448556688865
+   "Reset chain": 0.7285595851359981,
+   "Markov switching": 0.6802201456134414,
+   "Qubit, collapse + misreport": 0.8579451115969016,
+   "Qubit, square-root POVM": 0.7980845486630105
   }
  },
  {
   "label": "without the 2-judgement group",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 2002.0112893271814,
-   "Markov switching": 2011.1376253956919,
-   "Qubit, collapse + misreport": 2066.042302260251,
-   "Qubit, square-root POVM": 2045.6375575262423
+   "Reset chain": 1997.245452057451,
+   "Markov switching": 2009.4864658006582,
+   "Qubit, collapse + misreport": 2051.403964488753,
+   "Qubit, square-root POVM": 2030.9734742025225
   },
   "loglik": {
    "Reset chain": [
-    -470.1470186117466,
-    -520.8586260518441
+    -469.13428981397004,
+    -519.4884362147556
    ],
    "Markov switching": [
-    -474.0097298534835,
-    -523.5590828443624
+    -473.6397319924494,
+    -523.1035009078797
    ],
    "Qubit, collapse + misreport": [
-    -492.4679524252244,
-    -534.553198704901
+    -489.25625032058963,
+    -530.4457319237869
    ],
    "Qubit, square-root POVM": [
-    -484.20421107522196,
-    -532.6145676878991
+    -481.44603364072543,
+    -528.0407034605358
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.0408126935118598,
-   "Markov switching": 1.062166245008294,
-   "Qubit, collapse + misreport": 1.155283630708785,
-   "Qubit, square-root POVM": 1.085538823451421
+   "Reset chain": 1.034621367531632,
+   "Markov switching": 1.058715478986238,
+   "Qubit, collapse + misreport": 1.1227854737167302,
+   "Qubit, square-root POVM": 1.0660914426639085
   }
  },
  {
   "label": "without the 3-judgement group",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 1945.0618460043702,
-   "Markov switching": 1958.5340449109597,
-   "Qubit, collapse + misreport": 2025.5031430861673,
-   "Qubit, square-root POVM": 1996.7401749681967
+   "Reset chain": 1939.1335846401134,
+   "Markov switching": 1956.1371558053497,
+   "Qubit, collapse + misreport": 2003.4079267863194,
+   "Qubit, square-root POVM": 1978.0561918662531
   },
   "loglik": {
    "Reset chain": [
-    -457.47080873548765,
-    -505.0601142666975
+    -456.2613270515115,
+    -503.3054652685453
    ],
    "Markov switching": [
-    -461.66613433484963,
-    -509.6008881206302
+    -461.1165140662705,
+    -508.95206383640436
    ],
    "Qubit, collapse + misreport": [
-    -483.6288220192237,
-    -523.12274952386
+    -478.6334289634302,
+    -517.0705344297295
    ],
    "Qubit, square-root POVM": [
-    -473.3507949860023,
-    -519.0192924980961
+    -469.7150070225309,
+    -513.3130889105956
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.210099574402792,
-   "Markov switching": 1.215598178399615,
-   "Qubit, collapse + misreport": 1.2684308053546178,
-   "Qubit, square-root POVM": 1.2273138979051588
+   "Reset chain": 1.2081080291031276,
+   "Markov switching": 1.2146742165803468,
+   "Qubit, collapse + misreport": 1.262609878468464,
+   "Qubit, square-root POVM": 1.2214471883486597
   }
  },
  {
   "label": "without the 4-judgement group",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 1935.2983285891619,
-   "Markov switching": 1949.6079211892138,
-   "Qubit, collapse + misreport": 2018.5305926389756,
-   "Qubit, square-root POVM": 1989.3680879648828
+   "Reset chain": 1930.53398794019,
+   "Markov switching": 1947.8207315207605,
+   "Qubit, collapse + misreport": 1998.6095137377781,
+   "Qubit, square-root POVM": 1972.089461528984
   },
   "loglik": {
    "Reset chain": [
-    -457.0866660160379,
-    -500.5624982785431
+    -455.96641403582976,
+    -499.3005799342652
    ],
    "Markov switching": [
-    -461.2356935552822,
-    -505.5682670393248
+    -460.69629562904987,
+    -505.21407013133035
    ],
    "Qubit, collapse + misreport": [
-    -487.13617207864485,
-    -516.1291242408429
+    -482.40990325959376,
+    -510.8948536092953
    ],
    "Qubit, square-root POVM": [
-    -476.0680856581396,
-    -512.6159583243018
+    -472.38249892906475,
+    -507.6622318354272
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.212384947034797,
-   "Markov switching": 1.214441589764777,
-   "Qubit, collapse + misreport": 1.2591847018573383,
-   "Qubit, square-root POVM": 1.2200266088646186
+   "Reset chain": 1.2069620576847837,
+   "Markov switching": 1.2117059767204412,
+   "Qubit, collapse + misreport": 1.2472804012877745,
+   "Qubit, square-root POVM": 1.2101232727092424
   }
  },
  {
   "label": "without the 6-judgement group",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 1901.143043060905,
-   "Markov switching": 1915.2932563431373,
-   "Qubit, collapse + misreport": 1992.3061100941359,
-   "Qubit, square-root POVM": 1949.2826052220562
+   "Reset chain": 1895.710599242643,
+   "Markov switching": 1913.1179780689363,
+   "Qubit, collapse + misreport": 1971.7847898101531,
+   "Qubit, square-root POVM": 1933.2414360595737
   },
   "loglik": {
    "Reset chain": [
-    -438.5414384981604,
-    -502.0300830322921
+    -437.27320495525305,
+    -500.58209466606843
    ],
    "Markov switching": [
-    -442.7858421372226,
-    -506.8607860343461
+    -442.1235439560813,
+    -506.4354450783869
    ],
    "Qubit, collapse + misreport": [
-    -469.2695371438051,
-    -520.8835179032628
+    -464.41857910476625,
+    -515.4738158003104
    ],
    "Qubit, square-root POVM": [
-    -456.9175581094234,
-    -511.72374450160476
+    -453.2435781234008,
+    -507.37713990638605
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.426956493865917,
-   "Markov switching": 1.4302278559320198,
-   "Qubit, collapse + misreport": 1.4502242097170142,
-   "Qubit, square-root POVM": 1.465761936336971
+   "Reset chain": 1.423293446674488,
+   "Markov switching": 1.4285364636700262,
+   "Qubit, collapse + misreport": 1.4374352610474967,
+   "Qubit, square-root POVM": 1.4479021341040692
   }
  },
  {
   "label": "without the 12-judgement group",
   "outcome": "whole sequence",
   "aic": {
-   "Reset chain": 1786.7682997849706,
-   "Markov switching": 1790.1991147554577,
-   "Qubit, collapse + misreport": 1850.2030691673308,
-   "Qubit, square-root POVM": 1809.1874635591032
+   "Reset chain": 1780.7918129314442,
+   "Markov switching": 1787.8031435995758,
+   "Qubit, collapse + misreport": 1830.3382579998647,
+   "Qubit, square-root POVM": 1793.6039263273906
   },
   "loglik": {
    "Reset chain": [
-    -386.0275884006843,
-    -497.35656149180096
+    -384.768157446905,
+    -495.6277490188171
    ],
    "Markov switching": [
-    -388.2111491135963,
-    -498.8884082641325
+    -387.47275858408494,
+    -498.42881321570303
    ],
    "Qubit, collapse + misreport": [
-    -406.6214732532555,
-    -512.4800613304099
+    -401.9539222052402,
+    -507.2152067946921
    ],
    "Qubit, square-root POVM": [
-    -394.1806147507571,
-    -504.4131170287945
+    -390.96134734410896,
+    -499.84061581958633
    ]
   },
   "left_out_loss": {
-   "Reset chain": 2.1261874125456326,
-   "Markov switching": 2.131457242257069,
-   "Qubit, collapse + misreport": 2.175165114635506,
-   "Qubit, square-root POVM": 2.148441100141956
+   "Reset chain": 2.129726759841571,
+   "Markov switching": 2.1286042395138005,
+   "Qubit, collapse + misreport": 2.1626182668748433,
+   "Qubit, square-root POVM": 2.1287769125908613
   }
  },
  {
   "label": "weights ratings, misreport on, everyone",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2131.1276442416483,
-   "Markov switching": 2137.3741469461183,
-   "Qubit, collapse + misreport": 2124.488543081568,
-   "Qubit, square-root POVM": 2129.256086461094
+   "Reset chain": 2124.5036895553744,
+   "Markov switching": 2133.923606831156,
+   "Qubit, collapse + misreport": 2116.592271704656,
+   "Qubit, square-root POVM": 2119.95588199447
   },
   "loglik": {
    "Reset chain": [
-    -484.7084670080035,
-    -570.8553551128208
+    -483.24341395747405,
+    -569.0084308202132
    ],
    "Markov switching": [
-    -486.8231986335531,
-    -573.863874839506
+    -485.63495963274164,
+    -573.3268437828364
    ],
    "Qubit, collapse + misreport": [
-    -485.03875169010286,
-    -571.2055198506811
+    -483.29794758837306,
+    -568.9981882639548
    ],
    "Qubit, square-root POVM": [
-    -486.03374898415257,
-    -572.5942942463946
+    -484.22768154688043,
+    -569.7502594503546
    ]
   }
  },
@@ -627,27 +627,27 @@
   "label": "weights ratings, misreport on, comprehension failures out",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2066.1566260191726,
-   "Markov switching": 2071.276095138967,
-   "Qubit, collapse + misreport": 2059.5047818198755,
-   "Qubit, square-root POVM": 2064.1123310880184
+   "Reset chain": 2060.1766195816344,
+   "Markov switching": 2068.261652009678,
+   "Qubit, collapse + misreport": 2052.294974430326,
+   "Qubit, square-root POVM": 2055.57555440997
   },
   "loglik": {
    "Reset chain": [
-    -470.2200835146305,
-    -552.8582294949558
+    -468.8822979302528,
+    -551.2060118605646
    ],
    "Markov switching": [
-    -472.32590326199914,
-    -555.3121443074843
+    -471.2817951456863,
+    -554.8490308591527
    ],
    "Qubit, collapse + misreport": [
-    -470.54775071916157,
-    -553.2046401907761
+    -468.94606478640236,
+    -551.2014224287607
    ],
    "Qubit, square-root POVM": [
-    -471.6599562486154,
-    -554.3962092953939
+    -469.9615838773512,
+    -551.8261933276339
    ]
   }
  },
@@ -655,27 +655,27 @@
   "label": "weights ratings, misreport off, everyone",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2130.2457500125497,
-   "Markov switching": 2133.3741469460965,
-   "Qubit, collapse + misreport": 2167.594511848751,
-   "Qubit, square-root POVM": 2167.594511848751
+   "Reset chain": 2123.9875010861424,
+   "Markov switching": 2129.87337118842,
+   "Qubit, collapse + misreport": 2148.377979785336,
+   "Qubit, square-root POVM": 2148.377979785336
   },
   "loglik": {
    "Reset chain": [
-    -486.089737899396,
-    -571.0331371068788
+    -484.56396938825225,
+    -569.4297811548189
    ],
    "Markov switching": [
-    -486.82319863355104,
-    -573.8638748394973
+    -485.634959632738,
+    -573.301725961472
    ],
    "Qubit, collapse + misreport": [
-    -502.83971097686225,
-    -576.9575449475133
+    -497.72680489150383,
+    -572.4621850011641
    ],
    "Qubit, square-root POVM": [
-    -502.83971097686225,
-    -576.9575449475133
+    -497.72680489150383,
+    -572.4621850011641
    ]
   }
  },
@@ -683,27 +683,27 @@
   "label": "weights ratings, misreport off, comprehension failures out",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2065.31907651206,
-   "Markov switching": 2067.276095138948,
-   "Qubit, collapse + misreport": 2102.748872030482,
-   "Qubit, square-root POVM": 2102.748872030482
+   "Reset chain": 2059.8617298262716,
+   "Markov switching": 2064.2230647389333,
+   "Qubit, collapse + misreport": 2084.7590115203852,
+   "Qubit, square-root POVM": 2084.7590115203852
   },
   "loglik": {
    "Reset chain": [
-    -471.61055489424365,
-    -553.0489833617862
+    -470.2544058260468,
+    -551.6764590870889
    ],
    "Markov switching": [
-    -472.325903261997,
-    -555.3121443074771
+    -471.2817951456828,
+    -554.8297372237839
    ],
    "Qubit, collapse + misreport": [
-    -488.1096785297501,
-    -559.2647574854908
+    -483.36767082633395,
+    -555.0118349338587
    ],
    "Qubit, square-root POVM": [
-    -488.1096785297501,
-    -559.2647574854908
+    -483.36767082633395,
+    -555.0118349338587
    ]
   }
  },
@@ -823,27 +823,27 @@
   "label": "weights fitted, misreport on, everyone",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2131.780736138334,
-   "Markov switching": 2140.477323199611,
-   "Qubit, collapse + misreport": 2123.7708162477124,
-   "Qubit, square-root POVM": 2124.9145791471456
+   "Reset chain": 2127.826910483128,
+   "Markov switching": 2135.540427783654,
+   "Qubit, collapse + misreport": 2120.183780987735,
+   "Qubit, square-root POVM": 2123.7768261001843
   },
   "loglik": {
    "Reset chain": [
-    -483.9805824654557,
-    -569.9097856037112
+    -483.12341996683205,
+    -568.7900352747318
    ],
    "Markov switching": [
-    -486.4395646990685,
-    -573.7990969007369
+    -485.2060898288941,
+    -572.564124062933
    ],
    "Qubit, collapse + misreport": [
-    -483.9770171621222,
-    -569.9083909617341
+    -483.2553067973937,
+    -568.8365836964739
    ],
    "Qubit, square-root POVM": [
-    -484.30256617768765,
-    -570.1547233958851
+    -484.1727012220948,
+    -569.7157118279973
    ]
   }
  },
@@ -851,27 +851,27 @@
   "label": "weights fitted, misreport on, comprehension failures out",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2067.243199106144,
-   "Markov switching": 2074.5763521058443,
-   "Qubit, collapse + misreport": 2059.2700055973064,
-   "Qubit, square-root POVM": 2060.510143785924
+   "Reset chain": 2063.4513297872345,
+   "Markov switching": 2069.6915672371706,
+   "Qubit, collapse + misreport": 2055.821595911144,
+   "Qubit, square-root POVM": 2059.393326933522
   },
   "loglik": {
    "Reset chain": [
-    -469.5236792258858,
-    -552.0979203271861
+    -468.79572579326054,
+    -550.9299391003567
    ],
    "Markov switching": [
-    -472.0123349012191,
-    -555.2758411517032
+    -470.86044446327173,
+    -553.9853391553136
    ],
    "Qubit, collapse + misreport": [
-    -469.5316725609788,
-    -552.1033302376744
+    -468.92112262794285,
+    -550.9896753276292
    ],
    "Qubit, square-root POVM": [
-    -469.97725851106054,
-    -552.2778133819014
+    -469.88447834771705,
+    -551.8121851190441
    ]
   }
  },
@@ -879,27 +879,27 @@
   "label": "weights fitted, misreport off, everyone",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2131.5906424970563,
-   "Markov switching": 2136.4181277958314,
-   "Qubit, collapse + misreport": 2156.10665524854,
-   "Qubit, square-root POVM": 2156.10665524854
+   "Reset chain": 2126.5593729644233,
+   "Markov switching": 2131.453335512028,
+   "Qubit, collapse + misreport": 2152.2216356320514,
+   "Qubit, square-root POVM": 2152.2216356320514
   },
   "loglik": {
    "Reset chain": [
-    -485.453792406967,
-    -570.3415288415611
+    -484.26677828487436,
+    -569.0129081973374
    ],
    "Markov switching": [
-    -486.43956469906533,
-    -573.7694991988503
+    -485.20608982889104,
+    -572.520577927123
    ],
    "Qubit, collapse + misreport": [
-    -498.43942152770705,
-    -573.6139060965629
+    -497.6675565120706,
+    -572.4432613039551
    ],
    "Qubit, square-root POVM": [
-    -498.43942152770705,
-    -573.6139060965629
+    -497.6675565120706,
+    -572.4432613039551
    ]
   }
  },
@@ -907,27 +907,27 @@
   "label": "weights fitted, misreport off, comprehension failures out",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2067.205073729434,
-   "Markov switching": 2070.5291683129626,
-   "Qubit, collapse + misreport": 2092.406968010171,
-   "Qubit, square-root POVM": 2092.406968010171
+   "Reset chain": 2062.240855741979,
+   "Markov switching": 2065.6193418226103,
+   "Qubit, collapse + misreport": 2088.572385102244,
+   "Qubit, square-root POVM": 2088.572385102244
   },
   "loglik": {
    "Reset chain": [
-    -471.0710493361437,
-    -552.5314875285734
+    -469.96047843323896,
+    -551.1599494377505
    ],
    "Markov switching": [
-    -472.0123349011808,
-    -555.2522492553004
+    -470.86044446326855,
+    -553.9492264480366
    ],
    "Qubit, collapse + misreport": [
-    -484.0235950943919,
-    -556.1798889106938
+    -483.3071573571939,
+    -554.979035193928
    ],
    "Qubit, square-root POVM": [
-    -484.0235950943919,
-    -556.1798889106938
+    -483.3071573571939,
+    -554.979035193928
    ]
   }
  },
@@ -935,27 +935,27 @@
   "label": "no discount",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2131.8571445558136,
-   "Markov switching": 2133.381575505064,
-   "Qubit, collapse + misreport": 2160.7893228273197,
-   "Qubit, square-root POVM": 2150.330392017914
+   "Reset chain": 2127.65661999977,
+   "Markov switching": 2129.8609256576315,
+   "Qubit, collapse + misreport": 2157.054733615083,
+   "Qubit, square-root POVM": 2144.9286621061156
   },
   "loglik": {
    "Reset chain": [
-    -484.72103244096434,
-    -573.2075398369424
+    -483.4606836203332,
+    -572.3676263795519
    ],
    "Markov switching": [
-    -486.78524206886976,
-    -573.9055456836622
+    -485.59816668978766,
+    -573.3322961390281
    ],
    "Qubit, collapse + misreport": [
-    -487.77952658914717,
-    -588.6151348245127
+    -486.56999408173834,
+    -587.9573727258031
    ],
    "Qubit, square-root POVM": [
-    -486.9089564070105,
-    -584.2562396019465
+    -485.458646637594,
+    -583.0056844154639
    ]
   }
  },
@@ -963,27 +963,27 @@
   "label": "chains without returns",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2127.1276442433546,
-   "Markov switching": 2133.3741469461183,
-   "Qubit, collapse + misreport": 2124.488543081568,
-   "Qubit, square-root POVM": 2129.256086461094
+   "Reset chain": 2120.5931252531163,
+   "Markov switching": 2129.9236068311557,
+   "Qubit, collapse + misreport": 2116.592271704656,
+   "Qubit, square-root POVM": 2119.95588199447
   },
   "loglik": {
    "Reset chain": [
-    -484.7084670081058,
-    -570.8553551135715
+    -483.28512749352683,
+    -569.0114351330313
    ],
    "Markov switching": [
-    -486.82319863355315,
-    -573.8638748395059
+    -485.6349596327416,
+    -573.3268437828364
    ],
    "Qubit, collapse + misreport": [
-    -485.03875169010286,
-    -571.2055198506811
+    -483.29794758837306,
+    -568.9981882639548
    ],
    "Qubit, square-root POVM": [
-    -486.03374898415257,
-    -572.5942942463946
+    -484.22768154688043,
+    -569.7502594503546
    ]
   }
  },
@@ -991,27 +991,27 @@
   "label": "discount not squared",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 2132.974432906444,
-   "Markov switching": 2137.3926826182014,
-   "Qubit, collapse + misreport": 2126.7833392662515,
-   "Qubit, square-root POVM": 2131.3195206512837
+   "Reset chain": 2124.426661645047,
+   "Markov switching": 2133.8718397146854,
+   "Qubit, collapse + misreport": 2117.14138255945,
+   "Qubit, square-root POVM": 2120.304291340704
   },
   "loglik": {
    "Reset chain": [
-    -484.7212702286207,
-    -571.7659462246012
+    -483.21851078360197,
+    -568.9948200389215
    ],
    "Markov switching": [
-    -486.7897600821534,
-    -573.9065812269472
+    -485.60250855479694,
+    -573.3334113025458
    ],
    "Qubit, collapse + misreport": [
-    -485.2351459032345,
-    -572.1565237298913
+    -483.2862287425596,
+    -569.2844625371653
    ],
    "Qubit, square-root POVM": [
-    -486.16693703134354,
-    -573.4928232942982
+    -484.2536663712225,
+    -569.8984792991295
    ]
   }
  },
@@ -1019,231 +1019,231 @@
   "label": "without the 1-judgement group",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 1910.173118085549,
-   "Markov switching": 1914.4134018276563,
-   "Qubit, collapse + misreport": 1904.5153535583481,
-   "Qubit, square-root POVM": 1909.1289509590663
+   "Reset chain": 1904.6590532162325,
+   "Markov switching": 1910.9469066491774,
+   "Qubit, collapse + misreport": 1896.7577024253374,
+   "Qubit, square-root POVM": 1900.1391325844643
   },
   "loglik": {
    "Reset chain": [
-    -432.7393440420636,
-    -512.3472150007109
+    -431.30859121337164,
+    -511.0209353947446
    ],
    "Markov switching": [
-    -433.5731514830978,
-    -515.6335494307303
+    -432.3843686331651,
+    -515.0890846914236
    ],
    "Qubit, collapse + misreport": [
-    -433.1082352710435,
-    -513.1494415081306
+    -431.3564967952338,
+    -511.0223544174348
    ],
    "Qubit, square-root POVM": [
-    -434.08084915595396,
-    -514.4836263235792
+    -432.30147121234654,
+    -511.7680950798856
    ]
   },
   "left_out_loss": {
-   "Reset chain": 0.7352854940154873,
-   "Markov switching": 0.6795330552605332,
-   "Qubit, collapse + misreport": 0.6802547534547945,
-   "Qubit, square-root POVM": 0.7082229169732052
+   "Reset chain": 0.6821274307252495,
+   "Markov switching": 0.6777319173245047,
+   "Qubit, collapse + misreport": 0.6713583954464336,
+   "Qubit, square-root POVM": 0.6685348086730314
   }
  },
  {
   "label": "without the 2-judgement group",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 1807.7450767706678,
-   "Markov switching": 1811.2424575437685,
-   "Qubit, collapse + misreport": 1800.2047636563896,
-   "Qubit, square-root POVM": 1800.3048351392506
+   "Reset chain": 1803.3334674324824,
+   "Markov switching": 1808.6145417000766,
+   "Qubit, collapse + misreport": 1795.5396835696306,
+   "Qubit, square-root POVM": 1795.9667035202965
   },
   "loglik": {
    "Reset chain": [
-    -415.05098589730875,
-    -478.8215524880252
+    -414.07258988956016,
+    -477.5941438266811
    ],
    "Markov switching": [
-    -417.52816929796154,
-    -480.0930594739227
+    -416.676284634342,
+    -479.63098621569634
    ],
    "Qubit, collapse + misreport": [
-    -415.0782324949343,
-    -479.0241493332605
+    -414.1883459508041,
+    -477.58149583401115
    ],
    "Qubit, square-root POVM": [
-    -414.7827359780835,
-    -479.3696815915418
+    -414.1077829206479,
+    -477.8755688395003
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.012753844417389,
-   "Markov switching": 1.0228398861907047,
-   "Qubit, collapse + misreport": 1.013569479966484,
-   "Qubit, square-root POVM": 1.0282625105209566
+   "Reset chain": 1.0085454529309876,
+   "Markov switching": 1.0199276797058485,
+   "Qubit, collapse + misreport": 1.0035243463010108,
+   "Qubit, square-root POVM": 1.0127152984777867
   }
  },
  {
   "label": "without the 3-judgement group",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 1759.7483520404646,
-   "Markov switching": 1765.2380180117484,
-   "Qubit, collapse + misreport": 1752.8935309007497,
-   "Qubit, square-root POVM": 1755.9416468560912
+   "Reset chain": 1754.1413515109768,
+   "Markov switching": 1761.9521180240336,
+   "Qubit, collapse + misreport": 1746.169287613256,
+   "Qubit, square-root POVM": 1748.4195498611475
   },
   "loglik": {
    "Reset chain": [
-    -403.11804952803834,
-    -466.75612649219397
+    -401.97373832831016,
+    -465.09693742717826
    ],
    "Markov switching": [
-    -405.4604639490971,
-    -469.15854505677703
+    -404.44664169833527,
+    -468.52941731368145
    ],
    "Qubit, collapse + misreport": [
-    -403.3318508773511,
-    -467.1149145730237
+    -401.980995308181,
+    -465.1036484984471
    ],
    "Qubit, square-root POVM": [
-    -403.6886683568345,
-    -468.2821550712111
+    -402.34503955461923,
+    -465.86473537595447
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.1537115117875179,
-   "Markov switching": 1.15669448568106,
-   "Qubit, collapse + misreport": 1.1543111626857019,
-   "Qubit, square-root POVM": 1.1595560291517957
+   "Reset chain": 1.150674737138298,
+   "Markov switching": 1.1559693347598046,
+   "Qubit, collapse + misreport": 1.1505282364268312,
+   "Qubit, square-root POVM": 1.1539334755090889
   }
  },
  {
   "label": "without the 4-judgement group",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 1738.690156445336,
-   "Markov switching": 1744.6346465340016,
-   "Qubit, collapse + misreport": 1732.367573757994,
-   "Qubit, square-root POVM": 1739.0271175668945
+   "Reset chain": 1734.4845133690108,
+   "Markov switching": 1742.1701724119985,
+   "Qubit, collapse + misreport": 1726.9341122311043,
+   "Qubit, square-root POVM": 1731.4467943264294
   },
   "loglik": {
    "Reset chain": [
-    -403.18844979301343,
-    -456.1566284296546
+    -402.1541294734027,
+    -455.0881272111027
    ],
    "Markov switching": [
-    -404.7489025050973,
-    -459.5684207619035
+    -403.7820630649267,
+    -459.3030231410726
    ],
    "Qubit, collapse + misreport": [
-    -403.6918455602489,
-    -456.4919413187481
+    -402.3657120799963,
+    -455.1013440355559
    ],
    "Qubit, square-root POVM": [
-    -405.61415463955683,
-    -457.8994041438905
+    -404.0558991754975,
+    -455.66749798771724
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.1902157357127279,
-   "Markov switching": 1.191099963072831,
-   "Qubit, collapse + misreport": 1.1886595961389828,
-   "Qubit, square-root POVM": 1.1830093692109072
+   "Reset chain": 1.1831041362985,
+   "Markov switching": 1.1880044908405836,
+   "Qubit, collapse + misreport": 1.1812488897190496,
+   "Qubit, square-root POVM": 1.1777716319792337
   }
  },
  {
   "label": "without the 6-judgement group",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 1747.3382436754646,
-   "Markov switching": 1751.7833484667042,
-   "Qubit, collapse + misreport": 1740.8719348876214,
-   "Qubit, square-root POVM": 1745.2723375123558
+   "Reset chain": 1741.2411908797958,
+   "Markov switching": 1748.5815486543038,
+   "Qubit, collapse + misreport": 1733.588558716249,
+   "Qubit, square-root POVM": 1736.602229157173
   },
   "loglik": {
    "Reset chain": [
-    -395.4839404296958,
-    -468.18518140803644
+    -394.21681094493505,
+    -466.4037844949629
    ],
    "Markov switching": [
-    -396.8294198173377,
-    -471.0622544160144
+    -395.7132299091021,
+    -470.5775444180498
    ],
    "Qubit, collapse + misreport": [
-    -395.97637035633664,
-    -468.45959708747404
+    -394.28720249597137,
+    -466.50707686215316
    ],
    "Qubit, square-root POVM": [
-    -397.0180375715289,
-    -469.618131184649
+    -395.17754102388034,
+    -467.1235735547061
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.2631403294301904,
-   "Markov switching": 1.270177401509292,
-   "Qubit, collapse + misreport": 1.2621585551940089,
-   "Qubit, square-root POVM": 1.2634131759188851
+   "Reset chain": 1.2624786724818364,
+   "Markov switching": 1.269185218782045,
+   "Qubit, collapse + misreport": 1.2600596558996084,
+   "Qubit, square-root POVM": 1.2612021022618547
   }
  },
  {
   "label": "without the 12-judgement group",
   "outcome": "first switch",
   "aic": {
-   "Reset chain": 1709.0814510995388,
-   "Markov switching": 1712.3093743115974,
-   "Qubit, collapse + misreport": 1702.4752530971505,
-   "Qubit, square-root POVM": 1707.3126576384964
+   "Reset chain": 1702.6274085639516,
+   "Markov switching": 1710.1013131655816,
+   "Qubit, collapse + misreport": 1695.5791313857521,
+   "Qubit, square-root POVM": 1698.1759665886657
   },
   "loglik": {
    "Reset chain": [
-    -373.3162237707493,
-    -471.2245017790201
+    -371.99414723733156,
+    -469.3195570446443
    ],
    "Markov switching": [
-    -375.40144895356616,
-    -472.75323820223247
+    -374.6405514183039,
+    -472.4101051644869
    ],
    "Qubit, collapse + misreport": [
-    -373.95310564646473,
-    -471.28452090211056
+    -372.21582044838914,
+    -469.5737452444869
    ],
    "Qubit, square-root POVM": [
-    -374.9262984408754,
-    -472.73003037837276
+    -373.0603492588583,
+    -470.0276340354745
    ]
   },
   "left_out_loss": {
-   "Reset chain": 1.5688282953955286,
-   "Markov switching": 1.5540859517271846,
-   "Qubit, collapse + misreport": 1.5523672257453498,
-   "Qubit, square-root POVM": 1.5552420947859185
+   "Reset chain": 1.5964099341896858,
+   "Markov switching": 1.5493400087860012,
+   "Qubit, collapse + misreport": 1.5385552283073032,
+   "Qubit, square-root POVM": 1.5670607448139906
   }
  },
  {
   "label": "weights ratings, misreport on, everyone",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1268.1159392966129,
-   "Markov switching": 1275.9848916607375,
-   "Qubit, collapse + misreport": 1260.1948542182972,
-   "Qubit, square-root POVM": 1260.1081126798829
+   "Reset chain": 1268.123949200893,
+   "Markov switching": 1275.8622976799434,
+   "Qubit, collapse + misreport": 1260.1589750857884,
+   "Qubit, square-root POVM": 1260.099878107663
   },
   "loglik": {
    "Reset chain": [
-    -284.02522797209355,
-    -340.0327416762128
+    -284.0162651434619,
+    -340.0457094569847
    ],
    "Markov switching": [
-    -285.9500153422277,
-    -344.0424304881411
+    -285.9486555737152,
+    -343.9824932662564
    ],
    "Qubit, collapse + misreport": [
-    -284.06007142947715,
-    -340.0373556796714
+    -284.03734700884803,
+    -340.0421405340461
    ],
    "Qubit, square-root POVM": [
-    -284.02194591622106,
-    -340.0321104237204
+    -284.01382476789513,
+    -340.0361142859364
    ]
   }
  },
@@ -1251,27 +1251,27 @@
   "label": "weights ratings, misreport on, comprehension failures out",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1233.1072495399414,
-   "Markov switching": 1239.6585836809854,
-   "Qubit, collapse + misreport": 1225.1636647102616,
-   "Qubit, square-root POVM": 1225.0995040800046
+   "Reset chain": 1233.08241675224,
+   "Markov switching": 1239.5497538653804,
+   "Qubit, collapse + misreport": 1225.0991681080482,
+   "Qubit, square-root POVM": 1225.0703180053251
   },
   "loglik": {
    "Reset chain": [
-    -275.4062205715613,
-    -331.14740419840945
+    -275.39869602921175,
+    -331.14251234690835
    ],
    "Markov switching": [
-    -277.3956265923818,
-    -334.4336652481109
+    -277.394323382183,
+    -334.3805535505071
    ],
    "Qubit, collapse + misreport": [
-    -275.42392897585916,
-    -331.15790337927166
+    -275.40777611297256,
+    -331.1418079410515
    ],
    "Qubit, square-root POVM": [
-    -275.40052768846584,
-    -331.1492243515365
+    -275.3948251667434,
+    -331.14033383591925
    ]
   }
  },
@@ -1279,27 +1279,27 @@
   "label": "weights ratings, misreport off, everyone",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1267.2125369157925,
-   "Markov switching": 1271.848467959949,
-   "Qubit, collapse + misreport": 1294.7054303210589,
-   "Qubit, square-root POVM": 1294.7054303210589
+   "Reset chain": 1267.339349956503,
+   "Markov switching": 1271.8622976799197,
+   "Qubit, collapse + misreport": 1293.1035680297036,
+   "Qubit, square-root POVM": 1293.1035680297036
   },
   "loglik": {
    "Reset chain": [
-    -285.20895079862146,
-    -340.39731765927473
+    -285.2087203005576,
+    -340.46095467769385
    ],
    "Markov switching": [
-    -285.950015342225,
-    -343.97421863774946
+    -285.94865557371253,
+    -343.9824932662474
    ],
    "Qubit, collapse + misreport": [
-    -299.3987077982387,
-    -343.9540073622907
+    -298.9384178244201,
+    -343.61336619043163
    ],
    "Qubit, square-root POVM": [
-    -299.3987077982387,
-    -343.9540073622907
+    -298.9384178244201,
+    -343.61336619043163
    ]
   }
  },
@@ -1307,27 +1307,27 @@
   "label": "weights ratings, misreport off, comprehension failures out",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1232.4671855820243,
-   "Markov switching": 1235.5388001274443,
-   "Qubit, collapse + misreport": 1260.7301300390181,
-   "Qubit, square-root POVM": 1260.7301300390181
+   "Reset chain": 1232.5627905079527,
+   "Markov switching": 1235.5497538653358,
+   "Qubit, collapse + misreport": 1259.0684566238965,
+   "Qubit, square-root POVM": 1259.0684566238965
   },
   "loglik": {
    "Reset chain": [
-    -276.70080085765744,
-    -331.53279193335464
+    -276.7008082845165,
+    -331.58058696945994
    ],
    "Markov switching": [
-    -277.39562659237936,
-    -334.3737734713428
+    -277.3943233821685,
+    -334.3805535504993
    ],
    "Qubit, collapse + misreport": [
-    -290.9018572081264,
-    -335.4632078113827
+    -290.4571698239168,
+    -335.0770584880315
    ],
    "Qubit, square-root POVM": [
-    -290.9018572081264,
-    -335.4632078113827
+    -290.4571698239168,
+    -335.0770584880315
    ]
   }
  },
@@ -1447,27 +1447,27 @@
   "label": "weights fitted, misreport on, everyone",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1272.0859925899667,
-   "Markov switching": 1279.9159414847036,
-   "Qubit, collapse + misreport": 1264.1079714568957,
-   "Qubit, square-root POVM": 1264.084360212023
+   "Reset chain": 1272.0824299809503,
+   "Markov switching": 1279.7292611275116,
+   "Qubit, collapse + misreport": 1264.1098541672213,
+   "Qubit, square-root POVM": 1264.088163479305
   },
   "loglik": {
    "Reset chain": [
-    -284.0102623409028,
-    -340.0327339540805
+    -284.00863707389465,
+    -340.0325779165805
    ],
    "Markov switching": [
-    -285.9250697442237,
-    -344.0329009981281
+    -285.93000253073734,
+    -343.93462803301844
    ],
    "Qubit, collapse + misreport": [
-    -284.0231329197378,
-    -340.03085280871005
+    -284.0221053477164,
+    -340.0328217358943
    ],
    "Qubit, square-root POVM": [
-    -284.01255701320855,
-    -340.02962309280304
+    -284.0128487566046,
+    -340.03123298304786
    ]
   }
  },
@@ -1475,27 +1475,27 @@
   "label": "weights fitted, misreport on, comprehension failures out",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1237.0696705184155,
-   "Markov switching": 1243.593273535292,
-   "Qubit, collapse + misreport": 1229.0791079101116,
-   "Qubit, square-root POVM": 1229.0686663551708
+   "Reset chain": 1237.062736850472,
+   "Markov switching": 1243.4348756912013,
+   "Qubit, collapse + misreport": 1229.076756254049,
+   "Qubit, square-root POVM": 1229.0684737896052
   },
   "loglik": {
    "Reset chain": [
-    -275.3932038640993,
-    -331.14163139510845
+    -275.38962756705433,
+    -331.1417408581816
    ],
    "Markov switching": [
-    -277.3715305528576,
-    -334.42510621478834
+    -277.37628273283235,
+    -334.3411551127684
    ],
    "Qubit, collapse + misreport": [
-    -275.39871097204025,
-    -331.14084298301555
+    -275.39800069682184,
+    -331.1403774302027
    ],
    "Qubit, square-root POVM": [
-    -275.3940499786884,
-    -331.140283198897
+    -275.39428581614675,
+    -331.1399510786558
    ]
   }
  },
@@ -1503,27 +1503,27 @@
   "label": "weights fitted, misreport off, everyone",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1270.9099502448562,
-   "Markov switching": 1275.6753472210282,
-   "Qubit, collapse + misreport": 1270.0528112886577,
-   "Qubit, square-root POVM": 1270.0528112886577
+   "Reset chain": 1270.9850064431353,
+   "Markov switching": 1275.7292611274872,
+   "Qubit, collapse + misreport": 1276.6050183808884,
+   "Qubit, square-root POVM": 1276.6050183808884
   },
   "loglik": {
    "Reset chain": [
-    -285.2064986022626,
-    -340.2484765201655
+    -285.20686454700854,
+    -340.28563867455904
    ],
    "Markov switching": [
-    -285.92506974422105,
-    -343.91260386629307
+    -285.93000253073467,
+    -343.93462803300895
    ],
    "Qubit, collapse + misreport": [
-    -286.1203157243964,
-    -342.9060899199324
+    -289.61982005697666,
+    -342.6826891334675
    ],
    "Qubit, square-root POVM": [
-    -286.1203157243964,
-    -342.9060899199324
+    -289.61982005697666,
+    -342.6826891334675
    ]
   }
  },
@@ -1531,27 +1531,27 @@
   "label": "weights fitted, misreport off, comprehension failures out",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1236.2096547865463,
-   "Markov switching": 1239.3907008019517,
-   "Qubit, collapse + misreport": 1233.1112780967305,
-   "Qubit, square-root POVM": 1233.1112780967305
+   "Reset chain": 1236.287299885977,
+   "Markov switching": 1239.4348756911804,
+   "Qubit, collapse + misreport": 1241.5472104309415,
+   "Qubit, square-root POVM": 1241.5472104309415
   },
   "loglik": {
    "Reset chain": [
-    -276.6984376334599,
-    -331.4063897598132
+    -276.698955950411,
+    -331.44469399257747
    ],
    "Markov switching": [
-    -277.3715305528552,
-    -334.32381984812065
+    -277.37628273282996,
+    -334.34115511276025
    ],
    "Qubit, collapse + misreport": [
-    -277.5421686281845,
-    -333.01347042018074
+    -281.10364025241677,
+    -333.6699649630539
    ],
    "Qubit, square-root POVM": [
-    -277.5421686281845,
-    -333.01347042018074
+    -281.10364025241677,
+    -333.6699649630539
    ]
   }
  },
@@ -1559,27 +1559,27 @@
   "label": "no discount",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1270.9341384498657,
-   "Markov switching": 1271.93396835971,
-   "Qubit, collapse + misreport": 1298.8258360036589,
-   "Qubit, square-root POVM": 1284.0057343793733
+   "Reset chain": 1270.9397034942135,
+   "Markov switching": 1271.9339608708083,
+   "Qubit, collapse + misreport": 1299.522582781118,
+   "Qubit, square-root POVM": 1284.4927634197438
   },
   "loglik": {
    "Reset chain": [
-    -284.1438142441858,
-    -343.3232549807471
+    -284.1427791072623,
+    -343.32707263984446
    ],
    "Markov switching": [
-    -285.91535501929684,
-    -344.05162916055815
+    -285.91535590822707,
+    -344.051624527177
    ],
    "Qubit, collapse + misreport": [
-    -286.89175769673557,
-    -358.5211603050938
+    -286.97070236945723,
+    -358.79058902110177
    ],
    "Qubit, square-root POVM": [
-    -285.03986047580565,
-    -352.96300671388093
+    -285.08098440415307,
+    -353.1653973057188
    ]
   }
  },
@@ -1587,27 +1587,27 @@
   "label": "chains without returns",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1264.116719593573,
-   "Markov switching": 1271.8484679599726,
-   "Qubit, collapse + misreport": 1260.1948542182972,
-   "Qubit, square-root POVM": 1260.1081126798829
+   "Reset chain": 1264.1251576635157,
+   "Markov switching": 1271.8622976799434,
+   "Qubit, collapse + misreport": 1260.1589750857884,
+   "Qubit, square-root POVM": 1260.099878107663
   },
   "loglik": {
    "Reset chain": [
-    -284.025227975137,
-    -340.0331318216495
+    -284.0168693747246,
+    -340.04570945703324
    ],
    "Markov switching": [
-    -285.9500153422277,
-    -343.9742186377586
+    -285.94865557371526,
+    -343.9824932662565
    ],
    "Qubit, collapse + misreport": [
-    -284.06007142947715,
-    -340.0373556796714
+    -284.03734700884803,
+    -340.0421405340461
    ],
    "Qubit, square-root POVM": [
-    -284.02194591622106,
-    -340.0321104237204
+    -284.01382476789513,
+    -340.0361142859364
    ]
   }
  },
@@ -1615,27 +1615,27 @@
   "label": "discount not squared",
   "outcome": "survival",
   "aic": {
-   "Reset chain": 1268.1812154860065,
-   "Markov switching": 1275.9433341525855,
-   "Qubit, collapse + misreport": 1260.5834618604372,
-   "Qubit, square-root POVM": 1260.5653107048001
+   "Reset chain": 1268.231954977537,
+   "Markov switching": 1275.9432618908997,
+   "Qubit, collapse + misreport": 1261.0087816266328,
+   "Qubit, square-root POVM": 1260.8800424187416
   },
   "loglik": {
    "Reset chain": [
-    -284.02766665792655,
-    -340.0629410850767
+    -284.0056585564286,
+    -340.11031893233996
    ],
    "Markov switching": [
-    -285.919333001291,
-    -344.05233407500174
+    -285.91921674483604,
+    -344.05241420061384
    ],
    "Qubit, collapse + misreport": [
-    -284.03395122715995,
-    -340.2577797030586
+    -284.0173694025679,
+    -340.48702141074847
    ],
    "Qubit, square-root POVM": [
-    -284.0243047242453,
-    -340.25835062815474
+    -284.0141544830801,
+    -340.42586672629074
    ]
   }
  },
@@ -1643,27 +1643,27 @@
   "label": "weights ratings, misreport on, everyone",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1244.4548509608685,
-   "Markov switching": 1258.5575625036838,
-   "Qubit, collapse + misreport": 1236.72168575025,
-   "Qubit, square-root POVM": 1237.1172075890718
+   "Reset chain": 1244.5797024260437,
+   "Markov switching": 1258.5920422935433,
+   "Qubit, collapse + misreport": 1237.053714340349,
+   "Qubit, square-root POVM": 1237.1334943976653
   },
   "loglik": {
    "Reset chain": [
-    -280.1270793914186,
-    -332.10034608901566
+    -280.1352799638765,
+    -332.1545712491454
    ],
    "Markov switching": [
-    -282.93166679116706,
-    -338.34711446067485
+    -282.93166679116143,
+    -338.3643543556102
    ],
    "Qubit, collapse + misreport": [
-    -280.15357417427134,
-    -332.20726870085355
+    -280.15154750422465,
+    -332.3753096659499
    ],
    "Qubit, square-root POVM": [
-    -280.34691658865484,
-    -332.2116872058811
+    -280.3392345575136,
+    -332.2275126413191
    ]
   }
  },
@@ -1671,27 +1671,27 @@
   "label": "weights ratings, misreport on, comprehension failures out",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1209.3652716814563,
-   "Markov switching": 1221.7568736469361,
-   "Qubit, collapse + misreport": 1201.6028355110989,
-   "Qubit, square-root POVM": 1202.1211251847744
+   "Reset chain": 1209.4084060130017,
+   "Markov switching": 1221.739528558834,
+   "Qubit, collapse + misreport": 1201.8364308584974,
+   "Qubit, square-root POVM": 1202.1216955263849
   },
   "loglik": {
    "Reset chain": [
-    -271.52833286965557,
-    -323.15430297107264
+    -271.53170150429264,
+    -323.17250150220815
    ],
    "Markov switching": [
-    -274.2887008910406,
-    -328.5897359324274
+    -274.2887008910408,
+    -328.58106338837626
    ],
    "Qubit, collapse + misreport": [
-    -271.54876949813286,
-    -323.25264825741664
+    -271.54988537953915,
+    -323.3683300497095
    ],
    "Qubit, square-root POVM": [
-    -271.78710938019395,
-    -323.2734532121932
+    -271.77941033601417,
+    -323.2814374271783
    ]
   }
  },
@@ -1699,27 +1699,27 @@
   "label": "weights ratings, misreport off, everyone",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1240.718613167401,
-   "Markov switching": 1254.5575625036386,
-   "Qubit, collapse + misreport": 1239.8991760519561,
-   "Qubit, square-root POVM": 1239.8991760519561
+   "Reset chain": 1240.8626649297512,
+   "Markov switching": 1254.592042294244,
+   "Qubit, collapse + misreport": 1239.2638233071198,
+   "Qubit, square-root POVM": 1239.2638233071198
   },
   "loglik": {
    "Reset chain": [
-    -280.1691367824619,
-    -332.19016980123854
+    -280.19205076023206,
+    -332.2392817046436
    ],
    "Markov switching": [
-    -282.9316667911444,
-    -338.34711446067485
+    -282.9316667911446,
+    -338.3643543559774
    ],
    "Qubit, collapse + misreport": [
-    -283.57569027983834,
-    -332.3738977461397
+    -283.17298008322416,
+    -332.4589315703358
    ],
    "Qubit, square-root POVM": [
-    -283.57569027983834,
-    -332.3738977461397
+    -283.17298008322416,
+    -332.4589315703358
    ]
   }
  },
@@ -1727,27 +1727,27 @@
   "label": "weights ratings, misreport off, comprehension failures out",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1205.6537747110306,
-   "Markov switching": 1217.7202404112209,
-   "Qubit, collapse + misreport": 1205.2962925560232,
-   "Qubit, square-root POVM": 1205.2962925560232
+   "Reset chain": 1205.7820458180722,
+   "Markov switching": 1217.739528563783,
+   "Qubit, collapse + misreport": 1204.5188116163886,
+   "Qubit, square-root POVM": 1204.5188116163886
   },
   "loglik": {
    "Reset chain": [
-    -271.5792988768936,
-    -323.24758847862165
+    -271.61053753260865,
+    -323.2804853764275
    ],
    "Markov switching": [
     -274.28870089103583,
-    -328.57141931457465
+    -328.5810633908558
    ],
    "Qubit, collapse + misreport": [
-    -275.1150433636812,
-    -323.53310291433047
+    -274.7263880378082,
+    -323.53301777038604
    ],
    "Qubit, square-root POVM": [
-    -275.1150433636812,
-    -323.53310291433047
+    -274.7263880378082,
+    -323.53301777038604
    ]
   }
  },
@@ -1867,27 +1867,27 @@
   "label": "weights fitted, misreport on, everyone",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1248.4450918428097,
-   "Markov switching": 1262.538867482854,
-   "Qubit, collapse + misreport": 1240.5823605796968,
-   "Qubit, square-root POVM": 1241.0340335356568
+   "Reset chain": 1248.470384295649,
+   "Markov switching": 1262.5388847339873,
+   "Qubit, collapse + misreport": 1240.5433735389356,
+   "Qubit, square-root POVM": 1240.9830451582247
   },
   "loglik": {
    "Reset chain": [
-    -280.1246290435181,
-    -332.0979168778868
+    -280.13713765590546,
+    -332.098054491919
    ],
    "Markov switching": [
-    -282.93166679118207,
-    -338.3377669502449
+    -282.9316667911621,
+    -338.33777557583153
    ],
    "Qubit, collapse + misreport": [
-    -280.15164842314886,
-    -332.1395318666996
+    -280.15154378704176,
+    -332.1201429824261
    ],
    "Qubit, square-root POVM": [
-    -280.3328873046618,
-    -332.1841294631666
+    -280.3341921304324,
+    -332.15733044867994
    ]
   }
  },
@@ -1895,27 +1895,27 @@
   "label": "weights fitted, misreport on, comprehension failures out",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1213.3579856523497,
-   "Markov switching": 1225.7106214223113,
-   "Qubit, collapse + misreport": 1205.5267011376568,
-   "Qubit, square-root POVM": 1206.0614521177877
+   "Reset chain": 1213.3649703076803,
+   "Markov switching": 1225.710627778667,
+   "Qubit, collapse + misreport": 1205.487289941501,
+   "Qubit, square-root POVM": 1206.0196668681124
   },
   "loglik": {
    "Reset chain": [
-    -271.5282756263948,
-    -323.15071719978
+    -271.5319427958249,
+    -323.15054235801534
    ],
    "Markov switching": [
-    -274.28870089114696,
-    -328.5666098200087
+    -274.2887008933029,
+    -328.5666129960306
    ],
    "Qubit, collapse + misreport": [
-    -271.5484883192013,
-    -323.2148622496272
+    -271.546737059919,
+    -323.19690791083156
    ],
    "Qubit, square-root POVM": [
-    -271.77174533971686,
-    -323.25898071917703
+    -271.77338078679566,
+    -323.2364526472605
    ]
   }
  },
@@ -1923,27 +1923,27 @@
   "label": "weights fitted, misreport off, everyone",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1244.5016732422391,
-   "Markov switching": 1258.5389286200807,
-   "Qubit, collapse + misreport": 1239.6468405775881,
-   "Qubit, square-root POVM": 1239.6468405775881
+   "Reset chain": 1244.614215365992,
+   "Markov switching": 1258.5388850030322,
+   "Qubit, collapse + misreport": 1240.7105868581857,
+   "Qubit, square-root POVM": 1240.7105868581857
   },
   "loglik": {
    "Reset chain": [
-    -280.12432993497083,
-    -332.1265066861487
+    -280.17609633815954,
+    -332.13101134483657
    ],
    "Markov switching": [
-    -282.9316667911443,
-    -338.337797518896
+    -282.93166692565245,
+    -338.33777557586365
    ],
    "Qubit, collapse + misreport": [
-    -281.4512494830403,
-    -332.3721708057538
+    -281.945131389213,
+    -332.4101620398799
    ],
    "Qubit, square-root POVM": [
-    -281.4512494830403,
-    -332.3721708057538
+    -281.945131389213,
+    -332.4101620398799
    ]
   }
  },
@@ -1951,27 +1951,27 @@
   "label": "weights fitted, misreport off, comprehension failures out",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1209.4746783583723,
-   "Markov switching": 1221.7106200901458,
-   "Qubit, collapse + misreport": 1204.8728182709679,
-   "Qubit, square-root POVM": 1204.8728182709679
+   "Reset chain": 1209.5963569599835,
+   "Markov switching": 1221.7106274878295,
+   "Qubit, collapse + misreport": 1205.925219020362,
+   "Qubit, square-root POVM": 1205.925219020362
   },
   "loglik": {
    "Reset chain": [
-    -271.52819699782367,
-    -323.20914218136255
+    -271.5899781608208,
+    -323.208200319171
    ],
    "Markov switching": [
-    -274.2887008910358,
-    -328.5666091540371
+    -274.28870089103583,
+    -328.5666128528789
    ],
    "Qubit, collapse + misreport": [
-    -272.9331715398603,
-    -323.50323759562366
+    -273.4345239537497,
+    -323.52808555643134
    ],
    "Qubit, square-root POVM": [
-    -272.9331715398603,
-    -323.50323759562366
+    -273.4345239537497,
+    -323.52808555643134
    ]
   }
  },
@@ -1979,27 +1979,27 @@
   "label": "no discount",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1244.4225293344493,
+   "Reset chain": 1244.4184818239414,
    "Markov switching": 1254.7264104352016,
-   "Qubit, collapse + misreport": 1258.530519977256,
-   "Qubit, square-root POVM": 1239.6689350531997
+   "Qubit, collapse + misreport": 1259.14731308531,
+   "Qubit, square-root POVM": 1239.662308133079
   },
   "loglik": {
    "Reset chain": [
-    -280.16321877503725,
-    -334.0480458921875
+    -280.16301888168056,
+    -334.0462220302901
    ],
    "Markov switching": [
-    -282.93166679114427,
-    -338.4315384264566
+    -282.9316667911442,
+    -338.43153842645665
    ],
    "Qubit, collapse + misreport": [
-    -287.43110187661347,
-    -337.8341581120146
+    -287.71489910030994,
+    -337.8587574423451
    ],
    "Qubit, square-root POVM": [
-    -280.3370514013021,
-    -335.4974161252977
+    -280.3300147009077,
+    -335.5011393656318
    ]
   }
  },
@@ -2007,27 +2007,27 @@
   "label": "chains without returns",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1240.5029138604323,
-   "Markov switching": 1254.7264819144525,
-   "Qubit, collapse + misreport": 1236.72168575025,
-   "Qubit, square-root POVM": 1237.1172075890718
+   "Reset chain": 1240.6062983392462,
+   "Markov switching": 1254.726480094237,
+   "Qubit, collapse + misreport": 1237.053714340349,
+   "Qubit, square-root POVM": 1237.1334943976653
   },
   "loglik": {
    "Reset chain": [
-    -280.15111084116074,
-    -332.1003460890554
+    -280.1485779202448,
+    -332.15457124937825
    ],
    "Markov switching": [
-    -282.93169961309326,
-    -338.43154134413294
+    -282.93169836302286,
+    -338.43154168409575
    ],
    "Qubit, collapse + misreport": [
-    -280.15357417427134,
-    -332.20726870085355
+    -280.15154750422465,
+    -332.3753096659499
    ],
    "Qubit, square-root POVM": [
-    -280.34691658865484,
-    -332.2116872058811
+    -280.3392345575136,
+    -332.2275126413191
    ]
   }
  },
@@ -2035,27 +2035,27 @@
   "label": "discount not squared",
   "outcome": "last answer",
   "aic": {
-   "Reset chain": 1244.5358409341825,
-   "Markov switching": 1258.7264104524088,
-   "Qubit, collapse + misreport": 1237.5893866670378,
-   "Qubit, square-root POVM": 1237.3402878557763
+   "Reset chain": 1244.526215175477,
+   "Markov switching": 1258.7264105204704,
+   "Qubit, collapse + misreport": 1238.557585512244,
+   "Qubit, square-root POVM": 1237.6264696069798
   },
   "loglik": {
    "Reset chain": [
-    -280.1631830379593,
-    -332.104737429132
+    -280.1629850462744,
+    -332.10012254146415
    ],
    "Markov switching": [
-    -282.931666799737,
-    -338.4315384264674
+    -282.9316668337732,
+    -338.43153842646205
    ],
    "Qubit, collapse + misreport": [
-    -280.1627407278938,
-    -332.63195260562514
+    -280.1644888831713,
+    -333.1143038729507
    ],
    "Qubit, square-root POVM": [
-    -280.3379840398695,
-    -332.3321598880187
+    -280.3308893106944,
+    -332.4823454927955
    ]
   }
  }

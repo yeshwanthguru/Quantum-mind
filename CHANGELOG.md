@@ -9,20 +9,22 @@
   random feasible plans. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations or fewer.
 - `quantum_mind.families.dynamics.zeno_reanalysis` and `benchmarks/zeno_reanalysis_benchmark.py`: the model of Yearsley & Pothos (2016), as far as open sources state
   it, next to classical chains with the same options (misreport, discount, differences between people). On whole answer sequences the chains
-  lead (by 43 AIC points over the better qubit, like for like). **On survival and up to the first "guilty" answer they do not:** the original model ties with a
+  lead (by 43 AIC points over the better qubit, like for like, and in all 20 robustness cells). **On survival and up to the first "guilty" answer they do not:** the original model ties with a
   classical chain of equal size. Whether a projective-strength slowing is rejected depends on the outcome and on allowing misreports, so the
-  earlier statement in the 3.2.0 notes and manuscript was too general. The full text of the original article has not been checked yet.
+  earlier statement in the 3.2.0 notes and manuscript was too general. The formulas follow the accepted manuscript, whose Bayes factors are reproduced from
+  the published parameters. Its eq. 3 leaves out an interference term of order sqrt(eps), so what was tested is close to a classical hidden Markov chain.
 - `quantum_mind.applications.ask_planning`: when to ask and when to act, planned exactly with any model of repeated judgements, and the cost of
-  planning with the wrong one; `benchmarks/wrong_human_model_benchmark.py` with its protocol. With models fitted to 940 real people, planning with the qubit when
-  people follow the reset chain, or the reverse, loses 0.003 to 0.005 of a worst error (simulated people). On 775 held-out real people the qubit's
-  decisions cost 0.0046 more than the chain's (95% interval -0.0003 to 0.0097), equivalent within the threshold of 0.02 fixed in advance, although it
-  predicts the next answer worse. No robot was present and the costs are ours.
+  planning with the wrong one; `benchmarks/wrong_human_model_benchmark.py` with its protocol. With models fitted to 940 real people, planning with the
+  qubit when people follow the reset chain, or the reverse, loses 0.003 to 0.004 of a worst error (simulated people). On 775 held-out real people the
+  qubit's decisions cost 0.0043 more than the chain's (95% interval -0.0005 to 0.0093), equivalent within the threshold of 0.02 fixed in advance.
+  No robot was present and the costs are ours.
 
 ### Fixed
 
 - **`EVIDENCE_STRENGTH` had the evidence of Yearsley & Pothos (2016) in the wrong order.** The columns of their spreadsheet are alphabetical, not in
   reading order. It now holds block means in reading order, which agree with the published Table S1; the ratings by column are in `EVIDENCE_RATING`.
-  The stored results of the three analyses that use these weights are being recomputed; until then they reflect the old order.
+  The three analyses that use these weights were run again: the rankings on whole sequences are unchanged, the lead of the chains is smaller
+  (43 instead of 57 AIC points), and a projective strength of slowing is rejected less clearly in experiment 2 (p = 0.018 instead of 0.001).
 
 ## 3.2.0 (2026-12-28)
 
@@ -96,7 +98,7 @@ matrices in `Circuit`, cycles in `BayesNet`, invalid environment actions, and co
 - Path-level models of repeated judgements (`quantum_mind.families.dynamics.paths`): the likelihood of a person's whole answer
   sequence on any question schedule, for a weak-measurement qubit and six rivals, with a model-free test of whether answering
   changes people. On the real data of Yearsley & Pothos (2016) two classical chains of answers fit better than the qubit
-  in both experiments (AIC lead 31 and 27 at equal size); person-level prediction tests are not significant after correction.
+  in both experiments (AIC lead 25 and 18 at equal size); person-level prediction tests are not significant after correction.
 - Study designs that tell such models apart (`quantum_mind.study.discrimination`), with a bound on what any other design could
   reach. Simulated: last answers alone cannot separate the best classical and quantum-like models at any feasible sample; whole
   sequences need about 75-135 people and the optimised schedule about 40-65.
