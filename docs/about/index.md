@@ -26,10 +26,11 @@ See [LICENSE](https://github.com/yeshwanthguru/Quantum-mind/blob/main/LICENSE) a
 
 ## Data
 
-{mod}`quantum_mind.data` contains the only human data in the package, all published aggregate data: the
-Clinton-Gore order effect (Moore, 2002), the Prisoner's Dilemma disjunction effect (Shafir and
-Tversky, 1992), the two-stage gamble (Tversky and Shafir, 1992) and the Linda problem (Tversky and
-Kahneman, 1983). Every other data set in the examples is simulated and labelled as such.
+{mod}`quantum_mind.data` contains the only human data in the package: the Clinton–Gore order effect (Moore, 2002; a published
+aggregate), and two published open data sets with one anonymous row per person, the repeated guilt judgements of 940 people
+(Yearsley & Pothos, 2016; CC0) and the question-order answers of 96 people with age band and gender (Gotawat & Bhansali, 2026;
+CC BY 4.0). Loaders for larger public data sets download them from their source on first use. Every other data set in the examples
+is simulated and labelled as such.
 
 ```{toctree}
 :maxdepth: 1

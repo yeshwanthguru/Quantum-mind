@@ -44,6 +44,9 @@ class MotorHardware(Protocol):
 
         After ``stop`` the driver must ignore commands until its optional ``enable()`` is called; the runtime calls it when
         motion is allowed again. A driver may set ``realtime = True`` to have the runtime keep wall-clock time.
+
+        A driver that counts its stops in ``stop_count`` and accepts ``enable(since=count)`` lets the runtime notice a ``stop``
+        that came from somewhere else (another thread, a signal handler) and latch, instead of enabling the motor again.
         """
 
 
@@ -58,6 +61,10 @@ class SimulatedHardware:
         self.stopped, self.drop_at, self._u = False, drop_telemetry_at, 0.0
         self.stop_calls = 0
 
+    @property
+    def stop_count(self):
+        return self.stop_calls
+
     def read(self):
         return dict(self._last)
 
@@ -71,8 +78,11 @@ class SimulatedHardware:
         self.stopped = True
         self.stop_calls += 1
 
-    def enable(self):
+    def enable(self, since=None):
+        if since is not None and since != self.stop_calls:
+            return False
         self.stopped = False
+        return True
 
     @property
     def position(self):
@@ -84,6 +94,12 @@ class SafetyLimits:
     u_max: float = 0.8                 # fraction of full command allowed
     slew: float = 0.25                 # largest change of command per control step
     soft_limit: float = 0.95           # workspace position beyond which outward commands are refused
+
+    def __post_init__(self):
+        if not 0 <= self.u_max <= 1:
+            raise ValueError('u_max must be between 0 and 1')
+        if not self.slew > 0 or not self.soft_limit > 0:               # also refuses NaN, which would switch the guard off
+            raise ValueError('slew and soft_limit must be positive numbers')
 
 
 class SafetyLayer:
@@ -106,6 +122,8 @@ class SafetyLayer:
 
     def __init__(self, limits=None, estop=None, watchdog=None, clock=time.monotonic):
         self.lim, self.u_prev, self.latched, self.log = limits or SafetyLimits(), 0.0, False, []
+        if watchdog is not None and not 0 < watchdog < math.inf:
+            raise ValueError('watchdog must be a positive number of seconds, or None')
         self.estop, self.watchdog, self.clock = estop, watchdog, clock
         self.last_kick = None
 
@@ -121,7 +139,7 @@ class SafetyLayer:
             elif self.watchdog is not None:
                 if self.last_kick is None:
                     self.kick()
-                elif self.clock() - self.last_kick > self.watchdog:
+                elif not self.clock() - self.last_kick <= self.watchdog:
                     self.latch('watchdog: no telemetry for %.3f s' % (self.clock() - self.last_kick))
         return self.latched
 
@@ -136,7 +154,11 @@ class SafetyLayer:
             return 0.0
         u = float(np.clip(u, -self.lim.u_max, self.lim.u_max))
         u = float(np.clip(u, self.u_prev - self.lim.slew, self.u_prev + self.lim.slew))
-        if any((p > self.lim.soft_limit and u > 0) or (p < -self.lim.soft_limit and u < 0) for p in known):
+        if not math.isfinite(u):                                       # a limit was set to NaN after construction
+            self.latch('safety limits are not finite numbers')
+            self.u_prev = 0.0
+            return 0.0
+        if any((not p <= self.lim.soft_limit and u > 0) or (not p >= -self.lim.soft_limit and u < 0) for p in known):
             self.log.append('soft limit')
             u = 0.0
         self.u_prev = u
@@ -179,6 +201,8 @@ class ControlRuntime:
     """
 
     def __init__(self, hardware, act, brain=None, safety=None, heal=True, dt=0.05, realtime=None):
+        if not 0 < dt < math.inf:
+            raise ValueError('dt must be a positive number of seconds')
         self.hw, self.act, self.dt = hardware, act, dt
         self.realtime = bool(getattr(hardware, 'realtime', False)) if realtime is None else bool(realtime)
         if isinstance(brain, LocalLLMBrain):
@@ -187,7 +211,28 @@ class ControlRuntime:
         self.safety = safety or SafetyLayer(watchdog=0.5 if self.realtime else None)
         self.target, self.th, self.om, self.u, self.started = 0.0, 0.0, 0.0, 0.0, False
         self.raw: float | None = None                                  # last encoder reading, before any estimation
-        self._t_prev, self._t0, self._halted = -math.inf, time.monotonic(), False
+        self._t_prev, self._t0, self._halted = -math.inf, time.monotonic(), True
+        self._stops: int | None = None                                 # stops of the driver that this runtime knows about
+
+    @property
+    def mode(self):
+        """Mode of the supervisor, or SAFE_STOP while the safety layer is latched."""
+        return Mode.SAFE_STOP if self.safety.latched else self.sup.mode
+
+    def _note_stops(self):
+        self._stops = getattr(self.hw, 'stop_count', None)
+
+    def _stopped_elsewhere(self):
+        return self._stops is not None and self.hw.stop_count != self._stops
+
+    def _enable(self):
+        enable = getattr(self.hw, 'enable', None)
+        if enable is None:
+            return True
+        if self._stops is None:
+            enable()
+            return True
+        return enable(since=self._stops) is not False
 
     def start(self):
         m = self.hw.read()
@@ -211,6 +256,7 @@ class ControlRuntime:
             self.safety.latch(reason)
         self._halted, self.u = True, 0.0
         self.hw.stop()
+        self._note_stops()
 
     def step(self, target=None):
         if target is not None:
@@ -219,9 +265,13 @@ class ControlRuntime:
                 raise ValueError('target must be a finite number')
             self.target = target
         try:
+            if self._stops is None:
+                self._note_stops()
             if not self.started:
                 self.start()
             u = 0.0
+            if self._stopped_elsewhere() and not self.safety.latched:
+                self._halt('the motor was stopped from outside the runtime')
             if not self.safety.check():                                # emergency stop and watchdog
                 u = self.sup.limit(self.agent.control(float(self.act(self.target, self.th, self.om))))
                 u = self.safety.filter(u, self.th, self.raw)
@@ -232,15 +282,16 @@ class ControlRuntime:
                 self._halt()                                           # keep torque off while latched (stop is idempotent)
             else:
                 if self._halted:                                       # a person released the latch, or a new run begins
-                    enable = getattr(self.hw, 'enable', None)
-                    if enable is not None:
-                        enable()
-                    self._halted = False
-                self.hw.write(u)
+                    self._halted = not self._enable()
+                if self._halted:
+                    self._halt('the motor was stopped from outside the runtime')
+                    u = 0.0
+                else:
+                    self.hw.write(u)
             m = self.hw.read()
             if not self._finite(m):
                 self._halt('reading is not a finite number')
-                return self.sup.mode
+                return self.mode
             fresh = m['t'] > self._t_prev
             self._t_prev = m['t']
             if fresh:
@@ -261,7 +312,7 @@ class ControlRuntime:
             except Exception as e:                                     # keep the original exception
                 self.safety.log.append('stop failed: %r' % e)
             raise
-        return self.sup.mode
+        return self.mode
 
     def run(self, steps, schedule=None, hold=False):
         """Run ``steps`` periods; ``schedule`` maps a step index to a new target.
@@ -269,11 +320,15 @@ class ControlRuntime:
         The motor is stopped when the run ends, for whatever reason. With ``hold=True`` a run that ends normally leaves the last
         command active: only for a caller that goes straight on with :meth:`step`, because nothing polls the emergency stop
         in between.
+
+        Returns :attr:`mode`: ``SAFE_STOP`` if the safety layer latched. A stop of the motor from outside during the run also
+        latches it, so that only ``safety.release()`` allows motion again.
         """
         schedule = schedule or {}
         done = False
         if not self.safety.latched:
             self.safety.kick()                                         # the time since the last run was not a loss of telemetry
+            self._note_stops()                                         # stops before this run do not count against it
         due = time.monotonic()
         try:
             for k in range(steps):
@@ -289,4 +344,4 @@ class ControlRuntime:
         finally:
             if not (done and hold):
                 self._halt()
-        return self.sup.mode
+        return self.mode

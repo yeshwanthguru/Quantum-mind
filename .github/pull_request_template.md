@@ -14,5 +14,5 @@
 - [ ] `pytest -q` passes
 - [ ] `ruff check src tests examples` passes
 - [ ] New models have a baseline (classical model, exact answer or classical heuristic) and a README entry
-- [ ] Simulated data are labelled as simulated; human data are published aggregates with a citation
+- [ ] Simulated data are labelled as simulated; human data are published, anonymous and openly licensed, with a citation
 - [ ] Circuits are tested against their analytic model or simulator

@@ -101,7 +101,7 @@ classical rivals.
 
 ### 3. Do a tutorial
 
-The tutorials are Markdown files in [`tutorials/`](tutorials/) that read on GitHub and run as notebooks. Pick one of three ways:
+The tutorials are Markdown files in [`tutorials/`](https://github.com/yeshwanthguru/Quantum-mind/tree/main/tutorials/) that read on GitHub and run as notebooks. Pick one of three ways:
 
 ```bash
 # (a) read them on GitHub, or on the website where every number and figure is real output:
@@ -125,14 +125,14 @@ A good path, from the basics to the newest parts (each takes from seconds to abo
 
 | Step | Tutorial | You learn |
 |---|---|---|
-| 1 | [`01_introduction`](tutorials/01_introduction.md) | beliefs as vectors, questions as projectors, why order matters |
-| 2 | [`02_question_order`](tutorials/02_question_order.md) | fit the Clinton-Gore poll, run the QQ test, compare against classical rivals |
-| 3 | [`04_ask_or_act`](tutorials/04_ask_or_act.md) | decide when a robot should ask a person instead of guessing |
-| 4 | [`10_context_belief_filter`](tutorials/10_context_belief_filter.md) | COBRA, a belief whose update depends on context |
-| 5 | [`17_quantum_cognition_core`](tutorials/17_quantum_cognition_core.md) | the trainable core (needs `[cognition]`), when it helps and when it does not |
-| 6 | [`18_qr_vla_motor_agent`](tutorials/18_qr_vla_motor_agent.md) | a one-motor VLA that asks, a self-healing agent, a supervisor and a safety layer |
-| 7 | [`19_robot_language_model`](tutorials/19_robot_language_model.md) | a small language model trained from scratch that reads corrections, and a local LLM kept on a short leash (needs `[cognition]`) |
-| 8 | [`15`](tutorials/15_quantum_computing_for_robots.md), [`16`](tutorials/16_quantum_sensing.md) | the other two threads: robot problems on QAOA and a quantum accelerometer |
+| 1 | [`01_introduction`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/01_introduction.md) | beliefs as vectors, questions as projectors, why order matters |
+| 2 | [`02_question_order`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/02_question_order.md) | fit the Clinton-Gore poll, run the QQ test, compare against classical rivals |
+| 3 | [`04_ask_or_act`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/04_ask_or_act.md) | decide when a robot should ask a person instead of guessing |
+| 4 | [`10_context_belief_filter`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/10_context_belief_filter.md) | COBRA, a belief whose update depends on context |
+| 5 | [`17_quantum_cognition_core`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/17_quantum_cognition_core.md) | the trainable core (needs `[cognition]`), when it helps and when it does not |
+| 6 | [`18_qr_vla_motor_agent`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/18_qr_vla_motor_agent.md) | a one-motor VLA that asks, a self-healing agent, a supervisor and a safety layer |
+| 7 | [`19_robot_language_model`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/19_robot_language_model.md) | a small language model trained from scratch that reads corrections, and a local LLM kept on a short leash (needs `[cognition]`) |
+| 8 | [`15`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/15_quantum_computing_for_robots.md), [`16`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/16_quantum_sensing.md) | the other two threads: robot problems on QAOA and a quantum accelerometer |
 
 ### 4. Run an example script
 
@@ -148,7 +148,7 @@ TinyVLA, act           0.660     0.00         0.015
 TinyVLA, ask gate      0.965     0.33         0.897
 ```
 
-The other scripts are in [`examples/`](examples/): COBRA (17), robot problems on QAOA (18), a quantum accelerometer (19), and more.
+The other scripts are in [`examples/`](https://github.com/yeshwanthguru/Quantum-mind/tree/main/examples/): COBRA (17), robot problems on QAOA (18), a quantum accelerometer (19), and more.
 
 ### 5. Fit the quantum-cognition core to your own data
 
@@ -169,7 +169,7 @@ for model in (BayesCore(3, 3, 2, steps=150, restarts=1), QuantumCognitionCore(3,
 ```
 
 Chance for 3 hypotheses is 1.099. On real data the question is whether the quantum core beats `BayesCore` and the classical context models on held-out
-log-loss; if its rotations stay near zero (`model.rotation_size`) the data show no quantum-like order effect. [Tutorial 17](tutorials/17_quantum_cognition_core.md) walks through it.
+log-loss; if its rotations stay near zero (`model.rotation_size`) the data show no quantum-like order effect. [Tutorial 17](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/17_quantum_cognition_core.md) walks through it.
 
 ---
 
@@ -417,7 +417,7 @@ In simulation (five generators with a known best-possible log-loss, 5 seeds, pai
 it recovers most of the context effect with 37 parameters, stays near Bayes when there is nothing to find, and clearly beats the 237-parameter GRU (gap 0.013
 against 0.064) when the context is non-commuting, but a classical model that matches the data exactly always beats it, and a GRU beats it on a random recurrent
 network. The non-commuting generator is built from the core's own form, so that win shows capacity, not that people are quantum. See
-[`src/quantum_mind/cognition/README.md`](src/quantum_mind/cognition/README.md) for the table and the reading.
+[`src/quantum_mind/cognition/README.md`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/src/quantum_mind/cognition/README.md) for the table and the reading.
 
 ## Chat with a local LLM (type a question, press Enter)
 
@@ -429,7 +429,7 @@ clusters of GPUs. What it gives you is the chat program for **a model you run on
 ollama pull llama3.2
 
 # 2. Chat in the terminal: type a question, press Enter, the answer streams in
-pip install -e .                          # or: pip install quantum-mind (once a release with the chat is on PyPI)
+pip install quantum-mind                  # or, in a clone of the repository: pip install -e .
 quantum-mind-chat                         # the same as: python -m quantum_mind.chat
 quantum-mind-chat --model qwen2.5 --check # another model; --check asks each question 3 times and says when the answers disagree
 quantum-mind-chat --web                   # the same chat in a browser tab at http://127.0.0.1:8765, this machine only
@@ -452,7 +452,7 @@ that lets a local general LLM (for example through Ollama) widen what the robot 
 conversation. With the same size and head, a bag of words fails on corrections ("go to the red one, no, the blue one": 0.51 against 0.99, and 0.50 against 1.00 as the
 success of the one-motor VLA), and the bridge turns an LLM that contradicts the small model, invents words or rambles into a question to the person. The sentences are
 generated by a small grammar, the held-out combinations did not separate the models, the language-modelling loss did not improve grounding, and the local LLM is only
-scripted in the tests. See [`src/quantum_mind/cognition/README.md`](src/quantum_mind/cognition/README.md) and [tutorial 19](tutorials/19_robot_language_model.md).
+scripted in the tests. See [`src/quantum_mind/cognition/README.md`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/src/quantum_mind/cognition/README.md) and [tutorial 19](https://github.com/yeshwanthguru/Quantum-mind/blob/main/tutorials/19_robot_language_model.md).
 
 <a id="cobra"></a>
 
@@ -474,9 +474,13 @@ with full dephasing it is a classical *incoherent* context filter (the tests che
 import numpy as np
 from quantum_mind.belief import COBRA, GaussianBayesFilter, min_cost_action
 
-model = COBRA(n_hyp=3, n_features=3).fit(frames, intent)      # frames (N, T, 3), intent in {0, 1, 2}
+rng = np.random.default_rng(0)                                 # simulated data: put your own recordings here
+intent = rng.integers(0, 3, 200)                               # what the person wanted, in {0, 1, 2}
+frames = rng.normal(size=(200, 5, 3)) + np.eye(3)[intent][:, None, :]     # sensor features, shape (N, T, 3)
+
+model = COBRA(n_hyp=3, n_features=3).fit(frames, intent)
 belief = model.start()                                         # online, one frame at a time
-for frame in sensor_stream:
+for frame in frames[0]:
     p = belief.update(frame)                                   # P(handover, retrieve, withdraw)
 
 cost = np.array([[0, 6, 10], [1.5, 0, 0], [0.8, 0.8, 0.8]])    # hand over, wait, ask
@@ -530,7 +534,7 @@ shuffled-context control it is clearly worse than the last-turn model (1.370 aga
 
 The complete reference is generated from the docstrings, so it cannot drift from the code:
 
-* **[`docs/API.md`](docs/API.md)**: every public class, function and method of every subpackage, with signatures (renders on GitHub; regenerate with `python docs/make_api.py`).
+* **[`docs/API.md`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/docs/API.md)**: every public class, function and method of every subpackage, with signatures (renders on GitHub; regenerate with `python docs/make_api.py`).
 * **[Website API reference](https://yeshwanthguru.github.io/Quantum-mind/docs/api/index.html)**: one page per module with the full NumPy-style docstrings (parameters, returns, examples).
 * In Python: `help(quantum_mind.embodied.MotorAgent)`, or `python -m pydoc quantum_mind.sensing`.
 
@@ -546,7 +550,7 @@ The complete reference is generated from the docstrings, so it cannot drift from
 | `quantum_mind.embodied` | QR-VLA: the one-motor VLA, the motor agent, the supervisor and the runtime | `TinyVLA`, `QuantumRobotVLA`, `MotorAgent`, `Supervisor`, `ControlRuntime` |
 | `quantum_mind.chat` | a chat program for a local LLM (terminal and browser), session memory, a self-consistency check | `ChatSession`, `OllamaBackend`, `ConsistencyCheck`, `main` |
 | `quantum_mind.evaluation` | metrics, paired statistics, run manifests | `paired_bootstrap_difference`, `paired_permutation_test` |
-| `quantum_mind.envs`, `quantum_mind.quantum`, `quantum_mind.circuits`, `quantum_mind.viz`, `quantum_mind.data` | simulated people, the state-vector simulator, circuits, the Bloch-sphere viewer, published data | see [`docs/API.md`](docs/API.md) |
+| `quantum_mind.envs`, `quantum_mind.quantum`, `quantum_mind.circuits`, `quantum_mind.viz`, `quantum_mind.data` | simulated people, the state-vector simulator, circuits, the Bloch-sphere viewer, published data | see [`docs/API.md`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/docs/API.md) |
 
 <a id="quick-start"></a>
 
@@ -624,13 +628,13 @@ uncertainty to robot questioning, trust and ask-or-act decisions.
   (`benchmarks/hri_decision_benchmark.py`) and the COBRA benchmark above.
 * **Every new idea gets** a classical baseline, an ablation that isolates it, a control task where it should not
   help, and a paired test. Where the classical method wins the documentation says so.
-* **What is not validated.** All robotics results use simulated people or the published Clinton-Gore poll aggregate. No study
-  with real people and a robot has been run; [`docs/help/validation.md`](docs/help/validation.md) lists the gaps
+* **What is not validated.** All robotics results use simulated people or published survey and laboratory data. No study
+  with real people and a robot has been run; [`docs/help/validation.md`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/docs/help/validation.md) lists the gaps
   and gives a pilot-study protocol. In several comparisons the simulated people follow the model the robot uses,
   which favours the order-aware method by construction; the tutorials say where.
 
-For the workflow see [`docs/research_validation.md`](docs/research_validation.md) and
-[`docs/research_claims.md`](docs/research_claims.md).
+For the workflow see [`docs/research_validation.md`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/docs/research_validation.md) and
+[`docs/research_claims.md`](https://github.com/yeshwanthguru/Quantum-mind/blob/main/docs/research_claims.md).
 
 ## Model catalogue
 
@@ -665,7 +669,7 @@ src/quantum_mind/
 ├── problems/       the QUBO container used by trust-aware allocation
 ├── viz/            Bloch vectors, trajectories, tomography · Matplotlib and Plotly viewers · LiveBloch
 ├── evaluation/     metrics, paired statistics, manifests, provenance
-└── data/           published aggregate data sets
+└── data/           published human data (one aggregate, two open data sets) and download loaders
 benchmarks/         COBRA context-intent · robot quantum computing · quantum sensing · HRI decision
 examples/           21 scripts        tutorials/   19 tutorials + a packaged hand-over use case
 docs/               Sphinx documentation, atlas, mathematics        notebooks/   2 Jupyter notebooks
@@ -701,13 +705,13 @@ own tests and a `requirements.txt`; tutorial 14 walks through it. Results are fo
 
 **Not yet tried outside simulation:** nothing here has run on a real robot, real motor, real quantum sensor or real quantum computer. The local-LLM
 pieces (`quantum-mind-chat`, the supervisor's LLM brain, the language bridge) have been tested only with scripted replies and a fake Ollama server, never
-with a real model. The one-motor dev-kit runtime talks to a three-method `MotorHardware` interface that only has a simulated implementation.
+with a real model. The one-motor dev-kit runtime talks to a three-method `MotorHardware` interface; its Dynamixel servo driver has been tested only against a simulated servo.
 
 | Area | What exists | What does not (yet) |
 |---|---|---|
 | Quantum computing for robots | three robot problems, classical baselines, a Qiskit QAOA adapter, a solver comparison and a benchmark | runs on quantum hardware; problems too large to enumerate |
 | Quantum sensing for robots | quantum limits, accelerometer models, a multi-rate Kalman filter and a sensor-suite study | measured sensor data; any hardware |
-| Quantum-like models | 4 families with classical baselines, fitting, BIC/AIC, recovery studies, per-person fitting and comparison, partial pooling; published aggregate data | full hierarchical Bayesian inference (only MAP partial pooling) |
+| Quantum-like models | 4 families with classical baselines, fitting, BIC/AIC, recovery studies, per-person fitting and comparison, partial pooling; published human data | full hierarchical Bayesian inference (only MAP partial pooling) |
 | COBRA belief filter | context-rotated density-matrix filter, online mode, Bayes and incoherent limits, benchmark with ablations and paired tests, figures | real-person data; a gain from coherence itself (the incoherent ablation does as well) |
 | Robotics | simulated populations for three question domains, questioning designs, trust protocol, intent resolution, `HumanModelEnsemble`, `ask_or_act`, risk-aware decisions, calibration and conformal sets, orchestration gates, question planner, trust-aware hand-over and allocation, fusion, environments, `HumanModelService`, a ROS 2 node | a run of the ROS 2 node inside a ROS 2 installation (its callbacks are tested with stand-in modules); data from human-robot studies |
 | Simulator, circuits, viewer | exact simulator with adjoint gradients and Qiskit export, circuits of the families, trajectories, animations, interactive HTML, live widget, tomography, concurrence, Q-sphere | runs on hardware |
@@ -746,8 +750,11 @@ python3 docs/make_cobra_figures.py                # redraw the COBRA figures
 
 ## Data
 
-`quantum_mind.data` contains the only human data in the package, a published aggregate: the Clinton–Gore order
-effect (Moore, 2002). Every other data set in the examples is simulated and labelled as such.
+`quantum_mind.data` contains the only human data in the package: the Clinton–Gore order effect (Moore, 2002; a published
+aggregate), and two published open data sets with one anonymous row per person, the repeated guilt judgements of 940 people
+(Yearsley & Pothos, 2016; CC0) and the question-order answers of 96 people with age band and gender (Gotawat & Bhansali, 2026;
+CC BY 4.0). Loaders for larger public data sets download them from their source on first use. Every other data set in the examples
+is simulated and labelled as such.
 
 ## Citing and licence
 

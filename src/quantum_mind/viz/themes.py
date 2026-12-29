@@ -1,5 +1,7 @@
 """Colour themes shared by the Matplotlib and Plotly Bloch spheres."""
 
+from .._optional import require
+
 #: Built-in colour themes: background, sphere, wire-frame, axis and text colours, and a palette for vectors.
 THEMES = {
     'dark': dict(bg='#0d1117', sphere='#58a6ff', sphere_alpha=0.07, wire='#30363d', axis='#8b949e',
@@ -43,6 +45,7 @@ def use_mpl_style(name='dark'):
     dict
         The theme that was applied.
     """
+    require('matplotlib')
     import matplotlib as mpl
     from cycler import cycler
     t = theme(name)

@@ -10,6 +10,7 @@ Everything stays on your machine: the Ollama backend refuses a host that is not 
 library ships no model. Install one yourself (for example ``ollama pull llama3.2``), or give ``LlamaCppBackend`` a GGUF file."""
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.parse
@@ -41,12 +42,22 @@ def _check_local(host, allow_remote):
                         '(--allow-remote) if you really want to send them to another host.' % host)
 
 
+def open_url(request, timeout):
+    """``urlopen``, but a request to this computer never goes through the HTTP proxy of the environment."""
+    url = request if isinstance(request, str) else request.full_url
+    if (urllib.parse.urlparse(url).hostname or '') in LOCAL_HOSTS:
+        return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=timeout)
+    return urllib.request.urlopen(request, timeout=timeout)                                       # noqa: S310 - http(s) only
+
+
 def list_ollama_models(host='http://localhost:11434', timeout=5.0, allow_remote=False):
     """Names of the models an Ollama server has pulled."""
     _check_local(host, allow_remote)
     try:
-        with urllib.request.urlopen(host.rstrip('/') + '/api/tags', timeout=timeout) as r:      # noqa: S310 - local server
+        with open_url(host.rstrip('/') + '/api/tags', timeout) as r:
             return [m['name'] for m in json.loads(r.read()).get('models', [])]
+    except (ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException) as e:
+        raise ChatError('the server at %s did not answer like Ollama (%s)' % (host, e)) from e
     except (urllib.error.URLError, OSError) as e:
         raise ChatError('cannot reach Ollama at %s (%s). Install it from https://ollama.com, start it, and pull a model, for example: '
                         'ollama pull llama3.2' % (host, getattr(e, 'reason', e))) from e
@@ -80,7 +91,7 @@ class OllamaBackend(_Backend):
         body = json.dumps({'model': self.model, 'messages': list(messages), 'stream': True, 'options': options}).encode()
         req = urllib.request.Request(self.host + '/api/chat', body, {'Content-Type': 'application/json'})
         try:
-            resp = urllib.request.urlopen(req, timeout=self.timeout)                              # noqa: S310 - local server
+            resp = open_url(req, self.timeout)
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors='replace')[:300]
             if e.code == 404:
@@ -90,16 +101,18 @@ class OllamaBackend(_Backend):
             raise ChatError('cannot reach Ollama at %s (%s). Start it (ollama serve) or install it from https://ollama.com'
                             % (self.host, getattr(e, 'reason', e))) from e
         with resp:
-            for line in resp:
-                if not line.strip():
-                    continue
-                msg = json.loads(line)
-                if 'error' in msg:
-                    raise ChatError('Ollama: %s' % msg['error'])
-                piece = msg.get('message', {}).get('content', '')
+            while True:
+                try:
+                    line = resp.readline()
+                    msg = json.loads(line) if line.strip() else {}
+                    error, piece = msg.get('error'), msg.get('message', {}).get('content', '')
+                except (ValueError, AttributeError, OSError, http.client.HTTPException) as e:        # cut off, stalled or not Ollama
+                    raise ChatError('the answer from Ollama broke off (%s: %s); ask again' % (type(e).__name__, e)) from e
+                if error:
+                    raise ChatError('Ollama: %s' % error)
                 if piece:
                     yield piece
-                if msg.get('done'):
+                if msg.get('done') or not line:
                     return
 
 
@@ -119,7 +132,10 @@ class LlamaCppBackend(_Backend):
             from llama_cpp import Llama
         except ImportError as e:
             raise ChatError('llama-cpp-python is not installed: pip install llama-cpp-python') from e
-        self.llm = Llama(model_path=model_path, n_ctx=n_ctx, verbose=False, **kw)
+        try:
+            self.llm = Llama(model_path=model_path, n_ctx=n_ctx, verbose=False, **kw)
+        except (ValueError, OSError) as e:
+            raise ChatError('cannot load the model file %r: %s' % (model_path, e)) from e
 
     def stream(self, messages, temperature=None, max_tokens=None, **_):
         kw = {}

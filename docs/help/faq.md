@@ -17,7 +17,7 @@ None is claimed. Every quantum-like model, including COBRA, is compared with a c
 the documentation reports when the classical method wins, which is often.
 
 **Is any of this validated with real robots and real people?**
-Not yet. The human data are published survey aggregates; all robotics results use simulated people.
+Not yet. The human data are one published survey aggregate and published open data sets; the robot results use simulated people.
 See [validation status](validation.md) for what is and is not validated, and how to run a pilot.
 
 ## Installation

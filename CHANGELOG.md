@@ -8,7 +8,7 @@ optional local-LLM decision layer, a hardware interface with an independent safe
 ### Review before the release: defects fixed
 
 The whole library was reviewed for physics and statistics, quantum computing, and robotics. Every fix below has a regression test
-(`tests/test_safety_review.py`, `tests/test_computing_review.py`, `tests/test_physics_review.py`). Seven benchmarks that use the changed code were rerun and
+(`tests/test_safety_review.py`, `tests/test_computing_review.py`, `tests/test_physics_review.py`, `tests/test_qa_release.py`). Seven benchmarks that use the changed code were rerun and
 none of their conclusions changed. The one-motor ask gate improved from 0.819 to 0.830 success (it now asks when no answer is credible) and its
 results are updated; the context-intent accuracies of `COBRA` moved by at most 0.001 and the QAOA results are identical.
 
@@ -23,6 +23,24 @@ results are updated; the context-intent accuracies of `COBRA` moved by at most 0
   also looks at the raw encoder.
 - A local language model runs in the background (`BackgroundBrain`) and cannot hold up the loop; no brain can resume motion while the
   instruction is ambiguous. The runtime keeps real time on real hardware.
+
+*Found by the release check (`tests/test_qa_release.py`):*
+
+- `DynamixelMotor.stop` called from another thread or a signal handler while the servo was being enabled could be undone, so that the motor
+  was driven after `stop` had reported success. A stop now cancels an `enable` in progress, and the runtime latches when the motor
+  is stopped from outside: only `safety.release()` allows motion again. Bus transactions are locked.
+- A second `ControlRuntime` on the same hardware moves the motor (it stayed still). `run` and `step` return `SAFE_STOP` after an emergency stop.
+- Safety limits, watchdog, `dt`, `pwm_limit` (1 to 885) and `half_range` are validated: NaN could switch a guard off.
+- NaN or infinite beliefs, costs, priors and sensor frames raise `ValueError` in `min_cost_action`, `COBRA`, `GaussianBayesFilter`, `QuestionPlanner`,
+  `IndependentAnswerModel`, `ReactiveQuestion`, `AdaptiveConformalSets` and the intent resolver; several of them meant "act" before.
+- Questions to a language model on this computer no longer go through the HTTP proxy of the environment. `ollama_generate` refuses a remote host unless
+  `allow_remote=True`.
+- Study console: a double click cannot answer the next question, simultaneous clicks cannot damage `answers.csv`, and a saved session cannot be
+  aborted. Its default port is now 8766, because the chat page uses 8765.
+- Broken or stalled model replies, a bad `/save` path, a busy port and a missing CSV give a message instead of a traceback; missing viewer packages
+  name the extra to install. `qq_test` and `fit` refuse impossible counts.
+- `qiskit-ibm-runtime>=0.50` (older versions made `uv` fail to install `[all]`); Python 3.13 is tested; the source archive no longer contains the
+  tests, which need the repository.
 
 *Decisions that failed towards acting:*
 

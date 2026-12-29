@@ -18,6 +18,7 @@ Usage with pyserial (not a dependency of this package)::
 """
 from __future__ import annotations
 
+import threading
 import time
 
 import numpy as np
@@ -140,7 +141,7 @@ class DynamixelMotor:
     center, half_range : int
         Encoder ticks of workspace 0 and of one workspace unit (X-series: 4096 ticks per turn).
     pwm_limit : int
-        Goal PWM sent for a command of 1 (X-series maximum 885; start low).
+        Goal PWM sent for a command of 1 (1 to 885, the X-series maximum; start low).
     clock : callable
         Time source for the ``t`` field (default :func:`time.monotonic`).
     bus_watchdog : float or None
@@ -151,27 +152,49 @@ class DynamixelMotor:
     ----------
     stop_confirmed : bool
         Whether the servo acknowledged the last :meth:`stop`. If False, use the hardware emergency stop.
+    stop_count : int
+        Number of calls of :meth:`stop`. It lets a caller see that somebody else stopped the motor.
+
+    :meth:`stop` may be called from another thread or from a signal handler: it also cancels an :meth:`enable` in progress.
     """
 
     def __init__(self, port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=time.monotonic,
                  timeout=0.05, bus_watchdog=0.5):
         self.port, self.id, self.accel, self.clock, self.timeout = port, int(dxl_id), accel, clock, timeout
         self.center, self.half_range, self.pwm_limit = int(center), float(half_range), int(pwm_limit)
+        if not 1 <= self.pwm_limit <= 885:
+            raise ValueError('pwm_limit must be between 1 and 885')
+        if not 0 < self.half_range < np.inf:
+            raise ValueError('half_range must be positive')
         if bus_watchdog is not None and not 0.02 <= bus_watchdog <= 2.54:
             raise ValueError('bus_watchdog must be between 0.02 and 2.54 seconds')
         self.bus_watchdog = bus_watchdog
-        self.errors, self.torque, self.alert = 0, False, False
-        self.halted, self.stop_confirmed = False, False
+        self.errors, self.alert, self.stop_confirmed = 0, False, False
+        self._lock = threading.RLock()                              # one transaction at a time on the bus
+        # "Allowed" and "torque on" are stored as the stop count they belong to, so a stop() at any moment ends both at once
+        self.stop_count = 0
+        self._allowed_at, self._torque_at = 0, -1
         self.realtime = not getattr(port, 'simulated', False)
         self._last = dict(t=-1.0, enc=None, a_mems=None, a_q=None)
 
+    @property
+    def halted(self):
+        """bool: stopped; commands are ignored until :meth:`enable`."""
+        return self._allowed_at != self.stop_count
+
+    @property
+    def torque(self):
+        """bool: torque was enabled and not stopped since."""
+        return self._torque_at == self.stop_count
+
     def _txn(self, instruction, params=b''):
-        flush = getattr(self.port, 'reset_input_buffer', None)
-        if flush is not None:                                       # drop late replies, or every later answer is off by one
-            flush()
-        self.port.write(make_packet(self.id, instruction, params))
-        self.alert, data = _read_status(self.port, self.id, self.timeout)
-        return data
+        with self._lock:
+            flush = getattr(self.port, 'reset_input_buffer', None)
+            if flush is not None:                                   # drop late replies, or every later answer is off by one
+                flush()
+            self.port.write(make_packet(self.id, instruction, params))
+            self.alert, data = _read_status(self.port, self.id, self.timeout)
+            return data
 
     def write_register(self, name, value):
         addr, size = ADDR[name]
@@ -192,17 +215,32 @@ class DynamixelMotor:
         except DynamixelError:
             return False
 
-    def enable(self):
-        """Put the servo in PWM mode with a goal of 0 and enable torque. Needed after :meth:`stop` before it moves again."""
-        self.write_register('torque_enable', 0)                    # the mode can only change with torque off
-        self.write_register('operating_mode', PWM_MODE)
-        self.write_register('bus_watchdog', 0)                     # clear an earlier watchdog stop
-        self.write_register('goal_pwm', 0)
-        if self.bus_watchdog is not None:
-            self.write_register('bus_watchdog', int(round(self.bus_watchdog / 0.02)))
+    def enable(self, since=None):
+        """Put the servo in PWM mode with a goal of 0 and enable torque. Needed after :meth:`stop` before it moves again.
+
+        Returns True when the servo is enabled. A :meth:`stop` that arrives meanwhile wins: torque is off and the result is
+        False. ``since`` is the :attr:`stop_count` the caller last saw; if the motor was stopped after that, nothing is sent.
+        """
+        stops = self.stop_count if since is None else since
+        if self.stop_count != stops:
+            return False
         self.stop_confirmed = False
-        self.write_register('torque_enable', 1)
-        self.torque, self.halted = True, False
+        setup = [('torque_enable', 0),                              # the mode can only change with torque off
+                 ('operating_mode', PWM_MODE), ('bus_watchdog', 0),  # 0 clears an earlier watchdog stop
+                 ('goal_pwm', 0)]
+        if self.bus_watchdog is not None:
+            setup.append(('bus_watchdog', int(round(self.bus_watchdog / 0.02))))
+        try:
+            for name, value in setup + [('torque_enable', 1)]:
+                with self._lock:
+                    if self.stop_count != stops:
+                        return False
+                    self.write_register(name, value)
+            self._allowed_at = self._torque_at = stops
+        finally:
+            if self.stop_count != stops:                            # stopped by a signal handler inside the last packet
+                self._torque_off()
+        return not self.halted
 
     def read(self):
         """Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so
@@ -226,12 +264,15 @@ class DynamixelMotor:
         that the servo refuses is raised. Ignored after :meth:`stop` until :meth:`enable`."""
         if not np.isfinite(u):
             raise ValueError('the command must be a finite number')
-        if self.halted:
+        stops = self.stop_count
+        if self._allowed_at != stops:
             return
         try:
-            if not self.torque:
-                self.enable()
-            self.write_register('goal_pwm', int(round(float(np.clip(u, -1, 1)) * self.pwm_limit)))
+            if not self.torque and not self.enable(since=stops):
+                return
+            with self._lock:
+                if self.stop_count == stops:
+                    self.write_register('goal_pwm', int(round(float(np.clip(u, -1, 1)) * self.pwm_limit)))
         except DynamixelRefused:
             raise
         except DynamixelError:
@@ -240,7 +281,10 @@ class DynamixelMotor:
     def stop(self):
         """Torque off, then goal 0, each tried up to three times. Never raises: failures are counted, :attr:`stop_confirmed`
         says whether the servo acknowledged, and a hardware e-stop must cover the case that it did not."""
-        self.torque, self.halted = False, True
+        self.stop_count += 1                                        # before anything else: cancels enable() and write()
+        self._torque_off()
+
+    def _torque_off(self):
         self.stop_confirmed = self._try_write('torque_enable', 0)   # first, and whatever happens to the other write
         self._try_write('goal_pwm', 0)
 

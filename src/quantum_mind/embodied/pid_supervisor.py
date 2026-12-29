@@ -107,6 +107,8 @@ class PIDProfile:
 
 @dataclass(frozen=True)
 class PIDRecommendation:
+    """A recommendation for one instant. ``emergency_stop`` does not latch: the caller must stop the motor and keep it stopped
+    (:class:`~quantum_mind.embodied.runtime.SafetyLayer` latches)."""
     profile_name: str
     gains: PIDGains
     emergency_stop: bool

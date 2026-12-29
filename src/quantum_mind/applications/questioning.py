@@ -35,6 +35,8 @@ Examples
 from __future__ import annotations
 
 import numpy as np
+
+from .._checks import finite, probability
 from ..core.linalg import normalize
 
 __all__ = ['ProjectiveAnswerModel', 'IndependentAnswerModel', 'QuestionPlanner']
@@ -130,7 +132,7 @@ class IndependentAnswerModel:
 
     def __init__(self, hypotheses, questions, table):
         self.hypotheses, self.questions = list(hypotheses), list(questions)
-        self.table = np.asarray(table, float)
+        self.table = probability('table', table)
         if self.table.shape != (len(self.hypotheses), len(self.questions)):
             raise ValueError('table must have one row per hypothesis and one column per question')
 
@@ -189,7 +191,12 @@ class QuestionPlanner:
     def __init__(self, answer_model, prior=None, ask_cost=1.0, error_cost=5.0, repeat=False):
         self.model = answer_model
         H = len(answer_model.hypotheses)
-        self.prior = np.full(H, 1 / H) if prior is None else np.asarray(prior, float) / np.sum(prior)
+        p = np.ones(H) if prior is None else finite('prior', prior)
+        if p.shape != (H,) or np.any(p < 0) or p.sum() <= 0:
+            raise ValueError('prior must hold one non-negative weight per hypothesis, not all zero')
+        self.prior = p / p.sum()
+        if np.any(finite('ask_cost and error_cost', [ask_cost, error_cost]) < 0):
+            raise ValueError('ask_cost and error_cost must not be negative')
         self.ask_cost, self.error_cost, self.repeat = ask_cost, error_cost, repeat
 
     def posterior(self, history):
@@ -204,7 +211,7 @@ class QuestionPlanner:
         -------
         numpy.ndarray
         """
-        lik = np.array([self.model.likelihood(h, history) for h in self.model.hypotheses])
+        lik = finite('the likelihood', [self.model.likelihood(h, history) for h in self.model.hypotheses])
         post = self.prior * lik
         s = post.sum()
         return post / s if s > 0 else np.full(len(post), 1 / len(post))

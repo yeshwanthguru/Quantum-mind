@@ -94,7 +94,7 @@ The exact state-vector simulator and the circuits of the quantum-like families.
 
 | Area | What exists | What does not (yet) |
 |---|---|---|
-| Quantum-like models | 4 families with classical baselines, fitting, BIC/AIC, recovery studies, per-person fitting and comparison, partial pooling; published aggregate data | full hierarchical Bayesian inference (only MAP partial pooling) |
+| Quantum-like models | 4 families with classical baselines, fitting, BIC/AIC, recovery studies, per-person fitting and comparison, partial pooling; published human data | full hierarchical Bayesian inference (only MAP partial pooling) |
 | Quantum computing for robots | three robot problems as QUBOs, classical baselines, a Qiskit QAOA adapter, solver comparison, benchmark | runs on quantum hardware; problems too large to enumerate |
 | Quantum sensing for robots | quantum limits, MEMS and atom-interferometer models, multi-rate Kalman filter, sensor-suite study | measured sensor data; hardware |
 | COBRA belief filter | context-rotated density-matrix filter, online mode, Bayes and incoherent limits, benchmark with paired tests | real-person data; a gain from coherence itself (the incoherent ablation does as well) |

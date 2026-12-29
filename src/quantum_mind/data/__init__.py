@@ -1,6 +1,6 @@
-"""Published aggregate data used in the examples and tests.
+"""Published human data used in the examples and tests.
 
-These, the per-participant table of :mod:`quantum_mind.data.zeno_judgements` (Yearsley and Pothos, 2016, CC0) and
+The aggregate below, the per-participant table of :mod:`quantum_mind.data.zeno_judgements` (Yearsley and Pothos, 2016, CC0) and
 the question-order file of :mod:`quantum_mind.data.privacy_order` (Gotawat and Bhansali, 2026, CC BY 4.0) are the only
 human data shipped with the package; every value is taken from the source named.
 

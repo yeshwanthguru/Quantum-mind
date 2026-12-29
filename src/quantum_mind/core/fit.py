@@ -113,6 +113,8 @@ def fit(model_cls, data, design=None, restarts=8, rng=None, structures=None, met
     FitResult
         Best fit over all structures and restarts.
     """
+    if model_cls.LOSS != 'sse' and any(not np.all(np.isfinite(v)) or np.any(np.asarray(v) < 0) for v in data.values()):
+        raise ValueError('counts must be finite and not negative')
     rng = np.random.default_rng(0) if rng is None else rng
     free = model_cls.free_params()
     best: tuple | None = None

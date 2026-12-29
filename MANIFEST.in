@@ -1,0 +1,2 @@
+# Several tests need the benchmarks, docs, tools and ROS packages, which are only in the repository
+prune tests

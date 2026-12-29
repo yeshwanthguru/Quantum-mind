@@ -19,6 +19,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+
+from .._checks import finite, probability
 from scipy.optimize import minimize
 
 __all__ = ['ReactiveQuestion', 'AskValue', 'estimate_shift']
@@ -59,7 +61,8 @@ class ReactiveQuestion:
     """
 
     def __init__(self, costs, hit=0.9, false_yes=0.1, up=0.0, down=0.0, ask_cost=0.0):
-        self.costs = np.asarray(costs, float)
+        self.costs = finite('costs', costs)
+        finite('ask_cost', ask_cost)
         if self.costs.ndim != 2 or self.costs.shape[1] != 2:
             raise ValueError('costs must have shape (actions, 2)')
         for k, v in dict(hit=hit, false_yes=false_yes, up=up, down=down).items():
@@ -69,6 +72,7 @@ class ReactiveQuestion:
 
     def act(self, p_yes):
         """Best action and its expected cost for a belief."""
+        p_yes = float(probability('p_yes', p_yes))
         c = self.costs @ np.array([1 - p_yes, p_yes])
         return int(np.argmin(c)), float(c.min())
 

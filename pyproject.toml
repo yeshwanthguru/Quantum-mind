@@ -25,6 +25,7 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Operating System :: OS Independent",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Scientific/Engineering :: Physics",
@@ -48,14 +49,14 @@ quantum-mind-chat = "quantum_mind.chat.cli:main"
 quantum-mind-pilot = "quantum_mind.study:main"
 
 [project.optional-dependencies]
-qiskit = ["qiskit>=2.0", "qiskit-aer>=0.17", "qiskit-ibm-runtime>=0.40"]
-cloud = ["qiskit-ibm-runtime>=0.40", "amazon-braket-sdk>=1.80"]
+qiskit = ["qiskit>=2.0", "qiskit-aer>=0.17", "qiskit-ibm-runtime>=0.50"]
+cloud = ["qiskit-ibm-runtime>=0.50", "amazon-braket-sdk>=1.80"]
 viz = ["matplotlib>=3.7", "plotly>=5.18", "ipywidgets>=8", "anywidget>=0.9", "seaborn>=0.12"]
 rl = ["gymnasium>=0.29"]
 cognition = ["jax>=0.4.30", "optax>=0.2"]
 llamacpp = ["llama-cpp-python>=0.2"]
 robotics = ["gymnasium>=0.29", "py_trees>=2.2"]
-all = ["qiskit>=2.0", "qiskit-aer>=0.17", "qiskit-ibm-runtime>=0.40", "amazon-braket-sdk>=1.80",
+all = ["qiskit>=2.0", "qiskit-aer>=0.17", "qiskit-ibm-runtime>=0.50", "amazon-braket-sdk>=1.80",
        "matplotlib>=3.7", "plotly>=5.18", "ipywidgets>=8", "anywidget>=0.9", "seaborn>=0.12",
        "gymnasium>=0.29", "py_trees>=2.2", "scikit-learn>=1.3", "jax>=0.4.30", "optax>=0.2"]
 docs = ["sphinx>=7.2", "pydata-sphinx-theme>=0.15", "sphinx-design>=0.5", "sphinx-copybutton>=0.5",

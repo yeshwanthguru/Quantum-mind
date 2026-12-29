@@ -31,6 +31,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import numpy as np
+
+from .._checks import finite, probability
 from scipy.optimize import minimize, minimize_scalar
 from scipy.special import expit, logit
 from scipy.stats import beta
@@ -531,7 +533,7 @@ class AdaptiveConformalSets:
             raise ValueError('alpha must be in (0, 1) and gamma positive')
         self.alpha, self.gamma = alpha, gamma
         self.alpha_t = alpha
-        self.scores = [float(s) for s in (calibration_scores if calibration_scores is not None else [])]
+        self.scores = [float(s) for s in finite('calibration_scores', calibration_scores if calibration_scores is not None else [])]
         self.errors = []
 
     @property
@@ -558,7 +560,7 @@ class AdaptiveConformalSets:
         numpy.ndarray
             Boolean mask over answers.
         """
-        return 1 - np.asarray(prob, float) <= self.threshold
+        return 1 - probability('prob', prob) <= self.threshold
 
     def should_ask(self, prob):
         """bool: True unless exactly one answer is in the set (an empty set means that no answer is credible)."""

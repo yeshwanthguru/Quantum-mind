@@ -361,6 +361,9 @@ def qq_test(counts):
     """
     from scipy.stats import norm
     ab, ba = np.asarray(counts['AB'], float), np.asarray(counts['BA'], float)
+    for name, c in (('AB', ab), ('BA', ba)):
+        if c.shape != (4,) or not np.all(np.isfinite(c)) or np.any(c < 0) or c.sum() <= 0:
+            raise ValueError('%s must hold four non-negative counts, not all zero' % name)
     p1, p2 = (ab[1] + ab[2]) / ab.sum(), (ba[1] + ba[2]) / ba.sum()
     se = np.sqrt(p1 * (1 - p1) / ab.sum() + p2 * (1 - p2) / ba.sum())
     if se == 0 and p1 != p2:             # everyone agrees within each order but not between them: use the pooled rate

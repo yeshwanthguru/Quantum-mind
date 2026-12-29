@@ -191,6 +191,6 @@ class QuantumIntentResolver(BayesIntentResolver):
 def _prob(v, K, normalise=True):
     """Validate K non-negative weights and optionally normalise them."""
     v = np.asarray(v, float)
-    if v.shape != (K,) or np.any(v < 0) or v.sum() <= 0:
+    if v.shape != (K,) or not np.all(np.isfinite(v)) or np.any(v < 0) or v.sum() <= 0:
         raise ValueError('expected %d non-negative weights' % K)
     return v / v.sum() if normalise else v

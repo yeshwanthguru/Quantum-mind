@@ -35,6 +35,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .._checks import finite
+
 __all__ = ['COBRA', 'BeliefTrace', 'OnlineBelief', 'GaussianBayesFilter', 'min_cost_action']
 
 _EXPM_SCALE = 3      # least number of scaling-and-squaring levels
@@ -141,7 +143,7 @@ def min_cost_action(probs, cost):
     >>> min_cost_action([[0.97, 0.02, 0.01], [0.7, 0.2, 0.1]], cost).tolist()
     [0, 2]
     """
-    probs, cost = np.atleast_2d(np.asarray(probs, float)), np.asarray(cost, float)
+    probs, cost = np.atleast_2d(finite('probs', probs)), finite('cost', cost)
     if probs.shape[1] != cost.shape[1]:
         raise ValueError('cost must have one column per hypothesis')
     return np.argmin(probs @ cost.T, axis=1)
@@ -470,9 +472,9 @@ class COBRA:
         Raises
         ------
         ValueError
-            If the shapes do not match the model or a label is outside ``range(n_hyp)``.
+            If the shapes do not match the model, ``x`` is not finite or a label is outside ``range(n_hyp)``.
         """
-        x, y = np.asarray(x, float), np.asarray(y, int)
+        x, y = finite('x', x), np.asarray(y, int)
         if x.ndim != 3 or x.shape[2] != self.m or len(x) != len(y):
             raise ValueError('x must be (N, T, n_features) with len(y) == N')
         if y.min() < 0 or y.max() >= self.d:
@@ -512,11 +514,11 @@ class COBRA:
     # ------------------------------------------------------------------ inference
     def predict_proba(self, x):
         """Hypothesis probabilities after the last frame, shape (N, d)."""
-        return self._forward(self.theta, np.asarray(x, float))[:, -1]
+        return self._forward(self.theta, finite('x', x))[:, -1]
 
     def trace(self, x):
         """Probabilities, coherence and density matrix after every frame (a :class:`BeliefTrace`)."""
-        probs, coh, rhos = self._forward(self.theta, np.asarray(x, float), trace=True)
+        probs, coh, rhos = self._forward(self.theta, finite('x', x), trace=True)
         return BeliefTrace(probs=probs, coherence=coh, rho=rhos)
 
     def coherence(self, x):
@@ -549,7 +551,7 @@ class GaussianBayesFilter:
         self.n_params = 0
 
     def fit(self, x, y):
-        x, y = np.asarray(x, float), np.asarray(y, int)
+        x, y = finite('x', x), np.asarray(y, int)
         flat, lab = x.reshape(-1, x.shape[2]), np.repeat(y, x.shape[1])
         self.mu = np.stack([flat[lab == k].mean(0) if np.any(lab == k) else flat.mean(0) for k in range(self.d)])
         self.var = np.stack([flat[lab == k].var(0) + 1e-3 if np.sum(lab == k) > 1 else flat.var(0) + 1e-3
@@ -559,7 +561,7 @@ class GaussianBayesFilter:
         return self
 
     def predict_proba(self, x):
-        x = np.asarray(x, float)
+        x = finite('x', x)
         ll = -0.5 * (((x[:, :, None, :] - self.mu) ** 2) / self.var + np.log(self.var))
         z = self.logp + ll.sum(axis=(1, 3))
         z = np.exp(z - z.max(axis=1, keepdims=True))

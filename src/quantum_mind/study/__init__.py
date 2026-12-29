@@ -430,11 +430,15 @@ def main(argv=None):
     s.add_argument('-o', '--out', default='simulated_pilot.csv')
     c = sub.add_parser('console', help='run the local Wizard-of-Oz operator console')
     c.add_argument('--log-dir', default='pilot_runs')
-    c.add_argument('--port', type=int, default=8765)
+    c.add_argument('--port', type=int, default=8766)
     args = ap.parse_args(argv)
     if args.cmd == 'console':
         from .console import serve
-        serve(args.log_dir, port=args.port)
+        try:
+            serve(args.log_dir, port=args.port)
+        except (OSError, OverflowError) as e:
+            print(f'cannot start the console on port {args.port} ({e}); choose another one with --port')
+            return 2
         return 0
     if args.cmd == 'simulate':
         write_pilot_csv(simulate_pilot(args.n, args.seed), args.out)
@@ -444,6 +448,9 @@ def main(argv=None):
         data = load_pilot_csv(args.csv)
     except PilotDataError as e:
         print(e)
+        return 2
+    except (OSError, UnicodeDecodeError) as e:
+        print(f'cannot read {args.csv}: {e}')
         return 2
     res = analyse(data)
     text = report_markdown(res, Path(args.csv).name)

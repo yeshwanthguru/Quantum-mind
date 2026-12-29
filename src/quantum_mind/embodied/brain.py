@@ -284,14 +284,18 @@ class BackgroundBrain:
         return reply[1]
 
 
-def ollama_generate(model='llama3.2', host='http://localhost:11434', timeout=30.0):
-    """A ``generate`` function for a local Ollama server (needs Ollama running on this machine; not exercised in the test suite)."""
+def ollama_generate(model='llama3.2', host='http://localhost:11434', timeout=30.0, allow_remote=False):
+    """A ``generate`` function for a local Ollama server (needs Ollama running on this machine). A host that is not this
+    machine is refused unless ``allow_remote=True``."""
     import urllib.request
+
+    from ..chat.backends import _check_local, open_url
+    _check_local(host, allow_remote)
 
     def generate(prompt):
         payload = json.dumps(dict(model=model, prompt=prompt, stream=False, format='json')).encode()
         req = urllib.request.Request(host + '/api/generate', payload, {'Content-Type': 'application/json'})
-        with urllib.request.urlopen(req, timeout=timeout) as r:                  # noqa: S310 - local server
+        with open_url(req, timeout) as r:
             return json.loads(r.read())['response']
     return generate
 

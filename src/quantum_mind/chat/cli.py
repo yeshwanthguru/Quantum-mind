@@ -116,10 +116,13 @@ def command(session, text, out):
         out.write('(self-consistency check %s)\n' % ('on' if session.check else 'off'))
     elif word == '/save':
         path = rest or 'chat.txt'
-        with open(path, 'w') as f:
-            for m in session.history:
-                f.write('%s: %s\n\n' % ('you' if m['role'] == 'user' else 'bot', m['content']))
-        out.write('(saved to %s)\n' % path)
+        try:
+            with open(path, 'w', encoding='utf-8') as f:
+                for m in session.history:
+                    f.write('%s: %s\n\n' % ('you' if m['role'] == 'user' else 'bot', m['content']))
+            out.write('(saved to %s)\n' % path)
+        except OSError as e:
+            out.write('[error] cannot save: %s\n' % e)
     else:
         out.write('unknown command; /help lists them\n')
     return True
@@ -137,7 +140,10 @@ def main(argv=None, stdin=None, stdout=None):
         session = ChatSession(backend, args.system, check=ConsistencyCheck() if args.check else None, max_tokens=args.max_tokens)
         if args.web:
             from .web import serve
-            serve(session, port=args.port)
+            try:
+                serve(session, port=args.port)
+            except (OSError, OverflowError) as e:
+                raise ChatError('cannot open port %d (%s); choose another one with --port' % (args.port, e)) from e
             return 0
         out.write('quantum-mind-chat  [%s]  type a question and press Enter. /help for commands, /quit to leave.\n'
                   % (getattr(backend, 'model', args.backend)))

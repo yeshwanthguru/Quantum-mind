@@ -276,3 +276,12 @@ what a person still has to do.
 - The maths of the simulator, the QUBO encodings, QAOA, the path models and the manuscript's numbers were checked independently and held.
 - Existing tests changed: two motor-runtime tests now pass `hold=True`, because a finished run stops the motor.
 - For a person: the servo driver, the ROS 2 nodes and the paid quantum backends have still not been run on the real thing.
+
+## 15. Release check of 3.2.0 — done
+
+- Independent check of the built package: verdict "go with conditions", 13 findings (2 high, 6 medium, 5 low), all fixed. The two high ones: a `stop()`
+  during start-up of the servo could be undone, and several decision functions still acted on NaN.
+- `tests/test_qa_release.py` (52 tests) covers the fixes and four lines that no test protected; seven deliberate faults were put in and
+  each was caught. The reproduction of the stop defect went from 69 and 43 failures in 100 tries to 0 in 500.
+- Full suite: 419 passed, coverage 94%. Benchmarks were not rerun for these changes: they add input checks and stop handling only.
+- For a person: the servo driver, the ROS 2 nodes, a real language model and the paid quantum backends have still not been run on the real thing.

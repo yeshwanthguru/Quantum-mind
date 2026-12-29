@@ -7,7 +7,7 @@ Contributions of models, baselines, circuits, data sets and examples are welcome
 1. **Every quantum-like model ships with the classical model it must beat.** A new family needs at
    least one classical baseline and a README section on how to tell them apart.
 2. **Only published human data.** Data sets in `src/quantum_mind/data` must be aggregate values from a cited
-   source; simulated data must be labelled as simulated wherever they appear.
+   source, or an anonymous open data set whose licence allows redistribution (name it in `NOTICE`); simulated data must be labelled as simulated wherever they appear.
 3. **Circuits must match their model.** A new circuit needs a test that compares its output with the
    analytic prediction (statevector-exact where possible).
 4. **One interface.** Quantum-like models subclass `quantum_mind.core.Model`, declare `PARAMS`, `LOSS` and

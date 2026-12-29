@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -105,8 +106,13 @@ class WizardSession:
         return rec
 
     # ------------------------------------------------------------------ actions
-    def record(self, answer=None):
-        """Complete the current step. Hand-overs take no answer; questions take 1 (yes) or 0 (no)."""
+    def record(self, answer=None, position=None):
+        """Complete the current step. Hand-overs take no answer; questions take 1 (yes) or 0 (no).
+
+        ``position`` is the step the operator was looking at; an answer to any other step is refused (a double click).
+        """
+        if position is not None and position != self.position:
+            raise ValueError('this answer belongs to step %s, which is already recorded' % position)
         step = self.current()
         if step is None:
             raise RuntimeError('the session is finished')
@@ -132,6 +138,8 @@ class WizardSession:
 
     def abort(self, reason):
         """Stop the session; it is not exported."""
+        if self.done or self.aborted:
+            raise RuntimeError('the session is finished')
         self.aborted = str(reason)[:200] or 'aborted'
         self._log('abort', reason=self.aborted)
 
@@ -187,25 +195,29 @@ border:1px solid #555;background:#f4f4f4;cursor:pointer}button.primary{backgroun
 const $=i=>document.getElementById(i);
 async function api(path, body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},
  body:body?JSON.stringify(body):undefined});const j=await r.json();if(!r.ok){$('msg').textContent=j.error;throw j}return j}
+let pos=0;
 function show(s){const run=$('run');$('setup').hidden=!!(s&&s.current);run.hidden=!(s&&s.current);
  if(!s)return; if(s.done){$('msg').textContent='Session '+s.participant_id+' finished and saved to answers.csv.';return}
  if(s.aborted){$('msg').textContent='Session aborted: '+s.aborted;return}
- const c=s.current;$('where').textContent=s.participant_id+' · step '+(s.position+1)+' of '+s.n_steps;
+ const c=s.current;pos=s.position;$('where').textContent=s.participant_id+' · step '+(s.position+1)+' of '+s.n_steps;
  $('prompt').textContent=c.prompt;const b=$('buttons');
  b.innerHTML=c.kind==='handover'?'<button class="primary" onclick="rec(null)">Done</button>':
- '<button class="primary" onclick="rec(1)">Yes</button><button class="primary" onclick="rec(0)">No</button>'}
+ '<button class="primary" onclick="rec(1)">Yes</button><button class="primary" onclick="rec(0)">No</button>';
+ busy(true);setTimeout(()=>busy(false),400)}     // a double click must not answer the next question
+function busy(x){for(const e of $('buttons').children)e.disabled=x}
 async function suggest(){const s=await api('/api/suggest');for(const k of ['condition','domain','order'])$(k).value=s[k];
  $('pid').value=s.participant_id}
 async function start(){$('msg').textContent='';show(await api('/api/start',{participant_id:$('pid').value,
  condition:$('condition').value,domain:$('domain').value,order:$('order').value}))}
-async function rec(a){show(await api('/api/record',{answer:a}))}
+async function rec(a){busy(true);try{show(await api('/api/record',{answer:a,position:pos}))}
+ catch(e){show(await api('/api/state'))}}
 async function note(){const n=$('note');await api('/api/note',{text:n.value});n.value=''}
 async function abort(){const r=prompt('Reason for aborting?');if(r!==null)show(await api('/api/abort',{reason:r}))}
 api('/api/state').then(show);
 </script></body></html>"""
 
 
-def make_server(log_dir, host='127.0.0.1', port=8765):
+def make_server(log_dir, host='127.0.0.1', port=8766):
     """Create (but do not start) the console's HTTP server; see :func:`serve`."""
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -216,6 +228,7 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
     log_dir = Path(log_dir)
     log_dir.mkdir(parents=True, exist_ok=True)
     state: dict = {'session': None}
+    lock = threading.Lock()                    # the server answers every request in its own thread
     page = _PAGE.replace('__DOMAINS__', ''.join(f'<option>{d}</option>' for d in HRI_DOMAINS))
 
     def finished_ids():
@@ -247,6 +260,10 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
         def do_GET(self):
             if self._refused():
                 return None
+            with lock:
+                return self._get()
+
+        def _get(self):
             s = state['session']
             if self.path == '/':
                 return self._send(200, page, 'text/html; charset=utf-8')
@@ -265,6 +282,13 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
                 body = json.loads(self.rfile.read(n) or b'{}')
                 if not isinstance(body, dict):
                     raise ValueError('the request body must be a JSON object')
+            except ValueError as e:
+                return self._send(400, {'error': str(e)})
+            with lock:
+                return self._post(body)
+
+        def _post(self, body):
+            try:
                 s = state['session']
                 if self.path == '/api/start':
                     if s and not (s.done or s.aborted):
@@ -277,7 +301,7 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
                 elif s is None:
                     raise ValueError('no session')
                 elif self.path == '/api/record':
-                    s.record(body.get('answer'))
+                    s.record(body.get('answer'), body.get('position'))
                     if s.done:
                         s.export(log_dir / 'answers.csv')
                 elif self.path == '/api/note':
@@ -293,7 +317,7 @@ def make_server(log_dir, host='127.0.0.1', port=8765):
     return ThreadingHTTPServer((host, port), Handler)
 
 
-def serve(log_dir='pilot_runs', host='127.0.0.1', port=8765):
+def serve(log_dir='pilot_runs', host='127.0.0.1', port=8766):
     """Run the console until interrupted. Events go to ``log_dir/events.jsonl``, answers to ``log_dir/answers.csv``."""
     server = make_server(log_dir, host, port)
     print(f'operator console on http://{host}:{server.server_address[1]}/  (Ctrl+C to stop; logs in {log_dir})')

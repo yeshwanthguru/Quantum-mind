@@ -13,6 +13,8 @@ Examples
 from __future__ import annotations
 
 import numpy as np
+
+from .._optional import require
 from .themes import theme as _theme, AXIS_LABELS
 from .states import Trajectory, bloch_vectors
 
@@ -43,7 +45,6 @@ class BlochSphere:
     """
 
     def __init__(self, ax=None, title='', theme='dark', figsize=(5, 5), elev=20, azim=35):
-        from .._optional import require
         require('matplotlib')
         import matplotlib.pyplot as plt
         self.t = _theme(theme)
@@ -162,6 +163,7 @@ class BlochSphere:
 
     def show(self):
         """Show the figure."""
+        require('matplotlib')
         import matplotlib.pyplot as plt
         plt.show()
 
@@ -196,6 +198,7 @@ def plot_bloch(vectors, names=None, theme='dark', title=None, size=3.6):
     figure : matplotlib.figure.Figure
     spheres : list of BlochSphere
     """
+    require('matplotlib')
     import matplotlib.pyplot as plt
     v = np.asarray(vectors) if (np.ndim(vectors) == 2 and np.shape(vectors)[-1] == 3) else bloch_vectors(vectors)
     n = len(v); t = _theme(theme)
@@ -239,6 +242,7 @@ def animate_trajectory(traj, theme='dark', interval=40, trail=True, save=None, f
     -------
     matplotlib.animation.FuncAnimation
     """
+    require('matplotlib')
     import matplotlib.pyplot as plt
     from matplotlib.animation import FuncAnimation, PillowWriter
     if not isinstance(traj, Trajectory):
@@ -300,7 +304,6 @@ def plot_entanglement(traj, pairs=None, theme='dark', size=(8, 3.2)):
     -------
     matplotlib.figure.Figure
     """
-    from .._optional import require
     require('matplotlib')
     import matplotlib.pyplot as plt
     t = _theme(theme); n = traj.n_qubits
@@ -343,7 +346,6 @@ def plot_qsphere(state, **kw):
     -------
     matplotlib.figure.Figure
     """
-    from .._optional import require
     require('qiskit'); require('matplotlib'); require('seaborn', 'viz')     # Qiskit's Q-sphere needs seaborn
     from qiskit.quantum_info import Statevector
     from qiskit.visualization import plot_state_qsphere

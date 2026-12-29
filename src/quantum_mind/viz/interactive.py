@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import time
 import numpy as np
+
+from .._optional import require
 from .themes import theme as _theme, AXIS_LABELS
 from .states import Trajectory, bloch_vectors
 
@@ -24,7 +26,6 @@ _DYN = 3          # dynamic traces per qubit: arrow, tip, trail
 
 def _static_traces(t):
     """Sphere surface, wire-frame circles, axes and state labels (the parts that never move)."""
-    from .._optional import require
     require('plotly')
     import plotly.graph_objects as go
     u, v = np.mgrid[0:2 * np.pi:48j, 0:np.pi:24j]
@@ -48,6 +49,7 @@ def _static_traces(t):
 
 def _dynamic_traces(r, trail, color, name):
     """Arrow, tip and trail of one qubit (the parts animations update)."""
+    require('plotly')
     import plotly.graph_objects as go
     trail = np.atleast_2d(trail)
     return [go.Scatter3d(x=[0, r[0]], y=[0, r[1]], z=[0, r[2]], mode='lines', line=dict(color=color, width=9),
@@ -73,6 +75,7 @@ def _layout(fig, n, t, title, height):
 
 def _figure(vectors, trails, names, t, title, height, widget=False):
     """Build a figure with n spheres; returns it and the indices of the dynamic traces per qubit."""
+    require('plotly')
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
     n = len(vectors)
@@ -89,7 +92,6 @@ def _figure(vectors, trails, names, t, title, height, widget=False):
             fig.add_trace(tr, row=1, col=q + 1)
     _layout(fig, n, t, title, height)
     if widget:
-        from .._optional import require
         require('anywidget'); require('ipywidgets')          # Plotly >= 6 FigureWidget needs both
         fig = go.FigureWidget(fig)
     return fig, dyn_index
@@ -138,6 +140,7 @@ def animate_bloch(traj, theme='dark', fps=30, trail=True, title=None, height=500
     -------
     plotly.graph_objects.Figure
     """
+    require('plotly')
     import plotly.graph_objects as go
     if not isinstance(traj, Trajectory):
         traj = Trajectory(traj)
@@ -221,6 +224,7 @@ class LiveBloch:
             v0 = np.tile([0.0, 0.0, 1.0], (n_qubits, 1))
             self.fig, self.idx = _figure(v0, [v[None] for v in v0], self.names, self.t, title, 460, widget=True)
         else:
+            require('matplotlib')
             import matplotlib.pyplot as plt
             from .mpl import BlochSphere
             plt.ion()
@@ -245,6 +249,7 @@ class LiveBloch:
             from IPython.display import display
             display(self.fig)
         else:
+            require('matplotlib')
             import matplotlib.pyplot as plt
             plt.show(block=False)
         return self
@@ -319,6 +324,7 @@ class LiveBloch:
 def _sleep(dt, backend):
     """Wait between frames (Matplotlib needs plt.pause to redraw)."""
     if backend == 'matplotlib':
+        require('matplotlib')
         import matplotlib.pyplot as plt
         plt.pause(dt)
     else:

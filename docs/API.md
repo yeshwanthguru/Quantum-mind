@@ -416,14 +416,14 @@ Study designs that tell judgement models apart: when to ask, and how many people
 Wizard-of-Oz operator console for the pilot study (local only).
 
 - `assign(index, domains=None)`: Balanced assignment for the participant with zero-based ``index``: trust condition, domain and order.
-- `make_server(log_dir, host='127.0.0.1', port=8765)`: Create (but do not start) the console's HTTP server; see :func:`serve`.
-- `serve(log_dir='pilot_runs', host='127.0.0.1', port=8765)`: Run the console until interrupted. Events go to ``log_dir/events.jsonl``, answers to ``log_dir/answers.csv``.
+- `make_server(log_dir, host='127.0.0.1', port=8766)`: Create (but do not start) the console's HTTP server; see :func:`serve`.
+- `serve(log_dir='pilot_runs', host='127.0.0.1', port=8766)`: Run the console until interrupted. Events go to ``log_dir/events.jsonl``, answers to ``log_dir/answers.csv``.
 - **class `WizardSession(participant_id, condition, domain, order, log_path=None, clock=<built-in function time>)`**: One participant's session.
   - `abort(self, reason)`: Stop the session; it is not exported.
   - `current(self)`: The current step (a dict with ``kind`` and ``prompt``), or None when finished.
   - `export(self, csv_path)`: Append this session's rows to a pilot-study CSV (header written for a new file).
   - `note(self, text)`: Log a free-text operator note (for example a deviation from the protocol).
-  - `record(self, answer=None)`: Complete the current step. Hand-overs take no answer; questions take 1 (yes) or 0 (no).
+  - `record(self, answer=None, position=None)`: Complete the current step. Hand-overs take no answer; questions take 1 (yes) or 0 (no).
   - `state(self)`: Serializable summary for the console.
   - `to_rows(self)`: The two pilot-study CSV rows (trust and order block) of a finished session.
 
@@ -584,7 +584,7 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `step(self, target=None)`:
 - **class `Decision(action: 'str', reason: 'str' = '', source: 'str' = 'rules') -> None`**: Decision(action: 'str', reason: 'str' = '', source: 'str' = 'rules')
 - **class `DynamixelMotor(port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=<built-in function monotonic>, timeout=0.05, bus_watchdog=0.5)`**: One Dynamixel servo in PWM mode as :class:`~quantum_mind.embodied.runtime.MotorHardware`.
-  - `enable(self)`: Put the servo in PWM mode with a goal of 0 and enable torque. Needed after :meth:`stop` before it moves again.
+  - `enable(self, since=None)`: Put the servo in PWM mode with a goal of 0 and enable torque. Needed after :meth:`stop` before it moves again.
   - `ping(self)`: True if the servo answers.
   - `read(self)`: Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so the runtime sees stale telemetry and the safety watchdog can trip. A hardware fault reported by the servo raises :class:`DynamixelHardwareFault`, which makes the runtime stop.
   - `read_register(self, name)`:
@@ -620,7 +620,7 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `exceeded_by(self, context: 'MotorContext') -> 'bool'`:
 - **class `MotorSubAgent()`**: Reports the motor agent's view: healing a fault, failed (safe stop) or fine.
   - `update(self, ctx)`:
-- `ollama_generate(model='llama3.2', host='http://localhost:11434', timeout=30.0)`: A ``generate`` function for a local Ollama server (needs Ollama running on this machine; not exercised in the test suite).
+- `ollama_generate(model='llama3.2', host='http://localhost:11434', timeout=30.0, allow_remote=False)`: A ``generate`` function for a local Ollama server (needs Ollama running on this machine). A host that is not this machine is refused unless ``allow_remote=True``.
 - **class `OneMotor(gain: 'float' = 8.0, damping: 'float' = 2.0, coulomb: 'float' = 0.3, dt: 'float' = 0.05, encoder_noise: 'float' = 0.005, velocity_filter: 'float' = 0.4, randomise: 'bool' = True) -> None`**: One position-controlled motor joint (simulated).
   - `measure(self, first=False)`: Noisy ``(theta, omega)`` as the controller sees them.
   - `reset(self, theta0, rng)`:
@@ -633,7 +633,7 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
 - `person_answers(scene, rng, e_first=0.05, e_same=0.1, e_switch=0.35, n_answers=2)`: Simulated person who answers ``n_answers`` clarifying questions about the intended object.
 - **class `PIDGains(kp: 'float', ki: 'float', kd: 'float') -> None`**: PIDGains(kp: 'float', ki: 'float', kd: 'float')
 - **class `PIDProfile(name: 'str', gains: 'PIDGains', envelope: 'OperatingEnvelope', preference: 'float' = 0.5) -> None`**: Engineer-supplied gains, operating envelope, and relative preference.
-- **class `PIDRecommendation(profile_name: 'str', gains: 'PIDGains', emergency_stop: 'bool', eligible_profiles: 'tuple[str, ...]', uncertainty: 'float | None', reason: 'str') -> None`**: PIDRecommendation(profile_name: 'str', gains: 'PIDGains', emergency_stop: 'bool', eligible_profiles: 'tuple[str, ...]', uncertainty: 'float | None', reason: 'str')
+- **class `PIDRecommendation(profile_name: 'str', gains: 'PIDGains', emergency_stop: 'bool', eligible_profiles: 'tuple[str, ...]', uncertainty: 'float | None', reason: 'str') -> None`**: A recommendation for one instant. ``emergency_stop`` does not latch: the caller must stop the motor and keep it stopped (:class:`~quantum_mind.embodied.runtime.SafetyLayer` latches).
 - **class `QuantumCognitivePIDSupervisor(profiles: 'Sequence[PIDProfile]', *, safe_profile: 'str', hard_limits: 'MotorSafetyLimits', feature_scales: 'Mapping[str, float]', minimum_dwell_s: 'float' = 0.0, interference: 'float' = 0.15, risk_weight: 'float' = 0.5, temperature: 'float' = 0.25, seed: 'int' = 7) -> 'None'`**: Recommend among pre-tuned PID profiles using CCQDF context scoring.
   - `recommend(self, context: 'MotorContext', *, now_s: 'float') -> 'PIDRecommendation'`: Return a profile recommendation only; never send a motor command.
 - **class `QuantumRobotVLA(vla: 'TinyVLA', gate: 'object' = None, slot: 'object' = <factory>, state_mode: 'str' = 'kalman + MEMS + quantum', solver: 'str' = 'exact') -> None`**: Quantum-robotics VLA (QR-VLA): one grounding model and three slots.
@@ -671,7 +671,7 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `reset_input_buffer(self)`:
   - `write(self, data)`:
 - **class `SimulatedHardware(faults=(), seed=0, theta0=0.0, drop_telemetry_at=None, **kw)`**: The simulator behind the :class:`MotorHardware` interface.
-  - `enable(self)`:
+  - `enable(self, since=None)`:
   - `read(self)`:
   - `stop(self)`:
   - `write(self, u)`:
@@ -891,7 +891,7 @@ Bloch-sphere visualisation: watch qubits evolve in 3D.
 
 ## `quantum_mind.data`
 
-Published aggregate data used in the examples and tests.
+Published human data used in the examples and tests.
 
 - `CLINTON_GORE` (constant)
 - `proportions_to_counts(props, n)`: Turn proportions into binary counts.

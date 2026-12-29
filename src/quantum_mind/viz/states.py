@@ -25,6 +25,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import numpy as np
 
+from .._optional import require
+
 __all__ = ['bloch_vector', 'state_from_bloch', 'reduced_density', 'reduced_density_pair', 'concurrence',
            'entanglement_summary', 'bloch_vectors', 'Trajectory',
            'circuit_trajectory', 'belief_trajectory', 'rotation_trajectory', 'bloch_tomography',
@@ -279,6 +281,7 @@ def _fractional(U, t):
 
 def _unitary_of(op):
     """Matrix of a Qiskit instruction."""
+    require('qiskit')
     from qiskit.quantum_info import Operator
     return Operator(op).data
 
@@ -304,6 +307,7 @@ def circuit_trajectory(qc, steps=12, initial=None):
     Trajectory
         With the full state stored in every frame.
     """
+    require('qiskit')
     from qiskit import QuantumCircuit, transpile
     from ..quantum.statevector import apply_matrix
     n = qc.num_qubits

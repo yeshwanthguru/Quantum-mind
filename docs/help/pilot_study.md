@@ -56,7 +56,7 @@ commit files with real participants' answers to a public repository unless the c
 ## Operator console (Wizard of Oz)
 
 ```bash
-quantum-mind-pilot console --log-dir pilot_runs        # then open http://127.0.0.1:8765/ on the same computer
+quantum-mind-pilot console --log-dir pilot_runs        # then open http://127.0.0.1:8766/ on the same computer
 ```
 
 A local web console for the person running the robot. It suggests balanced conditions for the next
