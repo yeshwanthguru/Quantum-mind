@@ -4,6 +4,11 @@
 
 ### Added
 
+- `quantum_mind.families.dynamics.zeno_reanalysis` and `benchmarks/zeno_reanalysis_benchmark.py`: the model of Yearsley & Pothos (2016), as far as open sources state
+  it, next to classical chains with the same options (misreport, discount, differences between people). On whole answer sequences the chains
+  lead by 57 AIC points or more, in all 20 robustness cells. **On survival and up to the first "guilty" answer they do not:** the original model ties with a
+  classical chain of equal size. Whether a projective-strength slowing is rejected depends on the outcome and on allowing misreports, so the
+  earlier statement in the 3.2.0 notes and manuscript was too general. The full text of the original article has not been checked yet.
 - `quantum_mind.applications.ask_planning`: when to ask and when to act, planned exactly with any model of repeated judgements, and the cost of
   planning with the wrong one; `benchmarks/wrong_human_model_benchmark.py` with its protocol. With models fitted to 940 real people, planning with the qubit when
   people follow the reset chain, or the reverse, loses 0.003 to 0.005 of a worst error (simulated people). On 775 held-out real people the qubit's

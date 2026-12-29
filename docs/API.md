@@ -194,6 +194,25 @@ Path-level models of repeated yes/no judgements: the likelihood of a person's wh
   - `path_probs(self, paths, weights)`: Probability of each path.
 - **class `WeakMeasurementQubit(discount=False, nodes=None, grid=100, **params)`**: Qubit rotated by the evidence and measured unsharply by each judgement.
 
+## `quantum_mind.families.dynamics.zeno_reanalysis`
+
+Re-analysis of repeated judgements: the original quantum Zeno model next to classical chains, with differences between people.
+
+- **class `BayesianSwitch(discount=False, nodes=None, grid=100, **params)`**: The original classical rival: belief follows the evidence whether or not it is asked for; answers are misreported with ``eps``.
+- `first_judgement_counts(counts, pieces=12)`: Each person's first judgement only, as one-question schedules: nothing can have been disturbed by an earlier judgement.
+- `first_switch_counts(counts, pieces=12)`: Answers up to and including the first "yes", as shorter schedules; what follows a switch is dropped.
+- `fit_published(rates, weights, classical=False, order=2.0)`: Least-squares fit of :func:`published_survival`, as in the original study.
+- `fit_zeno(cls, counts, weights, discount=False, fixed=None, free=(), starts=None, nodes=None, polish=True)`: Maximum likelihood with quasi-Newton steps from several starts and a simplex polish.
+- `last_answer_counts(counts)`: Counts of the last answer only, as ``(J, 'last', answer)``.
+- `next_answer_probs(model, answers, weights, pieces=12)`: Probability of "yes" at each question given the person's earlier answers.
+- `OFF` (constant)
+- **class `PooledMarkov(discount=False, nodes=None, grid=100, **params)`**: :class:`~quantum_mind.families.dynamics.paths.MarkovSwitching` with misreport and differences between people.
+- **class `PooledResetChain(discount=False, nodes=None, grid=100, **params)`**: :class:`~quantum_mind.families.dynamics.paths.ResetChain` with misreport and differences between people.
+- `published_survival(blocks, theta, beta, eps, weights, classical=False, order=2.0)`: The published two-term formula for "every judgement so far said innocent" (from excerpts, not checked in the full text).
+- `STARTS` (constant)
+- `survival_counts(counts)`: The outcome of the original study from path counts: all judgements "no" (kept as a path) or anything else (``(J, 'other')``).
+- **class `ZenoQubit(discount=False, nodes=None, grid=100, **params)`**: The original two-state quantum model, for whole sequences, with differences between people.
+
 ## `quantum_mind.families.perception`
 
 Bistable perception: quantum Zeno model versus Markov switching and gamma renewal (see README.md).

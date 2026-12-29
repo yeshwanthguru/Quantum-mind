@@ -1,0 +1,210 @@
+[
+ {
+  "truth": "Reset chain",
+  "spread": 0.0,
+  "reps": 30,
+  "true": {
+   "rate": 0.9491882300938422,
+   "shape": 1.4181893754471424,
+   "back": 0.03190106242084874,
+   "eps": 0.0014033041767313563,
+   "spread": 0.0,
+   "response_sd": 0.0,
+   "power": 1.0,
+   "order": 2.0,
+   "beta": 0.01427599737367563
+  },
+  "winners": {
+   "Reset chain, misreport": 29,
+   "Reset chain, pooled, both": 1,
+   "Qubit, square-root POVM, misreport": 0,
+   "Qubit, square-root POVM, pooled, both": 0
+  },
+  "right_class": 30,
+  "recovered": {
+   "rate": {
+    "median": 0.9572061022470996,
+    "low": 0.6823254811842816,
+    "high": 1.3686366696312864
+   },
+   "shape": {
+    "median": 1.4728683351875045,
+    "low": 1.2100758398704754,
+    "high": 1.8681024172838139
+   },
+   "back": {
+    "median": 0.022935759309717918,
+    "low": 0.0003871436706398351,
+    "high": 0.04433884020811666
+   },
+   "beta": {
+    "median": 0.016640137543695612,
+    "low": 0.0032659074881194873,
+    "high": 0.029899122779758452
+   },
+   "spread": {
+    "median": 0.20377276928339066,
+    "low": 0.001,
+    "high": 0.5650873952279086
+   },
+   "response_sd": {
+    "median": 0.6502592994877245,
+    "low": 0.003979060827330935,
+    "high": 3.675240889378475
+   }
+  }
+ },
+ {
+  "truth": "Reset chain",
+  "spread": 0.5,
+  "reps": 30,
+  "true": {
+   "rate": 0.9491882300938422,
+   "shape": 1.4181893754471424,
+   "back": 0.03190106242084874,
+   "eps": 0.0014033041767313563,
+   "spread": 0.5,
+   "response_sd": 0.5,
+   "power": 1.0,
+   "order": 2.0,
+   "beta": 0.01427599737367563
+  },
+  "winners": {
+   "Reset chain, misreport": 22,
+   "Reset chain, pooled, both": 8,
+   "Qubit, square-root POVM, misreport": 0,
+   "Qubit, square-root POVM, pooled, both": 0
+  },
+  "right_class": 30,
+  "recovered": {
+   "rate": {
+    "median": 0.9682107388768898,
+    "low": 0.6039448919318767,
+    "high": 1.442506743550117
+   },
+   "shape": {
+    "median": 1.4126455784181011,
+    "low": 1.1494708788799912,
+    "high": 1.8345765133547849
+   },
+   "back": {
+    "median": 0.021890015950443625,
+    "low": 0.0036643403308854183,
+    "high": 0.04391001238756522
+   },
+   "beta": {
+    "median": 0.014670100825901491,
+    "low": 0.003967821754164271,
+    "high": 0.03257701713099534
+   },
+   "spread": {
+    "median": 0.41377842145854477,
+    "low": 0.001,
+    "high": 0.793527011708945
+   },
+   "response_sd": {
+    "median": 0.030986761424941178,
+    "low": 0.003009109444876296,
+    "high": 3.3800592584943443
+   }
+  }
+ },
+ {
+  "truth": "Qubit, square-root POVM",
+  "spread": 0.0,
+  "reps": 30,
+  "true": {
+   "theta": 1.2441756329380376,
+   "eps": 0.010521691049968961,
+   "coherence": 1.0,
+   "spread": 0.0,
+   "response_sd": 0.0,
+   "power": 1.0,
+   "order": 2.0,
+   "beta": 0.0219723096352462
+  },
+  "winners": {
+   "Reset chain, misreport": 1,
+   "Reset chain, pooled, both": 0,
+   "Qubit, square-root POVM, misreport": 29,
+   "Qubit, square-root POVM, pooled, both": 0
+  },
+  "right_class": 29,
+  "recovered": {
+   "theta": {
+    "median": 1.2336821740042128,
+    "low": 1.117247981948614,
+    "high": 1.362802104031674
+   },
+   "eps": {
+    "median": 0.011006647445276749,
+    "low": 0.004445367137843722,
+    "high": 0.014416578466737039
+   },
+   "beta": {
+    "median": 0.022116679188286286,
+    "low": 0.015129112205733626,
+    "high": 0.030115756818291543
+   },
+   "spread": {
+    "median": 0.001,
+    "low": 0.001,
+    "high": 0.16192996756732425
+   },
+   "response_sd": {
+    "median": 0.002271524161332595,
+    "low": 0.001,
+    "high": 1.134451645310324
+   }
+  }
+ },
+ {
+  "truth": "Qubit, square-root POVM",
+  "spread": 0.5,
+  "reps": 30,
+  "true": {
+   "theta": 1.2441756329380376,
+   "eps": 0.010521691049968961,
+   "coherence": 1.0,
+   "spread": 0.5,
+   "response_sd": 0.5,
+   "power": 1.0,
+   "order": 2.0,
+   "beta": 0.0219723096352462
+  },
+  "winners": {
+   "Reset chain, misreport": 0,
+   "Reset chain, pooled, both": 0,
+   "Qubit, square-root POVM, misreport": 0,
+   "Qubit, square-root POVM, pooled, both": 30
+  },
+  "right_class": 30,
+  "recovered": {
+   "theta": {
+    "median": 1.2480716844892181,
+    "low": 1.103191852869613,
+    "high": 1.3736171269733342
+   },
+   "eps": {
+    "median": 0.010025838361750618,
+    "low": 0.005442805774452221,
+    "high": 0.017445883359838595
+   },
+   "beta": {
+    "median": 0.02120544377523327,
+    "low": 0.014381414413556731,
+    "high": 0.034499156511808446
+   },
+   "spread": {
+    "median": 0.4869155536010177,
+    "low": 0.405448491486561,
+    "high": 0.5603018958186483
+   },
+   "response_sd": {
+    "median": 0.007413075849546483,
+    "low": 0.0018878573268004562,
+    "high": 1.1801222848036264
+   }
+  }
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "whole sequence": {
+  "1": {
+   "Reset chain": {
+    "observed": 33.13017911779525,
+    "low": 14.967855217867093,
+    "high": 65.22096745450641,
+    "share_chain": 1.0
+   },
+   "Markov switching": {
+    "observed": 26.06956901176204,
+    "low": 2.7491541421251555,
+    "high": 59.352458993753494,
+    "share_chain": 0.98
+   }
+  },
+  "2": {
+   "Reset chain": {
+    "observed": 23.949238664980385,
+    "low": 5.72832287463221,
+    "high": 52.12953384312662,
+    "share_chain": 1.0
+   },
+   "Markov switching": {
+    "observed": 16.097349062119747,
+    "low": -8.719099408694927,
+    "high": 45.739911766639516,
+    "share_chain": 0.88
+   }
+  }
+ },
+ "first switch": {
+  "1": {
+   "Reset chain": {
+    "observed": -3.33943063580125,
+    "low": -6.251477604959436,
+    "high": 0.4774828025638857,
+    "share_chain": 0.04
+   },
+   "Markov switching": {
+    "observed": -5.568893886900469,
+    "low": -18.888899918794642,
+    "high": 0.6580302762428003,
+    "share_chain": 0.05
+   }
+  },
+  "2": {
+   "Reset chain": {
+    "observed": -3.2996705242794633,
+    "low": -6.04957495301735,
+    "high": 1.1763238799336702,
+    "share_chain": 0.07
+   },
+   "Markov switching": {
+    "observed": -7.316709977649907,
+    "low": -22.361225224856366,
+    "high": 0.7258011907101363,
+    "share_chain": 0.05
+   }
+  }
+ }
+}

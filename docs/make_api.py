@@ -17,6 +17,7 @@ MODULES = [
     'quantum_mind.families.qlbn',
     'quantum_mind.families.dynamics',
     'quantum_mind.families.dynamics.paths',
+    'quantum_mind.families.dynamics.zeno_reanalysis',
     'quantum_mind.families.perception',
     'quantum_mind.applications.robotics',
     'quantum_mind.applications.intent',

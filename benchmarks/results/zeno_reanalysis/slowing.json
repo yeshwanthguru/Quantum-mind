@@ -1,0 +1,146 @@
+[
+ {
+  "outcome": "whole sequence",
+  "experiment": 1,
+  "discount": false,
+  "misreport": false,
+  "shape": 1.0876908134195367,
+  "p_1": 0.3689473895546027,
+  "p_2": 8.815712499031952e-20
+ },
+ {
+  "outcome": "whole sequence",
+  "experiment": 1,
+  "discount": false,
+  "misreport": true,
+  "shape": 1.1455724476290772,
+  "p_1": 0.14969536501598768,
+  "p_2": 3.1509296714105125e-16
+ },
+ {
+  "outcome": "whole sequence",
+  "experiment": 1,
+  "discount": true,
+  "misreport": false,
+  "shape": 1.0894115654485783,
+  "p_1": 0.3606879767520196,
+  "p_2": 2.5267488345591207e-09
+ },
+ {
+  "outcome": "whole sequence",
+  "experiment": 1,
+  "discount": true,
+  "misreport": true,
+  "shape": 1.1475005943729295,
+  "p_1": 0.14528768603415032,
+  "p_2": 1.493392428985062e-07
+ },
+ {
+  "outcome": "whole sequence",
+  "experiment": 2,
+  "discount": false,
+  "misreport": false,
+  "shape": 1.1095418714419467,
+  "p_1": 0.22545998653208188,
+  "p_2": 1.2065770113282128e-21
+ },
+ {
+  "outcome": "whole sequence",
+  "experiment": 2,
+  "discount": false,
+  "misreport": true,
+  "shape": 1.1236951415013061,
+  "p_1": 0.17949264790967231,
+  "p_2": 4.687600295774697e-20
+ },
+ {
+  "outcome": "whole sequence",
+  "experiment": 2,
+  "discount": true,
+  "misreport": false,
+  "shape": 1.389524339422138,
+  "p_1": 0.015941951785383688,
+  "p_2": 0.0011672496047150144
+ },
+ {
+  "outcome": "whole sequence",
+  "experiment": 2,
+  "discount": true,
+  "misreport": true,
+  "shape": 1.4181893754471424,
+  "p_1": 0.011338009232396204,
+  "p_2": 0.0024673945522029
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 1,
+  "discount": false,
+  "misreport": false,
+  "shape": 1.1182366298286501,
+  "p_1": 0.23204720477607216,
+  "p_2": 4.409718016460951e-18
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 1,
+  "discount": false,
+  "misreport": true,
+  "shape": 1.4805070991636038,
+  "p_1": 0.042188143479960735,
+  "p_2": 0.04278916026326538
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 1,
+  "discount": true,
+  "misreport": false,
+  "shape": 1.120063291821856,
+  "p_1": 0.22595606834448326,
+  "p_2": 1.8339965088323298e-08
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 1,
+  "discount": true,
+  "misreport": true,
+  "shape": 1.5678236043466554,
+  "p_1": 0.03974635278625248,
+  "p_2": 0.48467650795417383
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 2,
+  "discount": false,
+  "misreport": false,
+  "shape": 1.106837871674332,
+  "p_1": 0.237415867127994,
+  "p_2": 9.721150313187697e-22
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 2,
+  "discount": false,
+  "misreport": true,
+  "shape": 1.1068378672056085,
+  "p_1": 0.23741586712635118,
+  "p_2": 4.0507940377555615e-07
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 2,
+  "discount": true,
+  "misreport": false,
+  "shape": 1.384604241890684,
+  "p_1": 0.0173444237270722,
+  "p_2": 0.0010693270553632749
+ },
+ {
+  "outcome": "first switch",
+  "experiment": 2,
+  "discount": true,
+  "misreport": true,
+  "shape": 1.6549583775383807,
+  "p_1": 0.014170745946820046,
+  "p_2": 0.49391470673847393
+ }
+]
