@@ -1,5 +1,17 @@
 # Progress log
 
+## Whole-library paper: judgement, asking, planning
+
+- Question: when does a quantum-like model or quantum algorithm beat an equally strong classical one, and does it matter for a robot's decision?
+- Built: `zeno_reanalysis` (the original model of Yearsley & Pothos, 2016, next to classical chains), `ask_planning` (cost of planning with the wrong
+  human model), `fair_benchmark` (QAOA and classical solvers at an equal budget), each with benchmark, stored results, tests and a plan or protocol.
+- Data error found and fixed: the evidence strengths followed the spreadsheet's alphabetical columns, not the reading order. All affected analyses
+  were run again. Whole-sequence rankings did not change; margins and the p values for the strength of slowing did.
+- The accepted manuscript of the original article was read; its Bayes factors are reproduced. Its survival formula omits an interference term.
+- Paper: `paper/manuscript.md`; figures from stored results: `python paper/figures.py`.
+- For a person: read and own every claim; check the publisher's version of the original article; consider asking its authors for comments;
+  preregister a replication; check the target journal's policies, including on tools used in preparing the manuscript; submit.
+
 ## Whole answer sequences and better designs (after the queue)
 
 Built after a literature check of six ideas. None was new in its broad form; the open gap was an analysis of the public Zeno data
@@ -10,8 +22,7 @@ a classical backbone were **not** built: close work already exists.
   (`paper/manuscript.md`).
 - Found (real data, exploratory): two classical chains of answers beat the weak-measurement qubit in both experiments; paired
   prediction tests are not significant after correction. An interim comparison without the chains favoured the qubit over the accumulators.
-- Before submission: read the full text of Yearsley & Pothos (2016) and compare their model, outcome and exclusions; repeat the
-  literature search; preregister a replication.
+- Superseded in part by the section above (evidence order, comparison on the original outcome).
 
 ## Final summary
 

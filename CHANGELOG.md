@@ -5,10 +5,10 @@
 ### Added
 
 - `quantum_mind.computing.fair_benchmark` and `benchmarks/qaoa_evaluation_choices_benchmark.py`: QAOA and classical solvers on four robot problems with the same
-  number of evaluated candidates (simulated, 16 to 18 qubits), and how eleven common evaluation choices change the verdict. Penalty QAOA does worse than
-  random feasible plans. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations or fewer.
-- `quantum_mind.families.dynamics.zeno_reanalysis` and `benchmarks/zeno_reanalysis_benchmark.py`: the model of Yearsley & Pothos (2016), as far as open sources state
-  it, next to classical chains with the same options (misreport, discount, differences between people). On whole answer sequences the chains
+  number of evaluated candidates (simulated, 16 to 18 qubits), and how eleven common evaluation choices change the verdict. Penalty QAOA of depth 2 does worse than
+  random feasible plans. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations.
+- `quantum_mind.families.dynamics.zeno_reanalysis` and `benchmarks/zeno_reanalysis_benchmark.py`: the model of Yearsley & Pothos (2016)
+  next to classical chains with the same options (misreport, discount, differences between people). On whole answer sequences the chains
   lead (by 43 AIC points over the better qubit, like for like, and in all 20 robustness cells). **On survival and up to the first "guilty" answer they do not:** the original model ties with a
   classical chain of equal size. Whether a projective-strength slowing is rejected depends on the outcome and on allowing misreports, so the
   earlier statement in the 3.2.0 notes and manuscript was too general. The formulas follow the accepted manuscript, whose Bayes factors are reproduced from

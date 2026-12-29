@@ -355,14 +355,15 @@ def likelike():
         ('Reset chain', 'Reset chain', {}),
         ('Reset chain, no returns', 'Reset chain', {'back': 0.0}),
         ('Reset chain, no returns, shape 2', 'Reset chain', {'back': 0.0, 'shape': 2.0}),
+        ('Reset chain, shape 2', 'Reset chain', {'shape': 2.0}),
         ('Markov switching', 'Markov switching', {}),
         ('Markov switching, no returns', 'Markov switching', {'down': 1e-4}),
     ] + [(q, q, {}) for q in QUBITS]
     out: dict = {}
     for o, g in OUTCOMES.items():
         for label, m, fixed in rows:
-            if fixed and o in ('whole sequence', 'last answer'):
-                continue  # returns matter there
+            if fixed and 'shape' not in fixed and o in ('whole sequence', 'last answer'):
+                continue  # returns matter there; the chains of shape 2 are kept as the rivals of equal size
             out.setdefault(o, {})[label] = [
                 unit(
                     '%s|%s|%d' % (o, label, e),

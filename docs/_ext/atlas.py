@@ -163,7 +163,7 @@ PAGES['quantum_like'] = ('Quantum-like families',
                                                 'quantum_mind.families.dynamics.paths.BoundedRotationQubit'],
       'The probability of every answer a person gives, on any question schedule. An unsharp measurement partly collapses the '
       'belief qubit at each answer. On real data (Yearsley & Pothos, 2016) two classical chains of answers fit better in both '
-      'experiments, and questions do not measurably slow the switch.',
+      'experiments; whether questions slow the switch depends on the assumed discount of evidence.',
       '''flowchart LR
     s0["belief: initial answer"]:::hum --> R["evidence rotates the qubit<br/>angle differs between people"]:::op
     R --> K["unsharp judgement<br/>K(yes), K(no), error ε"]:::op

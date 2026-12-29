@@ -111,12 +111,15 @@ All models with discount and misreport, nobody pooled. Outcomes after "whole seq
 | outcome | model | k | exp. 1 log-lik | exp. 2 log-lik | exp. 1 AIC | exp. 2 AIC | summed AIC | behind the best |
 |---|---|---|---|---|---|---|---|---|
 | whole sequence | Reset chain | 5 | -538.67 | -615.27 | 1087.3 | 1240.5 | 2327.9 | 0.0 |
+| whole sequence | Reset chain, no returns, shape 2 | 3 | -557.37 | -641.48 | 1120.7 | 1289.0 | 2409.7 | 81.8 |
+| whole sequence | Reset chain, shape 2 | 4 | -549.61 | -617.50 | 1107.2 | 1243.0 | 2350.2 | 22.3 |
 | whole sequence | Markov switching | 4 | -543.88 | -621.45 | 1095.8 | 1250.9 | 2346.6 | 18.8 |
 | whole sequence | Qubit, collapse + misreport | 3 | -567.09 | -631.12 | 1140.2 | 1268.2 | 2408.4 | 80.5 |
 | whole sequence | Qubit, square-root POVM | 3 | -554.41 | -625.01 | 1114.8 | 1256.0 | 2370.8 | 43.0 |
 | first switch | Reset chain | 5 | -483.24 | -569.01 | 976.5 | 1148.0 | 2124.5 | 7.9 |
 | first switch | Reset chain, no returns | 4 | -483.29 | -569.01 | 974.6 | 1146.0 | 2120.6 | 4.0 |
 | first switch | Reset chain, no returns, shape 2 | 3 | -483.29 | -569.02 | 972.6 | 1144.0 | 2116.6 | 0.0 |
+| first switch | Reset chain, shape 2 | 4 | -483.25 | -569.02 | 974.5 | 1146.0 | 2120.5 | 3.9 |
 | first switch | Markov switching | 4 | -485.63 | -573.33 | 979.3 | 1154.7 | 2133.9 | 17.3 |
 | first switch | Markov switching, no returns | 3 | -485.63 | -573.33 | 977.3 | 1152.7 | 2129.9 | 13.3 |
 | first switch | Qubit, collapse + misreport | 3 | -483.30 | -569.00 | 972.6 | 1144.0 | 2116.6 | 0.0 |
@@ -124,14 +127,17 @@ All models with discount and misreport, nobody pooled. Outcomes after "whole seq
 | survival | Reset chain | 5 | -284.02 | -340.05 | 578.0 | 690.1 | 1268.1 | 8.0 |
 | survival | Reset chain, no returns | 4 | -284.02 | -340.05 | 576.0 | 688.1 | 1264.1 | 4.0 |
 | survival | Reset chain, no returns, shape 2 | 3 | -284.03 | -340.05 | 574.1 | 686.1 | 1260.2 | 0.1 |
+| survival | Reset chain, shape 2 | 4 | -284.03 | -340.05 | 576.1 | 688.1 | 1264.2 | 4.1 |
 | survival | Markov switching | 4 | -285.95 | -343.98 | 579.9 | 696.0 | 1275.9 | 15.8 |
 | survival | Markov switching, no returns | 3 | -285.95 | -343.98 | 577.9 | 694.0 | 1271.9 | 11.8 |
 | survival | Qubit, collapse + misreport | 3 | -284.04 | -340.04 | 574.1 | 686.1 | 1260.2 | 0.1 |
 | survival | Qubit, square-root POVM | 3 | -284.01 | -340.04 | 574.0 | 686.1 | 1260.1 | 0.0 |
-| last answer | Reset chain | 5 | -280.14 | -332.15 | 570.3 | 674.3 | 1244.6 | 7.5 |
-| last answer | Markov switching | 4 | -282.93 | -338.36 | 573.9 | 684.7 | 1258.6 | 21.5 |
-| last answer | Qubit, collapse + misreport | 3 | -280.15 | -332.38 | 566.3 | 670.8 | 1237.1 | 0.0 |
-| last answer | Qubit, square-root POVM | 3 | -280.34 | -332.23 | 566.7 | 670.5 | 1237.1 | 0.1 |
+| last answer | Reset chain | 5 | -280.14 | -332.15 | 570.3 | 674.3 | 1244.6 | 7.9 |
+| last answer | Reset chain, no returns, shape 2 | 3 | -280.15 | -332.20 | 566.3 | 670.4 | 1236.7 | 0.0 |
+| last answer | Reset chain, shape 2 | 4 | -280.15 | -332.20 | 568.3 | 672.4 | 1240.7 | 4.0 |
+| last answer | Markov switching | 4 | -282.93 | -338.36 | 573.9 | 684.7 | 1258.6 | 21.9 |
+| last answer | Qubit, collapse + misreport | 3 | -280.15 | -332.38 | 566.3 | 670.8 | 1237.1 | 0.4 |
+| last answer | Qubit, square-root POVM | 3 | -280.34 | -332.23 | 566.7 | 670.5 | 1237.1 | 0.4 |
 
 ## Strength of slowing (real data)
 
