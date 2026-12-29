@@ -140,7 +140,7 @@ class QubitMachine(ClassicalMachine):
         self.rho, self.K = np.asarray(rho, complex), np.asarray(K, complex)
         if self.rho.shape != (2, 2) or self.K.ndim != 4 or self.K.shape[0] != 2 or self.K.shape[2:] != (2, 2):
             raise ValueError('need a 2 x 2 state and Kraus operators of shape (2, r, 2, 2)')
-        if not np.isclose(np.trace(self.rho).real, 1) or np.linalg.eigvalsh(self.rho).min() < -1e-9:
+        if not np.isclose(np.trace(self.rho).real, 1) or np.any(np.linalg.eigvalsh(self.rho) < -1e-9):
             raise ValueError('rho is not a state')
         if not np.allclose(np.einsum('arji,arjk->ik', self.K.conj(), self.K), np.eye(2)):
             raise ValueError('the Kraus operators do not sum to 1')
@@ -234,7 +234,7 @@ def _objective(kind, d, seqs, w, r):
         q = _softmax(x[:2])
         return q, np.array([1.0, 0, 0, q[0] - q[1]])                  # diagonal without loss: the instrument can absorb a rotation
 
-    def fun(x):
+    def qubit_fun(x):
         _, A, lam, V = unpack(x)
         W = (V * lam ** -0.5) @ V.conj().T
         K = (A @ W).reshape(2, r, 2, 2)
@@ -252,11 +252,11 @@ def _objective(kind, d, seqs, w, r):
         gq = q * (dv[3] * np.array([1.0, -1.0]) - dv[3] * (q[0] - q[1]))
         return -ll, -np.concatenate([gq, gA.real.ravel(), gA.imag.ravel()])
 
-    def build(x):
+    def qubit_build(x):
         _, A, lam, V = unpack(x)
         q, _ = state(x)
         return QubitMachine(np.diag(q), (A @ (V * lam ** -0.5) @ V.conj().T).reshape(2, r, 2, 2))
-    return fun, build
+    return qubit_fun, qubit_build
 
 
 _PATH = ['einsum_path', (0, 1), (0, 2), (0, 1)]
