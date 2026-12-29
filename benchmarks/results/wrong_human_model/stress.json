@@ -1,0 +1,140 @@
+[
+ {
+  "person": "reset chain, shape 1",
+  "yes_asked_once": 0.4271397543932025,
+  "yes_asked_12": 0.5083752463605351,
+  "regret": {
+   "qubit": 0.019278944790968224,
+   "reset chain": -1.4456028966473393e-18,
+   "Markov": 0.006512308821971304,
+   "model-free rule": 0.017483307063697603,
+   "ask once halfway": 0.1601679967948166,
+   "never ask": 0.06960077940041913,
+   "ask once late *": 0.08533715550456607
+  },
+  "largest": {
+   "qubit": 0.20457719240060696,
+   "reset chain": 1.3877787807814457e-17,
+   "Markov": 0.14572049121359498,
+   "model-free rule": 0.14585095207028528,
+   "ask once halfway": 0.42295452557399826,
+   "never ask": 0.332888564704483,
+   "ask once late *": 0.3866229253753136
+  }
+ },
+ {
+  "person": "reset chain, shape 1.5",
+  "yes_asked_once": 0.3402073819342615,
+  "yes_asked_12": 0.19207322143144434,
+  "regret": {
+   "qubit": 0.0004970369748747814,
+   "reset chain": -1.4456028966473392e-19,
+   "Markov": 0.0006167291255981846,
+   "model-free rule": 0.025142293728396315,
+   "ask once halfway": 0.14879994804574317,
+   "never ask": 0.06256054234509266,
+   "ask once late *": 0.06979561410001091
+  },
+  "largest": {
+   "qubit": 0.00519333266132823,
+   "reset chain": 6.938893903907228e-18,
+   "Markov": 0.00519333266132823,
+   "model-free rule": 0.16645172633603497,
+   "ask once halfway": 0.36003697863222517,
+   "never ask": 0.2823153002409334,
+   "ask once late *": 0.3722750812758375
+  }
+ },
+ {
+  "person": "reset chain, shape 2",
+  "yes_asked_once": 0.26682835916765213,
+  "yes_asked_12": 0.05994029897247761,
+  "regret": {
+   "qubit": 0.00023187717143699306,
+   "reset chain": 3.2526065174565133e-19,
+   "Markov": 0.013087449213940852,
+   "model-free rule": 0.06774785345656296,
+   "ask once halfway": 0.13045109603331517,
+   "never ask": 0.058140526880467024,
+   "ask once late *": 0.06909185880123207
+  },
+  "largest": {
+   "qubit": 0.0037450712495104843,
+   "reset chain": 2.7755575615628914e-17,
+   "Markov": 0.0879403064654607,
+   "model-free rule": 0.24796960346841412,
+   "ask once halfway": 0.29265482620676847,
+   "never ask": 0.23739928468488175,
+   "ask once late *": 0.3814506102447552
+  }
+ },
+ {
+  "person": "reset chain, shape 3",
+  "yes_asked_once": 0.15879033558752542,
+  "yes_asked_12": 0.005171679756109688,
+  "regret": {
+   "qubit": 0.0006414044060346449,
+   "reset chain": -6.550388125433256e-19,
+   "Markov": 0.007981345951940362,
+   "model-free rule": 0.06809272026286324,
+   "ask once halfway": 0.09819831371402134,
+   "never ask": 0.03531881541226548,
+   "ask once late *": 0.08330519267100589
+  },
+  "largest": {
+   "qubit": 0.007390726657523189,
+   "reset chain": 2.6020852139652106e-18,
+   "Markov": 0.08161438903918791,
+   "model-free rule": 0.16144729079323228,
+   "ask once halfway": 0.28558172151493477,
+   "never ask": 0.15386446704192266,
+   "ask once late *": 0.3999250178037552
+  }
+ },
+ {
+  "person": "reset chain, shape 4",
+  "yes_asked_once": 0.09183837510766168,
+  "yes_asked_12": 0.0004443599813501645,
+  "regret": {
+   "qubit": 5.6757654616112814e-05,
+   "reset chain": 2.97026220170508e-19,
+   "Markov": 0.0070777324315051265,
+   "model-free rule": 0.029192749293609727,
+   "ask once halfway": 0.09130040697766567,
+   "never ask": 0.014605097237976839,
+   "ask once late *": 0.10841496602697008
+  },
+  "largest": {
+   "qubit": 0.001493987629522249,
+   "reset chain": 1.3877787807814457e-17,
+   "Markov": 0.060370517881669,
+   "model-free rule": 0.09718191949614295,
+   "ask once halfway": 0.28936067082061284,
+   "never ask": 0.09099199465175065,
+   "ask once late *": 0.4133869658633244
+  }
+ },
+ {
+  "person": "projective qubit",
+  "yes_asked_once": 0.32840079238782793,
+  "yes_asked_12": 0.1176507261457084,
+  "regret": {
+   "qubit": 3.0357660829594124e-18,
+   "reset chain": 0.002560634520813573,
+   "Markov": 0.0021426713335141183,
+   "model-free rule": 0.051772178264088385,
+   "ask once halfway": 0.21318059428908967,
+   "never ask": 0.06319572767410507,
+   "ask once late *": 0.06782351871537891
+  },
+  "largest": {
+   "qubit": 5.551115123125783e-17,
+   "reset chain": 0.034623365368310094,
+   "Markov": 0.05349671882709478,
+   "model-free rule": 0.31601888647304366,
+   "ask once halfway": 0.39979860736337025,
+   "never ask": 0.2784967188270948,
+   "ask once late *": 0.3753072932642304
+  }
+ }
+]

@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.3.0 (unreleased)
+
+### Added
+
+- `quantum_mind.applications.ask_planning`: when to ask and when to act, planned exactly with any model of repeated judgements, and the cost of
+  planning with the wrong one; `benchmarks/wrong_human_model_benchmark.py` with its protocol. With models fitted to 940 real people, planning with the qubit when
+  people follow the reset chain, or the reverse, loses 0.003 to 0.005 of a worst error (simulated people). On 775 held-out real people the qubit's
+  decisions cost 0.0046 more than the chain's (95% interval -0.0003 to 0.0097), equivalent within the threshold of 0.02 fixed in advance, although it
+  predicts the next answer worse. No robot was present and the costs are ours.
+
 ## 3.2.0 (2026-12-28)
 
 Version 3.2 adds the trainable quantum-cognition core, a monitoring and self-healing agent for the motor, a state-machine supervisor with an

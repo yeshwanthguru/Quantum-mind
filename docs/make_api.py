@@ -24,6 +24,7 @@ MODULES = [
     'quantum_mind.applications.orchestration',
     'quantum_mind.applications.questioning',
     'quantum_mind.applications.reactive_asking',
+    'quantum_mind.applications.ask_planning',
     'quantum_mind.applications.personalisation',
     'quantum_mind.applications.hierarchical',
     'quantum_mind.study',

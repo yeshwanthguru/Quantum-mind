@@ -351,6 +351,27 @@ Value of a question when asking also changes the person.
   - `should_ask(self, p_yes)`: Whether asking lowers the expected cost.
   - `value(self, p_yes)`: :class:`AskValue` at a belief.
 
+## `quantum_mind.applications.ask_planning`
+
+When to ask and when to act, planned with a model of the person that may be wrong.
+
+- `ASK` (constant)
+- `COMMIT_NO` (constant)
+- `COMMIT_YES` (constant)
+- **class `Costs(false_yes: 'np.ndarray', false_no: 'np.ndarray', ask: 'np.ndarray', delay: 'np.ndarray') -> None`**: Costs of several situations at once; every field is an array of the same length.
+- **class `DephasedQubit(discount=False, nodes=None, grid=100, **params)`**: :class:`~quantum_mind.families.dynamics.paths.WeakMeasurementQubit` that loses its coherence after each answer (ablation).
+- `disagreement(tree, policy, other, joint)`: Probability that two policies choose a different action at some point.
+- `expected_cost(tree, policy, joint, costs)`: Expected cost of a policy when ``joint`` describes the person.
+- **class `HistoryTree(times, horizon=12, forced=False)`**: All histories of a robot that may ask at given times.
+  - `joint(self, model, weights)`: ``[array (histories, 2)]`` by level: probability of the history's answers and of each last answer.
+  - `walk(self, policy)`: Yield ``(level, reached, code)`` for a policy (boolean and integer arrays, histories by situations).
+- `largest_tv(tree, joint, other)`: Largest :func:`policy_tv` over all policies: how different two people can be made to look by asking.
+- `plan(tree, joint, costs)`: Best policy under a model, by dynamic programming.
+- `policy_tv(tree, policy, joint, other)`: Total variation distance between two people under the same policy, over what the robot sees and the last answer.
+- `regret_bound(tree, policy, best, joint, model, costs)`: Upper bound on the regret of ``policy`` against ``best`` (see the module notes).
+- `rule_policy(tree, asks=(), kind='last', default=0)`: Policy of a simple rule that uses no model.
+- `WAIT` (constant)
+
 ## `quantum_mind.applications.personalisation`
 
 Personalised human models: start from the population, adapt to each person.
