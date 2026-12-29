@@ -7,6 +7,7 @@ from quantum_mind.data.zeno_judgements import EVIDENCE_STRENGTH, load_zeno_judge
 from quantum_mind.families.dynamics.paths import MarkovSwitching, ResetChain, WeakMeasurementQubit, all_paths, simulate_paths
 from quantum_mind.families.dynamics.zeno_reanalysis import (
     OFF,
+    ORIGINAL,
     BayesianSwitch,
     PooledMarkov,
     PooledResetChain,
@@ -106,6 +107,28 @@ def test_collapse_with_misreport_is_a_classical_hidden_chain_and_contains_the_pu
         assert 0 <= p - f + 1e-12 < 0.005  # it drops the terms of higher order
 
 
+def test_published_bayes_factors_are_reproduced_from_the_published_parameters():
+    w = np.array(ORIGINAL['strength'])
+    for e, published in ((1, 3.4e5), (2, 3.2e3)):
+        p, recs, sse = ORIGINAL[e], [r for r in load_zeno_judgements() if r['experiment'] == e], {}
+        for classical in (False, True):
+            sse[classical] = 0.0
+            for J in (1, 2, 3, 4, 6, 12):
+                y = np.mean([1 - max(r['answers']) for r in recs if r['judgements'] == J])
+                f = published_survival((12 // J,) * J, p['alpha'] * w.sum(), p['beta'], p['eps'], w, classical=classical)
+                sse[classical] += (f - y) ** 2
+        assert 0.5 < (sse[True] / sse[False]) ** 3 / published < 2          # the published parameters are rounded
+
+
+def test_the_published_formula_omits_an_interference_term_of_lower_order():
+    b, w = 0.5, np.ones(2)
+    cross = 2 * np.cos(b) ** 2 * np.sin(b) ** 2                              # two equal blocks
+    for eps in (1e-3, 1e-5):
+        q = ZenoQubit(**{**OFF, 'theta': 2 * b, 'eps': eps, 'coherence': 1.0}).path_probs([(2, (0, 0))], w)[2, (0, 0)]
+        gap = published_survival((1, 1), 2 * b, 0.0, eps, w) / (1 - eps) - q
+        assert gap == pytest.approx(cross * np.sqrt(eps), rel=0.05)
+
+
 def test_bayesian_switch_follows_the_published_curve_at_every_time():
     m = BayesianSwitch(discount=True, **{**OFF, 'theta': 1.1, 'beta': 0.02, 'eps': 0.0})
     for J in (1, 3, 12):  # without misreport, asking changes nothing
@@ -169,7 +192,7 @@ def test_real_data_ranking_depends_on_the_outcome():
     assert f['all'][1].aic - f['all'][0].aic > 20
     assert abs(f['first'][1].loglik - f['first'][0].loglik) < 3
     old = fit_zeno(PooledResetChain, c, w)
-    assert old.loglik == pytest.approx(-543.30, abs=0.02) and old.k == 3
+    assert old.loglik == pytest.approx(-541.80, abs=0.02) and old.k == 3
 
 
 def test_simulated_person_differences_are_found_only_when_present():

@@ -28,7 +28,8 @@ import numpy as np
 from .drapebot import read_xlsx
 
 __all__ = ['ZENO_CITATION', 'ZENO_FILES', 'COMPREHENSION_KEY', 'load_zeno_judgements', 'derive_from_xlsx',
-           'download_zeno_judgements', 'switch_counts', 'EVIDENCE_STRENGTH', 'path_counts', 'evidence_strength']
+           'download_zeno_judgements', 'switch_counts', 'EVIDENCE_STRENGTH', 'EVIDENCE_RATING',
+           'EVIDENCE_BLOCKS', 'path_counts', 'evidence_strength']
 
 ZENO_CITATION = ("Yearsley, J. M., & Pothos, E. M. (2016). Zeno's paradox in decision-making. Proc. R. Soc. B, 283, 20160291. "
                  'Data: https://doi.org/10.5061/dryad.n0k69 (CC0)')
@@ -41,11 +42,16 @@ ZENO_FILES = {
 }
 #: Correct answers to comprehension questions C1-C6, from the data set's read-me.
 COMPREHENSION_KEY = ('2', '1', '1', '2', '1', '1')
-#: Mean rated strength of the 12 pieces of evidence, from the participants of each experiment (columns D_1 to D_12).
-EVIDENCE_STRENGTH = {
+#: Mean rated strength of the 12 pieces of evidence by spreadsheet column, D_1 to D_12. **The columns are in alphabetical order of the
+#: evidence, not in the order in which people read it**; for the reading order use :data:`EVIDENCE_STRENGTH`.
+EVIDENCE_RATING = {
     1: (3.6344, 4.0920, 4.5660, 4.5590, 4.6108, 4.3797, 6.1038, 5.6274, 6.0189, 4.8632, 4.4693, 6.4623),
     2: (3.3256, 3.9283, 4.4360, 4.1996, 4.3508, 4.2810, 5.9264, 5.4302, 5.7752, 4.7500, 4.3236, 6.0988),
 }
+#: Columns D_n of the four blocks in reading order (Table S1 of the article). The order within a block was random and was not recorded.
+EVIDENCE_BLOCKS = ((5, 2, 3), (4, 8, 6), (7, 1, 9), (10, 11, 12))
+#: Mean rated strength of the evidence in reading order: each piece has the mean of its block, as in the article.
+EVIDENCE_STRENGTH = {e: tuple(sum(r[c - 1] for c in b) / 3 for b in EVIDENCE_BLOCKS for _ in b) for e, r in EVIDENCE_RATING.items()}
 _BUNDLED = Path(__file__).with_name('zeno_judgements.csv')
 
 
@@ -79,7 +85,7 @@ def derive_from_xlsx(path, experiment):
 
 
 def evidence_strength(path):
-    """Mean rating of each of the 12 pieces of evidence in an original spreadsheet (see :data:`EVIDENCE_STRENGTH`)."""
+    """Mean rating of each of the 12 pieces of evidence in an original spreadsheet, by column (see :data:`EVIDENCE_RATING`)."""
     rows = read_xlsx(path, 1)
     cols = [i for i, h in enumerate(rows[0]) if h and str(h).replace('-', '_').startswith('D_')]
     keep = [r for r in rows[2:] if r[rows[0].index('Judgments')] is not None and r[rows[0].index('Final J I')] is not None]

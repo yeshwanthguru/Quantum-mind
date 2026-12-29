@@ -3,8 +3,8 @@
 Real data (Yearsley & Pothos, 2016; CC0): 940 people judged guilt 1 to 12 times while reading 12 pieces of evidence. The plan was
 written before fitting (``results/zeno_reanalysis/PLAN.md``); the analysis is exploratory because the data had been seen.
 
-Stages (``--stage``; each writes its own JSON, finished stages are skipped unless ``--force``): ``published`` (the original fit, formula
-and protocol), ``fits``, ``likelike``, ``slowing``, ``bootstrap``, ``heldout`` (new people, new
+Stages (``--stage``; each writes its own JSON, finished stages are skipped unless ``--force``): ``original`` (the published tests at the published
+parameters), ``published`` (the original fit and protocol), ``fits``, ``likelike``, ``slowing``, ``bootstrap``, ``heldout`` (new people, new
 experiment, next answers), ``robust``, ``recovery`` (simulated).
 One process, about 25 minutes on one core.
 """
@@ -27,6 +27,8 @@ from quantum_mind.data.zeno_judgements import EVIDENCE_STRENGTH, ZENO_CITATION, 
 from quantum_mind.evaluation import holm_bonferroni, log_loss, paired_permutation_test  # noqa: E402
 from quantum_mind.families.dynamics.paths import simulate_paths  # noqa: E402
 from quantum_mind.families.dynamics.zeno_reanalysis import (
+    OFF,
+    ORIGINAL,
     STARTS,
     BayesianSwitch,
     PooledMarkov,
@@ -117,14 +119,7 @@ def published():
                 f = fit_published(use, ww, order=order)
                 a = (f['theta'], f['beta'], f['eps'], ww)
                 q = np.array([published_survival(b, *a, order=order) for b in surv])
-                c = np.array(
-                    [
-                        published_survival(b, *a, classical=True, order=order)
-                        if len(b) == 1
-                        else _classical_survival(len(b), *a, order)
-                        for b in surv
-                    ]
-                )
+                c = np.array([published_survival(b, *a, classical=True, order=order) for b in surv])
                 y = np.array(list(surv.values()))
                 sq, sc = float(((q - y) ** 2).sum()), float(((c - y) ** 2).sum())
                 res['rows'].append(
@@ -167,9 +162,36 @@ def published():
     return out
 
 
-def _classical_survival(J, theta, beta, eps, w, order):
-    c = np.cos(theta * float((w / w.sum() * np.exp(-beta * np.arange(12) ** order)).sum())) ** 2
-    return float((1 - eps) ** (J + 1) * c + eps * (1 - eps) ** J * (1 - c))
+def original():
+    """The published tests at the published parameters: their two formulas, and the model that eq. 3 approximates."""
+    out = {}
+    w = np.array(ORIGINAL['strength'])
+    for e in (1, 2):
+        recs, par = records(e), ORIGINAL[e]
+        a = (par['alpha'] * w.sum(), par['beta'], par['eps'], w)
+        many = np.array([r['answers'] for r in recs if r['judgements'] == 12])
+        tests = {
+            'schedules': ([(12 // J,) * J for J in JS], [float(np.mean([1 - max(r['answers']) for r in recs if r['judgements'] == J])) for J in JS]),
+            'after each of 12': ([(1,) * t for t in range(1, 13)], [float(np.mean(many[:, :t].sum(1) == 0)) for t in range(1, 13)]),
+        }
+
+        def full(coherence, blocks, a=a, par=par):
+            m = ZenoQubit(discount=True, **{**OFF, 'theta': a[0], 'beta': par['beta'], 'eps': par['eps'], 'coherence': coherence})
+            k = (tuple(int(t) for t in np.cumsum(blocks)), (0,) * len(blocks))
+            return (1 - par['eps']) * m.path_probs([k], w)[k]                       # the formula also counts the initial judgement
+
+        out[str(e)] = {}
+        for name, (blocks, y) in tests.items():
+            pred = {
+                'eq. 3 (published)': [published_survival(b, *a) for b in blocks],
+                'full collapse + misreport, all terms': [full(0.0, b) for b in blocks],
+                'square-root POVM, exact (eq. S5)': [full(1.0, b) for b in blocks],
+                'eq. 4 (Bayesian)': [published_survival(b, *a, classical=True) for b in blocks],
+            }
+            sse = {k: float(((np.array(v) - y) ** 2).sum()) for k, v in pred.items()}
+            out[str(e)][name] = dict(observed=y, predicted=pred, sse=sse,
+                                     bayes_factor={k: (sse['eq. 4 (Bayesian)'] / v) ** (len(y) / 2) for k, v in sse.items()})
+    return out
 
 
 def fits():
@@ -476,6 +498,7 @@ def recovery(reps=30):
 
 
 STAGES = {
+    'original': original,
     'published': published,
     'fits': fits,
     'likelike': likelike, 'slowing': slowing,
@@ -492,7 +515,8 @@ def report():
         '# Re-analysis of the Zeno judgements',
         '',
         'Produced by `python benchmarks/zeno_reanalysis_benchmark.py`. Real data: %s. Exploratory; '
-        'see `PLAN.md` for the plan and its amendments. Published numbers and formulas are from excerpts, not from the full text.'
+        'see `PLAN.md` for the plan and its amendments. Published numbers and formulas are from the accepted manuscript '
+        '(https://openaccess.city.ac.uk/id/eprint/13724/).'
         % ZENO_CITATION,
         '',
         'd = with discount. Lower AIC and log loss are better.',
@@ -506,14 +530,19 @@ def report():
             + ['']
         )
 
+    if 'original' in R:
+        L.extend(['## The published tests at the published parameters (real data)', '',
+                  'Published Bayes factors: 3.4e5 and 3.2e3 for the schedules, 8.2e9 and 1.3e9 after each of 12 judgements. Published parameters '
+                  'are rounded.', ''])
+        table(['exp.', 'test', 'prediction', 'squared error', 'Bayes factor against eq. 4'],
+              [[e, t, k, '%.4f' % v, '%.2g' % x['bayes_factor'][k]] for e, d in R['original'].items() for t, x in d.items() for k, v in x['sse'].items()])
     if 'published' in R:
         L.extend(
             [
                 '## The original protocol: fit first judgements, predict survival (real data)',
                 '',
-                'Published values, **from excerpts** (search results; the article could not be opened): exp. 1 alpha 0.091, '
-                'beta 0.10, R2 0.996, Bayes factor 3.4e5; exp. 2 alpha 0.114, beta 0.285, R2 0.99, Bayes '
-                'factor 3.2e3. Exp. 1 is fitted without the point at three pieces.',
+                'Published: exp. 1 alpha 0.091, beta 0.010, eps 0.030, R2 0.996, Bayes factor 3.4e5; exp. 2 alpha 0.114, beta 0.0285, '
+                'eps 0.011, R2 0.99, Bayes factor 3.2e3. Ratings, exponent 2 and exp. 1 without the point at three pieces, as published.',
                 '',
             ]
         )

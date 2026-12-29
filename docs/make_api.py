@@ -40,6 +40,7 @@ MODULES = [
     'quantum_mind.chat',
     'quantum_mind.embodied',
     'quantum_mind.computing',
+    'quantum_mind.computing.fair_benchmark',
     'quantum_mind.sensing',
     'quantum_mind.sensing.ins',
     'quantum_mind.sensing.allan',

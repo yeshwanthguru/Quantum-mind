@@ -186,3 +186,9 @@ def test_order_contextuality_against_the_definition():
     assert not r['contextual_supported']
     with pytest.raises(ValueError):
         order_contextuality({'AB': [1, 2, 3], 'BA': [1, 1, 1, 1]})
+
+
+def test_evidence_strength_is_in_reading_order():
+    # the spreadsheet lists the evidence alphabetically; block means published by the authors: 0.90, 0.98, 1.06, 1.07
+    a, b = (np.array(EVIDENCE_STRENGTH[e]) / np.mean(EVIDENCE_STRENGTH[e]) for e in (1, 2))
+    np.testing.assert_allclose(((a + b) / 2)[::3], [0.90, 0.98, 1.06, 1.07], atol=0.015)

@@ -11,15 +11,18 @@ every option can be switched on alike in the quantum-like and in the classical c
 
 Options are held off with ``fixed``; :func:`fit_zeno` starts from :data:`OFF`, which switches all of them off.
 
-**The original model.** Yearsley and Pothos (2016) start a two-state system in "innocent" and evolve it by
-:math:`U = \exp(-i\sigma_x B)`, :math:`B(t_m, t_n) = \alpha \sum_{j=m+1}^{n} a_j e^{-\beta (j-m-1)^2}`, where a judgement was made at
-:math:`t_m` and :math:`a_j` are the mean ratings (as restated by Rossi, 2020, arXiv:2006.03620, eq. 2). For measurements that are
-diagonal in the answers this equals the real rotation used here. Judgements are imperfect (a POVM). The original article could not
-be opened: the survival formula, the fitting protocol and every published number used here are **from excerpts** shown by a search
-engine and must be checked against the full text. :class:`ZenoQubit` covers two
-readings of the state change with ``coherence``: 1 is the square-root (Lueders) POVM of
+**The original model.** Yearsley and Pothos (2016; accepted manuscript at https://openaccess.city.ac.uk/id/eprint/13724/) start a two-state
+system in "innocent" and evolve it by :math:`U = \exp(-i\sigma_x B)`,
+:math:`B(t_m, t_n) = \alpha \sum_{j=m+1}^{n} a_j e^{-\beta (j-m-1)^2}`,
+where a judgement was made at :math:`t_m` and :math:`a_j` are the mean ratings divided by their overall mean, averaged within blocks of
+three pieces. For measurements that are diagonal in the answers this equals the real rotation used here. Judgements are imperfect: the
+article defines a POVM with the square-root state change (eq. S5) and then approximates its survival probability by two terms (eq. 3,
+:func:`published_survival`). The approximation leaves out an interference term of order :math:`\sqrt\epsilon`, larger than the term of
+order :math:`\epsilon` that it keeps. What was compared with the data is therefore, to a close approximation, full collapse plus misreport.
+
+:class:`ZenoQubit` covers both with ``coherence``: 1 is the square-root (Lueders) POVM, the stated model, as in
 :class:`~quantum_mind.families.dynamics.paths.WeakMeasurementQubit`; 0 is full collapse plus misreport, whose leading terms are the
-published survival formula, :func:`published_survival`. At 0 the model is a hidden two-state Markov chain, so it has a classical twin.
+published formula. At 0 the model is a hidden two-state Markov chain, so it has a classical twin.
 """
 
 from __future__ import annotations
@@ -40,6 +43,7 @@ __all__ = [
     'OFF',
     'STARTS',
     'fit_zeno',
+    'ORIGINAL',
     'published_survival',
     'fit_published',
     'first_judgement_counts',
@@ -49,6 +53,12 @@ __all__ = [
     'next_answer_probs',
 ]
 
+#: Published estimates by experiment (accepted manuscript, p. 8), and the relative strength of the evidence, averaged by block (Table S1).
+ORIGINAL = {
+    1: dict(alpha=0.091, beta=0.010, eps=0.030),
+    2: dict(alpha=0.114, beta=0.0285, eps=0.0110),
+    'strength': tuple(np.repeat([0.90, 0.98, 1.06, 1.07], 3)),
+}
 #: Values that switch every option off.
 OFF = {'eps': 0.0, 'spread': 0.0, 'response_sd': 0.0, 'power': 1.0, 'order': 2.0}
 
@@ -413,11 +423,13 @@ def next_answer_probs(model, answers, weights, pieces=12):
 
 
 def published_survival(blocks, theta, beta, eps, weights, classical=False, order=2.0):
-    r"""The published two-term formula for "every judgement so far said innocent" (from excerpts, not checked in the full text).
+    r"""The published two-term formulas for "every judgement so far said innocent" (Yearsley & Pothos, 2016, eqs. 3 and 4).
 
-    Quantum: :math:`(1-\epsilon)^{n} \prod_i \cos^2 B_i + \epsilon (1-\epsilon)^{n-1} \sin^2 B_J \prod_{i<J} \cos^2 B_i`, where
-    :math:`B_i` is the evidence of block *i*, discounted within the block. Classical: the same with a single
-    :math:`B_C(0, T)`, discounted from the start. ``n = J + 1`` counts the initial judgement, as in the conference version.
+    Quantum: :math:`(1-\epsilon)^{J+1} \prod_i \cos^2 B_i + \epsilon (1-\epsilon)^{J} \sin^2 B_J \prod_{i<J} \cos^2 B_i`, where
+    :math:`B_i` is the evidence of block *i*, discounted within the block. Classical (their Bayesian model): with :math:`C(m, n)`
+    discounted from the start,
+    :math:`(1-\epsilon)^{J+1} \cos^2 C(0, T) + \epsilon (1-\epsilon)^{J} \cos^2 C(0, t_{J-1}) \sin^2 C(t_{J-1}, T)`.
+    The extra factor :math:`1-\epsilon` belongs to the judgement before any evidence.
 
     Parameters
     ----------
@@ -426,11 +438,17 @@ def published_survival(blocks, theta, beta, eps, weights, classical=False, order
     theta : float
         Rotation by all the evidence without discount.
     """
-    w = np.asarray(weights, float) / np.sum(weights)
-    parts = [w[: sum(blocks)]] if classical else np.split(w[: sum(blocks)], np.cumsum(blocks)[:-1])
-    c = np.cos([theta * float((b * np.exp(-beta * np.arange(len(b)) ** order)).sum()) for b in parts]) ** 2
-    n = len(blocks) + 1
-    return float((1 - eps) ** n * c.prod() + eps * (1 - eps) ** (n - 1) * (1 - c[-1]) * c[:-1].prod())
+    w, J = np.asarray(weights, float) / np.sum(weights), len(blocks)
+    w = theta * w[: sum(blocks)]
+    if classical:
+        w = w * np.exp(-beta * np.arange(len(w)) ** order)
+        before, last = w[: len(w) - blocks[-1]].sum(), w[len(w) - blocks[-1] :].sum()
+        kept, missed = np.cos(before + last) ** 2, np.cos(before) ** 2 * np.sin(last) ** 2
+    else:
+        b = np.array([(x * np.exp(-beta * np.arange(len(x)) ** order)).sum() for x in np.split(w, np.cumsum(blocks)[:-1])])
+        earlier = (np.cos(b[:-1]) ** 2).prod()
+        kept, missed = earlier * np.cos(b[-1]) ** 2, earlier * np.sin(b[-1]) ** 2
+    return float((1 - eps) ** (J + 1) * kept + eps * (1 - eps) ** J * missed)
 
 
 def fit_published(rates, weights, classical=False, order=2.0):
@@ -445,7 +463,8 @@ def fit_published(rates, weights, classical=False, order=2.0):
     Returns
     -------
     dict
-        ``theta``, ``alpha`` (per rating point), ``beta``, ``eps``, ``sse``, ``r2`` and ``bic`` = :math:`n \\ln(SSE/n) + 3 \\ln n`.
+        ``theta``, ``alpha`` (per piece of average strength, as published), ``beta``,
+        ``eps``, ``sse``, ``r2`` and ``bic`` = :math:`n \\ln(SSE/n) + 3 \\ln n`.
     """
     y = np.array(list(rates.values()))
 
@@ -468,7 +487,7 @@ def fit_published(rates, weights, classical=False, order=2.0):
     sse, n = float(best.fun) / 1e3, len(y)
     return dict(
         theta=float(best.x[0]),
-        alpha=float(best.x[0] / np.sum(weights)),
+        alpha=float(best.x[0]) / len(weights),
         beta=float(best.x[1]),
         eps=float(best.x[2]),
         sse=sse,

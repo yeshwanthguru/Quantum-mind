@@ -206,9 +206,10 @@ Re-analysis of repeated judgements: the original quantum Zeno model next to clas
 - `last_answer_counts(counts)`: Counts of the last answer only, as ``(J, 'last', answer)``.
 - `next_answer_probs(model, answers, weights, pieces=12)`: Probability of "yes" at each question given the person's earlier answers.
 - `OFF` (constant)
+- `ORIGINAL` (constant)
 - **class `PooledMarkov(discount=False, nodes=None, grid=100, **params)`**: :class:`~quantum_mind.families.dynamics.paths.MarkovSwitching` with misreport and differences between people.
 - **class `PooledResetChain(discount=False, nodes=None, grid=100, **params)`**: :class:`~quantum_mind.families.dynamics.paths.ResetChain` with misreport and differences between people.
-- `published_survival(blocks, theta, beta, eps, weights, classical=False, order=2.0)`: The published two-term formula for "every judgement so far said innocent" (from excerpts, not checked in the full text).
+- `published_survival(blocks, theta, beta, eps, weights, classical=False, order=2.0)`: The published two-term formulas for "every judgement so far said innocent" (Yearsley & Pothos, 2016, eqs. 3 and 4).
 - `STARTS` (constant)
 - `survival_counts(counts)`: The outcome of the original study from path counts: all judgements "no" (kept as a path) or anything else (``(J, 'other')``).
 - **class `ZenoQubit(discount=False, nodes=None, grid=100, **params)`**: The original two-state quantum model, for whole sequences, with differences between people.
@@ -756,6 +757,33 @@ Quantum computing for robot algorithms: robot problems as QUBOs, classical basel
 - **class `SolverResult(x: 'np.ndarray', energy: 'float', method: 'str', info: 'dict' = <factory>) -> None`**: What a solver returns.
 - `tabu_search(qubo, iters=None, tenure=None, restarts=5, seed=0)`: Single-flip tabu search (classical baseline for problems too large to enumerate).
 
+## `quantum_mind.computing.fair_benchmark`
+
+Equal-budget comparison of QAOA variants and classical solvers on robot problems (simulation).
+
+- `annealing_flip(inst, budget, t0, t1, length, multiplier=1.0, runs=200, seed=0)`: Single-flip annealing on the penalty QUBO; a new chain starts every ``length`` evaluations.
+- `annealing_moves(inst, budget, t0, t1, length, runs=200, seed=0)`: Annealing on feasible plans (reassign one block or swap one item): the classical counterpart of the XY mixer.
+- `best_of(p, inst, shots, feasible_only=False)`: Exact success probability and expected loss of the best of ``shots`` independent samples.
+- `branch_and_bound(inst)`: Exact optimum by depth-first branch and bound with a simple additive bound.
+- `constructive_greedy(inst)`: Loss of the plan built by always taking the cheapest next choice, and the number of marginal costs examined.
+- `depolarise(inst, p_full, gates, error, readout=0.0)`: Feasible-plan probabilities after a global depolarising channel and independent readout flips.
+- `descent_flip(inst, budget, multiplier=1.0, runs=200, seed=0)`: Best-improvement single-flip descent with restarts on the penalty QUBO; each step examines (and is charged for) ``n`` flips.
+- **class `Instance(family: 'str', shape: 'tuple', n: 'int', codes: 'np.ndarray', cost: 'np.ndarray', linear: 'np.ndarray', pair: 'np.ndarray', penalty_q: 'np.ndarray', penalty_offset: 'float', default_penalty: 'float', blocks: 'np.ndarray | None' = None, extra: 'object' = None, _cache: 'dict' = <factory>) -> None`**: A robot problem with the complete table of its feasible plans.
+  - `cost_table(self)`: Cost QUBO of all ``2**n`` bit strings.
+  - `loss_table(self)`: Loss of all ``2**n`` bit strings, 1 for infeasible ones.
+  - `neighbours(self)`: Feasible plans one move away (reassign one block, or swap one item), as an index table ``(size, moves)``.
+  - `uniform_bits(self)`: Probability of every feasible plan under uniformly random bit strings (sums to the feasible fraction).
+  - `uniform_feasible(self)`: Uniform distribution over the feasible plans.
+  - `violation_table(self)`: Violation term of all ``2**n`` bit strings (0 exactly on the feasible ones).
+- `make_instance(family, shape, seed, balance=0.3)`: Random instance of a robot problem (simulated data).
+- `qaoa_x_probabilities(inst, gammas, betas, multiplier=1.0, phase_from=None, dtype=<class 'numpy.complex128'>, full=False)`: Probability of every feasible plan (or of all bit strings with ``full``) after penalty QAOA; see :func:`qaoa_x_state`.
+- `qaoa_xy_probabilities(inst, gammas, betas, phase_from=None)`: Probability of every feasible plan after constraint-preserving QAOA; see :func:`qaoa_xy_state`.
+- `randomised_greedy(inst, budget, temperature, runs=200, seed=0, price=None)`: Best of repeated constructions with softmax choices at ``temperature`` (units of ``inst.scale``); loss of every run.
+- `samples_to_99(p_success, unit=1)`: Evaluations until an optimum has been seen with probability 0.99, given the success probability of ``unit`` evaluations.
+- `trained_qaoa(inst, mixer, shots, depth=2, multiplier=1.0, evaluations=16, seed=0, free=False, start=None)`: QAOA trained on one instance with the training shots charged to the budget.
+- `tune(score, low, high, trials=200, explore=60, step=0.12, seed=0)`: Maximise ``score(parameters)`` by random search followed by Gaussian steps from the incumbent.
+- `two_qubit_gates(inst, mixer, depth, multiplier=1.0)`: Two-qubit gates with all-to-all connectivity: two CX per ZZ term and per XY pair, plus the start state for ``mixer='xy'``.
+
 ## `quantum_mind.sensing`
 
 Quantum sensing for robots: sensor models with their quantum limits, and fusion with classical sensors.
@@ -984,8 +1012,10 @@ Repeated guilt judgements from Yearsley and Pothos (2016), "Zeno's paradox in de
 - `COMPREHENSION_KEY` (constant)
 - `derive_from_xlsx(path, experiment)`: One record per participant from an original spreadsheet.
 - `download_zeno_judgements(cache_dir=None, verify=True)`: Download the two original spreadsheets into the cache and return their paths ``{experiment: path}``.
+- `EVIDENCE_BLOCKS` (constant)
+- `EVIDENCE_RATING` (constant)
 - `EVIDENCE_STRENGTH` (constant)
-- `evidence_strength(path)`: Mean rating of each of the 12 pieces of evidence in an original spreadsheet (see :data:`EVIDENCE_STRENGTH`).
+- `evidence_strength(path)`: Mean rating of each of the 12 pieces of evidence in an original spreadsheet, by column (see :data:`EVIDENCE_RATING`).
 - `load_zeno_judgements(paths=None, comprehension_only=False, verify=True)`: Participant records, from the bundled table or from the original spreadsheets.
 - `path_counts(records, experiment=None)`: ``{(J, answers): number of people}``, the data format of :mod:`quantum_mind.families.dynamics.paths`.
 - `switch_counts(records, experiment=None)`: ``{'J=<n>': [guilty, innocent]}`` counts, the data format of the judgement models in the dynamics family.
