@@ -364,10 +364,11 @@ def qq_test(counts):
     for name, c in (('AB', ab), ('BA', ba)):
         if c.shape != (4,) or not np.all(np.isfinite(c)) or np.any(c < 0) or c.sum() <= 0:
             raise ValueError('%s must hold four non-negative counts, not all zero' % name)
-    p1, p2 = (ab[1] + ab[2]) / ab.sum(), (ba[1] + ba[2]) / ba.sum()
-    se = np.sqrt(p1 * (1 - p1) / ab.sum() + p2 * (1 - p2) / ba.sum())
+    n1, n2, d1, d2 = float(ab.sum()), float(ba.sum()), float(ab[1:3].sum()), float(ba[1:3].sum())
+    p1, p2 = d1 / n1, d2 / n2
+    se = np.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
     if se == 0 and p1 != p2:             # everyone agrees within each order but not between them: use the pooled rate
-        p = (ab[1] + ab[2] + ba[1] + ba[2]) / (ab.sum() + ba.sum())
-        se = np.sqrt(p * (1 - p) * (1 / ab.sum() + 1 / ba.sum()))
+        p = (d1 + d2) / (n1 + n2)
+        se = np.sqrt(p * (1 - p) * (1 / n1 + 1 / n2))
     z = (p1 - p2) / se if se > 0 else 0.0
     return float(p1 - p2), float(z), float(2 * norm.sf(abs(z)))
