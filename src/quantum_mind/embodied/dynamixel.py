@@ -327,16 +327,18 @@ class SerialStandIn:
         return self._a
 
     def write(self, data):
-        self.inbuf += data
-        while len(self.inbuf) >= 10:
-            if self.inbuf[:4] != HEADER:
-                del self.inbuf[0]
+        # The bytes are parsed in a local buffer: a signal handler may call stop(), and so write(), in the middle of this.
+        buf, self.inbuf = self.inbuf + data, bytearray()
+        while len(buf) >= 10:
+            if buf[:4] != HEADER:
+                del buf[0]
                 continue
-            need = 7 + (self.inbuf[5] | self.inbuf[6] << 8)
-            if len(self.inbuf) < need:
+            need = 7 + (buf[5] | buf[6] << 8)
+            if len(buf) < need:
                 break
-            pkt, self.inbuf = bytes(self.inbuf[:need]), self.inbuf[need:]
+            pkt, buf = bytes(buf[:need]), buf[need:]
             self._handle(pkt)
+        self.inbuf = buf + self.inbuf
         return len(data)
 
     def reset_input_buffer(self):

@@ -119,6 +119,38 @@ def test_stop_from_a_signal_handler():
         signal.signal(signal.SIGALRM, old)
 
 
+def test_stop_at_every_line_of_a_command():
+    """A signal handler can run between any two lines. Stop at each line in turn that the first command executes."""
+    n, stopped = 0, True
+    while stopped:
+        port = SerialStandIn()
+        motor = DynamixelMotor(port, accel=port.accel, timeout=0.005)
+        lines, stopped = 0, False
+
+        def trace(frame, event, arg, n=n, motor=motor):
+            nonlocal lines, stopped
+            if not frame.f_code.co_filename.endswith('dynamixel.py'):
+                return None
+            if event == 'line':
+                if lines == n:
+                    stopped = True
+                    motor.stop()                                      # tracing is off inside the trace function, so this runs once
+                lines += 1
+            return trace
+
+        old = sys.gettrace()
+        sys.settrace(trace)
+        try:
+            motor.write(0.5)
+        finally:
+            sys.settrace(old)
+        if stopped:
+            motor.write(0.5)
+            assert port.regs['torque_enable'] == 0, 'torque is on after a stop at line event %d' % n
+        n += 1
+    assert n > 100 and port.regs['torque_enable'] == 1                # the last pass ran to the end without a stop
+
+
 def test_a_stop_from_outside_latches_the_runtime_until_a_person_releases_it():
     hw = SimulatedHardware()
     rt = ControlRuntime(hw, pd)

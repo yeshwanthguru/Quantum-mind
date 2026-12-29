@@ -25,6 +25,8 @@
   reading order. It now holds block means in reading order, which agree with the published Table S1; the ratings by column are in `EVIDENCE_RATING`.
   The three analyses that use these weights were run again: the rankings on whole sequences are unchanged, the lead of the chains is smaller
   (43 instead of 57 AIC points), and a projective strength of slowing is rejected less clearly in experiment 2 (p = 0.018 instead of 0.001).
+- `SerialStandIn` (the simulated servo) could raise an `IndexError` when a signal handler called `stop()` in the middle of a packet. The driver was not
+  affected: a new test stops it at every line of a command and checks that the torque is off.
 
 ## 3.2.0 (2026-12-28)
 
