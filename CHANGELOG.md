@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.3.0 (unreleased)
+## 3.3.0 (2026-12-30)
 
 Includes everything listed under 3.2.0, which was never published: 3.1.0 was the last release on PyPI.
 
