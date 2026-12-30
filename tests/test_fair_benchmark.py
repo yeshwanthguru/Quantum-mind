@@ -119,6 +119,57 @@ def test_classical_solvers_respect_the_budget_and_find_the_optimum(inst):
     assert (one == 0).mean() == pytest.approx(inst.optimal.mean(), abs=0.03)
 
 
+class Counted(np.ndarray):
+    """A table that records how many entries each look-up reads."""
+    sizes: list = []
+
+    def __getitem__(self, i):
+        out = super().__getitem__(i)
+        Counted.sizes.append(np.size(out))
+        return np.asarray(out) if np.ndim(out) else out
+
+
+@pytest.mark.parametrize('budget', [40, 101])
+def test_no_solver_looks_at_more_candidates_than_it_is_charged_for(inst, budget, monkeypatch):
+    """Counted from outside: every plan whose loss is read (one run), and every marginal cost that greedy compares."""
+    table = inst.loss_table().view(Counted)
+    monkeypatch.setattr(fb.Instance, 'loss_table', lambda self: table)
+    monkeypatch.setattr(inst, 'loss', inst.loss.view(Counted))
+
+    def looked_up(solver, *args, **kw):
+        Counted.sizes = []
+        solver(inst, budget, *args, runs=1, seed=5, **kw)
+        return Counted.sizes
+
+    assert sum(looked_up(fb.annealing_flip, 4.0, 0.2, 15, 0.05)) == budget
+    assert sum(looked_up(fb.annealing_moves, 0.5, 0.05, 15)) == budget
+    steps = looked_up(fb.descent_flip).count(inst.n)                  # single look-ups may be drawn and not used, so only steps are counted
+    assert 1 <= steps and 1 + steps * inst.n <= budget
+    compared, where = [], np.where
+
+    def counting_where(condition, *values):
+        if values and values[0] is np.inf:                            # the line that masks taken choices just before the cheapest is taken
+            compared.append(np.size(condition))
+        return where(condition, *values)
+    monkeypatch.setattr(np, 'where', counting_where)
+    fb.randomised_greedy(inst, budget, 0.3, runs=1)
+    assert 0 < sum(compared) <= budget
+
+
+def test_training_stays_within_half_of_the_budget_and_small_budgets_are_refused(inst):
+    for depth, shots in ((2, 32), (8, 256), (8, 36)):
+        assert 0 < fb.trained_qaoa(inst, 'xy', shots, depth=depth)['training_shots'] <= shots // 2
+    for shots in (0, 8, 31):
+        with pytest.raises(ValueError, match='shots'):
+            fb.trained_qaoa(inst, 'xy', shots)
+
+
+@pytest.mark.parametrize('family, shape', [('allocation', (1, 3)), ('grasps', (6, 6)), ('slots', (1, 3))])
+def test_problems_without_a_choice_are_refused(family, shape):
+    with pytest.raises(ValueError):
+        fb.make_instance(family, shape, 0)
+
+
 def test_separable_allocation_is_solved_by_constructive_greedy():
     for seed in range(5):
         loss, evaluations = fb.constructive_greedy(fb.make_instance('allocation', (3, 4), seed, balance=0.0))

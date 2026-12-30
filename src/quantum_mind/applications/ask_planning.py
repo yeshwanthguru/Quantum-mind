@@ -218,7 +218,8 @@ def largest_tv(tree, joint, other):
 
 def disagreement(tree, policy, other, joint):
     """Probability that two policies choose a different action at some point."""
-    out, reach = np.zeros(policy[0].shape[1]), np.ones((1, policy[0].shape[1]), bool)
+    n = max(policy[0].shape[1], other[0].shape[1])                    # a policy with one situation is used in all of them
+    out, reach = np.zeros(n), np.ones((1, n), bool)
     for i, (a, b) in enumerate(zip(policy, other)):
         out += np.where(reach & (a != b), joint[i].sum(1)[:, None], 0).sum(0)
         if i + 1 < len(policy):
@@ -238,7 +239,7 @@ def rule_policy(tree, asks=(), kind='last', default=COMMIT_NO):
     Parameters
     ----------
     asks : sequence of int
-        Times at which to ask; the commitment follows the last one. Empty: commit to ``default`` at the start.
+        Times at which to ask, in any order; the commitment follows the last one. Empty: commit to ``default`` at the start.
     kind : {'last', 'first yes'}
         Commit to the last answer, or commit to "yes" at the first "yes" and to "no" if none came.
 
@@ -250,7 +251,7 @@ def rule_policy(tree, asks=(), kind='last', default=COMMIT_NO):
     """
     if kind not in ('last', 'first yes'):
         raise ValueError("kind must be 'last' or 'first yes'")
-    asks = tuple(asks)
+    asks = tuple(sorted(asks))
     if not set(asks) <= set(tree.times) or (tree.forced and asks != tree.times[:len(asks)]):
         raise ValueError('the rule asks at a time that the tree does not allow')
     end = tree.times.index(asks[-1]) + 1 if asks else 0

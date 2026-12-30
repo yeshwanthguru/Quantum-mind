@@ -102,6 +102,11 @@ def test_rules_and_validation():
     asks = 1 + p[3, (0, 0, 0)] + p[3, (0, 0, 1)] + p[3, (0, 1, 0)] + p[3, (0, 1, 1)]
     assert expected_cost(tree, rule_policy(tree, (4, 8), 'first yes'), j, one)[0] == pytest.approx(first + 0.1 * asks)
     assert expected_cost(tree, rule_policy(tree, default=COMMIT_YES), j, one)[0] == pytest.approx(j[0][0, 0])
+    for a, b in zip(rule_policy(tree, (8, 4)), rule_policy(tree, (4, 8))):
+        np.testing.assert_array_equal(a, b)
+    best = plan(tree, j, COSTS)[0]
+    rule = rule_policy(tree, (4, 8))
+    np.testing.assert_allclose(disagreement(tree, rule, best, j), disagreement(tree, best, rule, j))
     for bad in (lambda: HistoryTree((4, 4)), lambda: HistoryTree((12,)), lambda: rule_policy(tree, (5,)),
                 lambda: rule_policy(tree, (4,), 'x'), lambda: Costs(1, 1, -1, 0), lambda: Costs(1, 1, np.nan, 0),
                 lambda: rule_policy(HistoryTree((4, 8), forced=True), (8,))):

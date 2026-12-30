@@ -162,7 +162,7 @@ def _ising_norm(linear, pair):
     return float(np.sqrt((h ** 2).sum() + (np.triu(pair, 1) ** 2).sum() / 16))
 
 
-def make_instance(family, shape, seed, balance=0.3):
+def make_instance(family, shape, seed, balance=0.3, _redraws=20):
     """Random instance of a robot problem (simulated data).
 
     Parameters
@@ -182,6 +182,8 @@ def make_instance(family, shape, seed, balance=0.3):
         raise ValueError('family must be one of %s' % (FAMILIES,))
     rng = np.random.default_rng([seed, FAMILIES.index(family), *shape])
     a, b = shape
+    if family == 'slots' and a < 2:
+        raise ValueError('slot scheduling needs at least two robots')
     blocks = extra = None
     build: Callable
     while True:
@@ -228,7 +230,9 @@ def make_instance(family, shape, seed, balance=0.3):
     try:
         return Instance(family, tuple(shape), n, codes, cost, linear, pair, penalty_q, float(penalty_offset), float(default), blocks, extra)
     except ValueError:                                                 # a flat instance: draw another
-        return make_instance(family, shape, seed + 10 ** 6, balance)
+        if _redraws == 0:
+            raise ValueError('every plan of %s %s costs the same: there is nothing to optimise' % (family, tuple(shape))) from None
+        return make_instance(family, shape, seed + 10 ** 6, balance, _redraws - 1)
 
 
 # ---- independent samplers ---------------------------------------------------------------------------------------------------------
@@ -372,7 +376,9 @@ def trained_qaoa(inst, mixer, shots, depth=2, multiplier=1.0, evaluations=16, se
     inst : Instance
     mixer : {'x', 'xy'}
     shots : int
+        At least two for every training evaluation, unless ``free``.
     depth, evaluations : int, optional
+        COBYLA needs at least ``2 depth + 2`` evaluations; fewer are raised to that number, with fewer shots for each.
     multiplier : float, optional
         Penalty as a multiple of the library default (``mixer='x'``).
     seed : int, optional
@@ -387,6 +393,9 @@ def trained_qaoa(inst, mixer, shots, depth=2, multiplier=1.0, evaluations=16, se
         ``p_opt`` of the final state and ``training_shots``.
     """
     from scipy.optimize import minimize
+    evaluations = max(evaluations, 2 * depth + 2)
+    if shots < (1 if free else 2 * evaluations):
+        raise ValueError('%d shots are too few: %d training evaluations need at least %d' % (shots, evaluations, 2 * evaluations))
     rng = np.random.default_rng(seed)
     unit = 2.0 / mixer_gap(inst, mixer)
     if mixer == 'x':
@@ -398,7 +407,7 @@ def trained_qaoa(inst, mixer, shots, depth=2, multiplier=1.0, evaluations=16, se
         def probs(th): return qaoa_xy_probabilities(inst, th[:depth], th[depth:] * unit)
     norm = float(energy.std())
     seen, used = [], [0]
-    per_eval = max(1, shots // (2 * evaluations))
+    per_eval = shots // (2 * evaluations)
     trace = []
 
     def draw(p, size):
