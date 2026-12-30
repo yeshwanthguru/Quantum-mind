@@ -10,7 +10,7 @@
   on human data is planned in `paper/protocols/classical_memory.md` and has not been run yet.
 - `quantum_mind.computing.fair_benchmark` and `benchmarks/qaoa_evaluation_choices_benchmark.py`: QAOA and classical solvers on four robot problems with the same
   number of evaluated candidates (simulated, 16 to 18 qubits), and how eleven common evaluation choices change the verdict. Penalty QAOA of depth 2 does worse than
-  random feasible plans. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations.
+  random feasible plans with the planned 200 tuning trials, and about as well after 1000, except on grasps. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations.
 - `quantum_mind.families.dynamics.zeno_reanalysis` and `benchmarks/zeno_reanalysis_benchmark.py`: the model of Yearsley & Pothos (2016)
   next to classical chains with the same options (misreport, discount, differences between people). On whole answer sequences the chains
   lead (by 43 AIC points over the better qubit, like for like, and in all 20 robustness cells). **On survival and up to the first "guilty" answer they do not:** the original model ties with a
@@ -21,7 +21,8 @@
 - `quantum_mind.applications.ask_planning`: when to ask and when to act, planned exactly with any model of repeated judgements, and the cost of
   planning with the wrong one; `benchmarks/wrong_human_model_benchmark.py` with its protocol. With models fitted to 940 real people, planning with the
   qubit when people follow the reset chain, or the reverse, loses 0.003 to 0.004 of a worst error (simulated people). On 775 held-out real people the
-  qubit's decisions cost 0.0043 more than the chain's (95% interval -0.0005 to 0.0093), equivalent within the threshold of 0.02 fixed in advance.
+  qubit's decisions cost 0.0043 more than the chain's (95% interval -0.0005 to 0.0093), equivalent within the threshold of 0.02. The protocols of these studies were
+  written before their results but committed together with them, so the repository cannot prove the order.
   No robot was present and the costs are ours.
 
 ### Fixed

@@ -36,9 +36,9 @@ available yet. Nothing here is bundled unless its licence allows it and it is sm
 | What | 940 online participants in two experiments judged a defendant 1, 2, 3, 4, 6 or 12 times (between subjects) while reading 12 pieces of incriminating evidence |
 | Loader | `quantum_mind.data.zeno_judgements.load_zeno_judgements` (bundled table) or with `paths=` from the original spreadsheets (`download_zeno_judgements`, checksums pinned) |
 | Source | Dryad doi:10.5061/dryad.n0k69, mirrored as Zenodo record 5008603 |
-| Licence | CC0 (public domain); a derived table of one row per participant (experiment, number of judgements, final judgement, comprehension check) is bundled |
-| Use here | `benchmarks/zeno_judgement_benchmark.py` (issue 22): quantum Zeno versus classical models of the last answer; `benchmarks/repeated_judgement_paths_benchmark.py`: models of every answer |
-| Known issues | The spreadsheets contain per-condition "Averages" rows and blank rows, which the loader skips (the bundled table reproduces those averages exactly). Each participant contributes one final judgement; the intermediate judgements are not used |
+| Licence | CC0 (public domain); a derived table of one row per participant (experiment, number of judgements, judgements, comprehension check) is bundled |
+| Use here | `benchmarks/zeno_judgement_benchmark.py` (issue 22): quantum Zeno versus classical models of the last answer; `benchmarks/repeated_judgement_paths_benchmark.py`: models of every answer; `benchmarks/zeno_reanalysis_benchmark.py`: the original model next to classical chains; `benchmarks/wrong_human_model_benchmark.py`: planning questions with these models |
+| Known issues | The evidence columns of the spreadsheets are in alphabetical order, not in the order of reading (Table S1 of the article); `EVIDENCE_STRENGTH` follows the reading order. The spreadsheets contain per-condition "Averages" rows and blank rows, which the loader skips (the bundled table reproduces those averages exactly). The benchmark of the last answer uses only the final judgement of each participant; the others use every answer |
 | Citation | Yearsley, J. M., & Pothos, E. M. (2016). Zeno's paradox in decision-making. Proceedings of the Royal Society B, 283, 20160291 |
 
 ## Drapebot trust ratings (human-robot collaboration) — loader available
