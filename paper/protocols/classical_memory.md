@@ -23,6 +23,10 @@ Both are fitted by maximum likelihood with exact gradients and several starts. T
 1. Largest probability of the answers `0...01`: must equal the published classical values (Vieira & Budroni, 2022, Table 1) for d = 1 to 4, L = 3 to 6.
 2. Gradients against finite differences. Qubit with full collapse: distance to the class d = 2 must be 0 (control).
 
+*Added after the first version of the method, before any human data were used:* a review found that 8 starts often missed the best machine with 3 or 4 states, and that the first tests left
+those cases out. The default is now 40, 120 and 250 starts for 2, 3 and 4 states, and the tests cover every case named in 1. The search is still local, so each distance is an upper bound;
+the number of starts that found the best value is to be reported with it.
+
 ## Studies
 
 1. **Fitted qubit (simulated).** Take the stated qubit with the parameters fitted to each experiment, equal evidence per step, L = 3, 4, 6, 12. Distance (Kullback-Leibler, nats per person) to the nearest classical machine with

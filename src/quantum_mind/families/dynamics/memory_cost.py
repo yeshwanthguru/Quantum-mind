@@ -23,6 +23,7 @@ sequence
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -93,8 +94,11 @@ class ClassicalMachine:
 
     @property
     def k(self):
-        """Free numbers in this parametrisation (an upper bound: state labels and unused states are not subtracted)."""
-        return self.states - 1 + self.states * (2 * self.states - 1)
+        """Numbers that the answer probabilities can depend on, ``d ** 2 + d - 1``.
+
+        A machine is written with ``2 d ** 2 - 1`` free numbers, but ``d ** 2 - d`` of them only redescribe the hidden states.
+        """
+        return self.states ** 2 + self.states - 1
 
     def _linear(self):
         return self.start, self.T, np.ones(self.states)
@@ -147,7 +151,7 @@ class QubitMachine(ClassicalMachine):
 
     states = 2                                                        # type: ignore[assignment]
     name = 'any qubit'                                                # type: ignore[assignment]
-    k = 28                                                            # type: ignore[assignment]  # state 3, instrument 2 * 16 - 4, basis -3
+    k = 19                                                            # type: ignore[assignment]  # state 3, instrument 2 * 16 - 4, description -12
 
     @classmethod
     def from_classical(cls, m):
@@ -187,13 +191,18 @@ def zeno_instrument(angle, eps, coherence=1.0):
 
 @dataclass
 class MachineFit:
-    """Result of :func:`fit_machine`. ``loglik`` is the weighted sum of log-probabilities; ``spread`` the gap between the two best
-    starts."""
+    """Result of :func:`fit_machine`.
+
+    ``loglik`` is the weighted sum of log-probabilities, ``spread`` the gap between the two best starts and ``hits`` the number of starts
+    that ended within 1e-6 (per unit of weight) of the best. Neither proves that the best machine was found: several starts can end in the
+    same local maximum. ``hits = 1`` is a reason to use more starts.
+    """
 
     machine: Any
     loglik: float
     starts: int
     spread: float = field(default=float('nan'))
+    hits: int = 1
 
 
 def _objective(kind, d, seqs, w, r):
@@ -262,6 +271,10 @@ def _objective(kind, d, seqs, w, r):
 _PATH = ['einsum_path', (0, 1), (0, 2), (0, 1)]
 
 
+#: Random starts by number of classical states. In the hardest cases tested, 1 start in 7 (2 states), 30 (3) and 65 (4) found the best.
+_STARTS = {1: 4, 2: 40, 3: 120, 4: 250}
+
+
 def _vector(m, rng, noise):
     """Unconstrained numbers of a machine, moved a little so that no entry is stuck at 0."""
     if m.kind == 'classical':
@@ -269,13 +282,16 @@ def _vector(m, rng, noise):
     else:
         p, V = np.linalg.eigh(m.rho)
         A = np.einsum('ij,arjk,kl->aril', V.conj().T, m.K, V)          # basis in which the start is diagonal
+        if A.shape[1] > 4:                                            # four operators per answer are always enough
+            svd = [np.linalg.svd(a.reshape(-1, 4), full_matrices=False) for a in A]
+            A = np.array([(s[:, None] * Vh).reshape(4, 2, 2) for _, s, Vh in svd])
         A = np.concatenate([A, np.zeros((2, 4 - A.shape[1], 2, 2))], axis=1) if A.shape[1] < 4 else A
         x = np.concatenate([np.log(np.clip(p, 0, None) + 1e-6), A.real.ravel(), A.imag.ravel()])
     return x + noise * rng.standard_normal(len(x))
 
 
-def fit_machine(seqs, weights=None, states=2, quantum=False, starts=8, init=(), seed=0, maxiter=2000):
-    """The machine that makes the given sequences most likely.
+def fit_machine(seqs, weights=None, states=2, quantum=False, starts=None, init=(), seed=0, maxiter=2000):
+    """The machine that makes the given sequences most likely, as far as a local search from many starts can find it.
 
     Parameters
     ----------
@@ -287,15 +303,19 @@ def fit_machine(seqs, weights=None, states=2, quantum=False, starts=8, init=(), 
         Internal states of the classical machine.
     quantum : bool
         Fit a qubit instead (``states`` is then ignored).
-    starts : int
-        Random starts. The likelihood has local maxima; :attr:`MachineFit.spread` shows how close the two best starts are.
+    starts : int, optional
+        Random starts. The likelihood has many local maxima, more with more states, so the default is 40, 120 and 250 for two, three and
+        four classical states (400 above) and 8 for a qubit. :attr:`MachineFit.hits` counts the starts that found the best value.
     init : iterable of machines
         Further starting points. A classical machine with two states is accepted by a qubit.
     """
-    seqs = np.atleast_2d(np.asarray(seqs, int))
+    seqs = np.atleast_2d(np.asarray(seqs))
     w = np.ones(len(seqs)) if weights is None else np.asarray(weights, float)
-    if len(w) != len(seqs) or np.any(w < 0) or w.sum() <= 0 or np.any((seqs != 0) & (seqs != 1)):
-        raise ValueError('need sequences of 0 and 1 with non-negative weights')
+    if len(w) != len(seqs) or not np.all(np.isfinite(w)) or np.any(w < 0) or w.sum() <= 0 or np.any((seqs != 0) & (seqs != 1)):
+        raise ValueError('need sequences of 0 and 1 with finite, non-negative weights')
+    seqs = seqs.astype(int)
+    if starts is None:
+        starts = 8 if quantum else _STARTS.get(int(states), 400)
     seqs, inv = np.unique(seqs, axis=0, return_inverse=True)
     w = np.bincount(np.ravel(inv), weights=w)
     seqs, w = seqs[w > 0], w[w > 0]
@@ -311,19 +331,22 @@ def fit_machine(seqs, weights=None, states=2, quantum=False, starts=8, init=(), 
     res = sorted((minimize(fun, x, jac=True, method='L-BFGS-B',
                     options=dict(maxiter=maxiter, maxfun=2 * maxiter, ftol=1e-13, gtol=1e-8)) for x in xs),
                  key=lambda s: s.fun)
-    return MachineFit(build(res[0].x), -res[0].fun * total, len(xs), (res[1].fun - res[0].fun) * total if len(res) > 1 else float('nan'))
+    if res[0].status == 1:
+        warnings.warn('the best fit stopped at the limit of %d iterations before it converged' % maxiter, RuntimeWarning, stacklevel=2)
+    return MachineFit(build(res[0].x), -res[0].fun * total, len(xs), (res[1].fun - res[0].fun) * total if len(res) > 1 else float('nan'),
+                      sum(s.fun < res[0].fun + 1e-6 for s in res))
 
 
-def imitation(target, L, states=2, starts=8, seed=0, power=0.9):
+def imitation(target, L, states=2, starts=None, seed=0, power=0.9):
     """How well can a classical machine with ``states`` states imitate ``target`` over ``L`` questions?
 
     Returns
     -------
     dict
-        ``nats`` per person (Kullback-Leibler distance from the target to the nearest machine), ``tv`` (total variation), ``people``
-        needed for the
-        likelihood ratio to name the target with probability ``power`` (normal approximation; infinite if they cannot be told apart) and
-        ``machine``.
+        ``nats`` per person (Kullback-Leibler distance from the target to the nearest machine found, so an upper bound on the distance to
+        the class), ``tv`` (total variation), ``people`` needed for the likelihood ratio to name the target with probability ``power`` when
+        the target is true (normal approximation; the other direction can need slightly more; infinite below 1e-7 nats, the numerical
+        limit), ``machine``, and ``spread`` and ``hits`` of the fit (see :class:`MachineFit`).
     """
     from scipy.stats import norm
     seqs = all_answers(L)
@@ -335,4 +358,4 @@ def imitation(target, L, states=2, starts=8, seed=0, power=0.9):
     D = float(max(p[on] @ lr, 0.0))
     sd = float(np.sqrt(max(p[on] @ lr ** 2 - D ** 2, 0.0)))
     people = float(max((norm.ppf(power) * sd / D) ** 2, 1.0)) if D > 1e-7 else float('inf')
-    return dict(nats=D, tv=float(np.abs(p - q).sum() / 2), people=people, machine=f.machine, spread=f.spread)
+    return dict(nats=D, tv=float(np.abs(p - q).sum() / 2), people=people, machine=f.machine, spread=f.spread, hits=f.hits)
