@@ -14,6 +14,7 @@ Stages (``--stage``, each writes its own JSON; run all, then ``--stage report``)
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from collections import Counter
@@ -52,7 +53,10 @@ FREE = HistoryTree(TIMES)
 STARTS = {'qubit': [dict(theta=1.0, spread=0.3, eps=0.02), dict(theta=0.8, spread=0.9, eps=0.03), dict(theta=1.0, spread=0.3, eps=0.2),
                     dict(theta=0.6, spread=1.4, eps=0.01)],
           'reset chain': [dict(rate=0.8, shape=k, back=0.05) for k in (1.0, 2.0, 3.0)]}
-SETTINGS = json.dumps([STARTS, SAMPLES, 600], sort_keys=True)  # saved with the fits, so that old checkpoints are not reused
+STARTS['qubit, no coherence'] = STARTS['qubit']
+# saved with the fits, so that checkpoints from other settings, evidence weights or answers are not reused
+SETTINGS = json.dumps([STARTS, SAMPLES, 600, 'full data from all starts', {e: list(map(float, w)) for e, w in EVIDENCE_STRENGTH.items()},
+                       hashlib.sha256(repr(load_zeno_judgements()).encode()).hexdigest()], sort_keys=True)
 
 
 def fit(name, counts, w, starts=()):
@@ -86,8 +90,9 @@ def fits():
         full = out.setdefault('%d/full' % e, {})
         if not full:
             for m, (M, disc, fixed) in FAMILIES.items():
-                f = fit_paths(M, path_counts(recs, e), EVIDENCE_STRENGTH[e], discount=disc, grid=60 if m == 'commitment' else 100, fixed=fixed)
-                full[m] = dict(params=f.model.params, aic=f.aic)
+                c = path_counts(recs, e)
+                f = fit_paths(M, c, EVIDENCE_STRENGTH[e], discount=disc, grid=60 if m == 'commitment' else 100, fixed=fixed)
+                full[m] = fit(m, c, EVIDENCE_STRENGTH[e], [f.model.params])
         for b in range(SAMPLES):
             key = '%d/%d' % (e, b)
             if key not in out:
@@ -482,7 +487,7 @@ def report():
     M, T, r = R['matrix'], R['matrix']['truth'], R['real']
     L = ['# What a robot loses by planning with the wrong human model', '',
          'Produced by `python benchmarks/wrong_human_model_benchmark.py`; protocol in `paper/protocols/wrong_human_model.md`. Costs are in units of the '
-         'worst wrong commitment. Practical threshold, fixed in advance: %g. %d cost situations.' % (THRESHOLD, M['situations']), '']
+         'worst wrong commitment. Practical threshold, set in the protocol: %g. %d cost situations.' % (THRESHOLD, M['situations']), '']
     for key, title in (('', 'Regret, all situations (simulated people, parameters fitted to real people)'), ('active_', 'Regret, situations where the oracle asks (simulated people)')):
         L += ['## ' + title, '', 'Mean and 5th to 95th percentile over %d bootstrap samples. Rows: planner. Columns: how people really are.' % M['samples'], '']
         L += _table(['planner', *HUMANS], [[p] + ['%.4f (%.4f to %.4f), %s' % (x[key + 'mean'], *x[key + 'interval'], x[key + 'verdict'])
