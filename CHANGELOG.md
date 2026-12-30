@@ -2,6 +2,8 @@
 
 ## 3.3.0 (unreleased)
 
+Includes everything listed under 3.2.0, which was never published: 3.1.0 was the last release on PyPI.
+
 ### Added
 
 - `quantum_mind.families.dynamics.memory_cost`: the nearest classical machine with `d` internal states, or the nearest qubit, to a set of repeated answers, and
@@ -40,7 +42,7 @@
 - `SerialStandIn` (the simulated servo) could raise an `IndexError` when a signal handler called `stop()` in the middle of a packet.
 - `trained_qaoa` and `make_instance` refuse budgets and shapes that cannot work instead of failing inside; `rule_policy` accepts its times in any order.
 
-## 3.2.0 (2026-12-28)
+## 3.2.0 (2026-12-28, never published)
 
 Version 3.2 adds the trainable quantum-cognition core, a monitoring and self-healing agent for the motor, a state-machine supervisor with an
 optional local-LLM decision layer, a hardware interface with an independent safety layer, and a complete API reference.

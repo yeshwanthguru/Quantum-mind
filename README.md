@@ -53,7 +53,7 @@ pip install quantum-mind                  # from PyPI: the core (numpy, scipy)
 pip install "quantum-mind[all]"           # plus Qiskit, cloud back ends, the viewer and JAX (for the cognition core)
 ```
 
-PyPI can lag behind this repository (the motor agent, supervisor, runtime and quantum-cognition core are in 3.2.0). To work with the latest code, clone it:
+PyPI can lag behind this repository (the motor agent, supervisor, runtime and quantum-cognition core are in 3.3.0). To work with the latest code, clone it:
 
 ```bash
 git clone https://github.com/yeshwanthguru/Quantum-mind.git

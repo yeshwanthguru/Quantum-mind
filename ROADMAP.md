@@ -1,7 +1,7 @@
-# Roadmap after 3.2.0
+# Roadmap from 3.3.0
 
-What to build next, in order, and how to tell when each item is finished. Work happens on `develop`; `main` stays at the
-3.2.0 release until that is published. Every item follows the rules of the repository: a classical baseline, an ablation,
+What to build next, in order, and how to tell when each item is finished. Work happens on `develop`; `main` holds the
+state to be released next. 3.2.0 was never published; its work is part of 3.3.0. Every item follows the rules of the repository: a classical baseline, an ablation,
 a control where the method should not help, a paired test, and results reported as measured, losses included.
 
 **The aim:** one result that others can check. The repeated-judgement study is the closest to that, so it comes first.
