@@ -14,7 +14,8 @@ published result, and show that its formula leaves out a leading interference te
 hidden Markov chain. The stated quantum model, computed exactly, predicts the main outcome less well, though still better than the published rival. On whole
 answer sequences, which the original model was not meant to cover beyond the first "guilty", a classical chain leads the better quantum model by 43 AIC points in total (clearly in
 the first experiment, uncertainly in the second), but the planned main test, prediction of new people, is not significant. On the published
-outcome, a classical chain with equally many parameters ties.
+outcome, a classical chain with equally many parameters ties. We then compare whole classes: over 12 questions, the nearest of *all* classical minds with two internal states is so close to the fitted quantum model
+that naming the right one would take about 360 people with the parameters of one experiment and 1,050 with those of the other, against 64 and 73 in the data. A judgement with stronger evidence between questions could decide with far fewer.
 *Asking:* for simulated people with parameters fitted to the real ones, a robot that plans its questions with the wrong one of these two models loses 0.003 to 0.004 of the cost of a serious
 error, against 0.002 to 0.003 with the right one; on held-out answers of 775 real people the two lead to decisions whose average cost is equivalent within our margin of 0.02 (difference 0.0043, 95% interval
 −0.0005 to 0.0093). *Planning:* in simulation with 256 evaluated plans
@@ -37,9 +38,10 @@ for a robot's decision?** Three studies follow the path from a person to a plan:
 
 **Contributions.** (a) A reproduction (Bayes factors within a factor of 1.6) and re-analysis of a published quantum Zeno effect in judgement, including an interference
 term that its survival formula omits, and a comparison on whole answer sequences. (b) A measurement of what a robot loses by planning with the wrong
-one of several human models fitted to the same real data. (c) Paired effect sizes, on four robot problems, of evaluation choices that make QAOA look better or worse. (d) An
+one of several human models fitted to the same real data. (c) Paired effect sizes, on four robot problems, of evaluation choices that make QAOA look better or worse. (d) A test of whole classes, not named models: how much classical memory imitates
+a quantum-like model of a person, with the number of people needed to tell. The idea and the bounds we check against come from physics (Budroni et al., 2019; Vieira and Budroni, 2022); its use on human answers is, as far as we know, new. (e) An
 open library in which these comparisons can be repeated. Close work exists on each side: the sensitivity of reward inference to wrong human models (Hong et al., 2022), and
-constrained QAOA compared with uniform sampling of valid solutions (Onah et al., 2025). We are not aware of earlier work that does (a), (b) or (c) on these problems, but our search was limited. We claim no
+constrained QAOA compared with uniform sampling of valid solutions (Onah et al., 2025). We are not aware of earlier work that does (a) to (d) on these problems, but our search was limited. We claim no
 new formalism, no new algorithm, no quantum advantage, and no evidence from people interacting with a robot.
 
 ## 2. Approach
@@ -172,6 +174,35 @@ matched by either. The whole sequences of the same people reduce this to about 1
 19%, after 10, 11 and 12 for 13%) needs about 50 to 70 (40 to 60 with the parameters of experiment 1), and no design in the set can improve its smaller direction by more than 5%. In simulated studies with both models refitted, 100 people gave the right answer
 in 97 and 90 of 100 studies with this design, and 87 of 100 in either case with the original one. The design depends on the assumed parameters.
 
+### 3.6 Could any simple classical mind give the same answers?
+
+So far we compared named models. A quantum-like model could lose to one of them and still do something that no simple classical mind can do. In physics, sequences of answers from one system are called non-classical when a classical
+system with the same number of distinguishable states cannot produce them, however much each measurement disturbs it (Budroni et al., 2019; Vieira and Budroni, 2022). We apply this to people. The same question is asked $L$ times with equal
+evidence in between. A *classical mind with $d$ states* has any start distribution and any probabilities of answering and changing state at each question. At equal spacing, the reset chain and Markov switching are special cases with $d = 2$. *Any qubit*
+has any start state and any quantum measurement with two outcomes, and contains every classical mind with two states. Our search reproduces the published classical limits. It is local, so distances are upper bounds.
+
+**The fitted qubit is nearly classical (exact calculation).** Table 4 gives the number of people needed to name the qubit rather than its best imitation with 90% probability.
+
+**Table 4.** People needed to tell the stated qubit, as fitted to each experiment, from the nearest classical mind (12 questions).
+
+| Classical states | Exp. 1 | Exp. 2 |
+|---|---|---|
+| 1 | 8 | 7 |
+| 2 | 357 | 1,054 |
+| 3 | 3,590 | 13,130 |
+
+We had fixed 1,000 people as the line beyond which the model's success says nothing about more than two classical states. Experiment 2 is just beyond it, experiment 1 is not. Full collapse, the control, is imitated exactly by two states.
+
+**Real people.** We compared any qubit with any two-state classical mind in the six groups with 12, 6 or 4 judgements (parametric bootstrap). In the main groups, with 12 judgements, the qubit gains 0.7 and 0.4 in log-likelihood (p = 0.73 and 0.55). No group is
+significant after correction. The smallest p is 0.010 (Holm 0.060), in experiment 2 with 4 judgements; there a classical mind with three states gains more (4.5) than any qubit (1.9). For people in the other experiment, 12 judgements, the qubit and two classical
+states predict equally well (difference −0.003 nats per person, SE 0.004, p = 0.39), and both, like simply repeating the last answer, get 3.9% of next answers wrong.
+
+**What this can and cannot show (simulated).** With 73 people the test would notice the fitted qubit in only 5% to 11% of studies, about as often as when two classical states are true (10%), and in 24% to 34% with 1,000. So the data do not exclude it. The qubit that is
+hardest to imitate among those we tried (rotation 0.8 per question, error 0.1) was noticed in all of 100 studies with 73 people: if people had been like that, it would have shown.
+
+**A better experiment.** The fitted rotation is about 0.1 per question. At four times that, with a judgement error of 0.1, about 4 people asked 12 times would tell such a qubit from every two-state classical mind; at twice that, 18. An experiment on
+quantum-like judgement should therefore put much stronger evidence between questions. This gives the numbers for the model, not a promise about people: stronger evidence may also change how they answer. A gain over two states would still have to survive three.
+
 ## 4. Asking: what does the wrong model cost a robot?
 
 ### 4.1 Task
@@ -184,7 +215,7 @@ tests were fixed before any decision result was computed; the data had been seen
 
 Models were fitted to 120 bootstrap samples of the real data, and the planner's sample was never the one that defines the person, although both come from the same participants.
 
-**Table 4.** Regret (simulated people): expected cost above that of a robot that knows the person (mean, 5th to 95th percentile).
+**Table 5.** Regret (simulated people): expected cost above that of a robot that knows the person (mean, 5th to 95th percentile).
 
 | Planner | People follow the qubit | People follow the reset chain |
 |---|---|---|
@@ -206,7 +237,7 @@ own schedule, partly because it can only copy schedules that were tried.
 
 Each model was fitted to one experiment and committed, answer by answer, for the 775 people of the other who were asked at least twice.
 
-**Table 5.** Average cost of commitments (real answers, our costs). Equivalence was tested with 90% intervals; the fitted models are held fixed.
+**Table 6.** Average cost of commitments (real answers, our costs). Equivalence was tested with 90% intervals; the fitted models are held fixed.
 
 | Planner | Cost | Difference from reset chain (95% interval) | Holm p | Within ±0.02 |
 |---|---|---|---|---|
@@ -240,7 +271,7 @@ use depth 2; depths 1 and 3 are in the stored results.
 
 ### 5.2 Results
 
-**Table 6.** Chance of finding the optimum with 256 evaluations.
+**Table 7.** Chance of finding the optimum with 256 evaluations.
 
 | Solver | Allocation | Grasps | Slots | Sensor |
 |---|---|---|---|---|
@@ -266,7 +297,7 @@ use depth 2; depths 1 and 3 are in the stored results.
 
 ### 5.3 How evaluation choices change the verdict
 
-**Table 7.** Change in the apparent lead of QAOA when one choice is changed: 6 of the 11 choices studied, the rest are in the stored results (positive flatters QAOA; intervals in the stored results; † not significant after Holm correction).
+**Table 8.** Change in the apparent lead of QAOA when one choice is changed: 6 of the 11 choices studied, the rest are in the stored results (positive flatters QAOA; intervals in the stored results; † not significant after Holm correction).
 
 | Choice | Allocation | Grasps | Slots | Sensor |
 |---|---|---|---|---|
@@ -289,14 +320,14 @@ applied to drone assignment (Bang et al., 2026).
 2. *The outcome.* Survival, last answers and whole sequences rank the same models differently. Reporting only one of them, in either direction, would mislead; an earlier draft of this work overstated the classical lead for this reason.
 3. *What counts as a difference.* Models separated by 43 AIC points led to decisions whose average cost was equivalent within 0.02.
 
-**For quantum cognition.** A quantum-like model can be a compact description: with three parameters it matches the published outcome as well as anything we tried. That is worth having. Evidence for a *quantum* mechanism needs a prediction that depends on interference and that a classical chain with a reset cannot
-make. In these data, restoring the interference made the main published prediction worse at the published parameters, made no difference when survival was fitted, and improved the fit to whole sequences by 38 AIC points, although a classical chain still fitted better.
+**For quantum cognition.** A quantum-like model can be a compact description: with three parameters it matches the published outcome as well as anything we tried. That is worth having. Evidence for a *quantum* mechanism needs a prediction that depends on interference and that no classical mind
+with little memory can make (Section 3.6). In these data, restoring the interference made the main published prediction worse at the published parameters, made no difference when survival was fitted, and improved the fit to whole sequences by 38 AIC points, although a classical chain still fitted better.
 
 **For robots.** Given data like these, use any reasonable model of the person, prefer a simple one when data are few, and spend effort on asking at the right time. We found no planning problem here that calls for QAOA.
 
 **Limitations.**
 
-1. The human data had been analysed by us before; the chains were added after a qubit had beaten the accumulators. A preregistered replication with the design of Section 3.5 is needed.
+1. The human data had been analysed by us before; the chains were added after a qubit had beaten the accumulators. A preregistered replication is needed, with the design of Section 3.5 to separate the named models or that of Section 3.6 to separate the classes.
 2. Nobody interacted with a robot. The people judged guilt in a story, had to justify each answer in writing, and were recruited online. Costs in Section 4 are ours.
 3. We used the accepted manuscript of the original article, not the publisher's version. Published parameters are rounded, and the within-block order of evidence is unknown.
 4. The classical models are descriptive. We do not claim that people reset their evidence, only that this description is not beaten.
@@ -304,6 +335,7 @@ make. In these data, restoring the interference made the main published predicti
 6. Differences between people could be estimated only weakly from one short sequence each.
 7. The plans of Sections 3 to 5 were written before the results they govern, but they entered the public repository together with those results. Their timing rests on our word; none was registered with a third party.
 8. In Section 4.3 the strength of the evidence comes from ratings collected in the experiment that is predicted. With the ratings of the other experiment the average costs change by at most 0.0001.
+9. Section 3.6 assumes the same rule at every question. The evidence differed by up to 18% between blocks, and people may tire or learn.
 
 ## 7. Conclusion
 
@@ -319,6 +351,7 @@ Library: https://github.com/yeshwanthguru/Quantum-mind. Human data: https://doi.
 | 2 | `privacy_order_benchmark.py`, `dialogue_intent_benchmark.py`, `context_intent_benchmark.py`, `ccqdf_qpdm_benchmark.py`, `quantum_sensing_benchmark.py` | folders of the same names |
 | 3.2, 3.3 | `zeno_reanalysis_benchmark.py` | `zeno_reanalysis/` (plan and amendments: `PLAN.md`) |
 | 3.3 (absolute fit), 3.4, 3.5 | `repeated_judgement_paths_benchmark.py` | `repeated_judgement_paths/` |
+| 3.6 | `classical_memory_benchmark.py` | `classical_memory/` (protocol: `paper/protocols/classical_memory.md`) |
 | 4 | `wrong_human_model_benchmark.py` | `wrong_human_model/` (protocol: `paper/protocols/wrong_human_model.md`) |
 | 5 | `qaoa_evaluation_choices_benchmark.py` | `qaoa_evaluation_choices/` (protocol: `paper/protocols/qaoa_evaluation_choices_protocol.md`) |
 
@@ -329,6 +362,7 @@ Figures: `python paper/figures.py`.
 - Bang, J., Lee, B., An, D., & Kim, H. (2026). Optimality-preserving decomposition for scalable QAOA in natural-language-guided multi-drone assignment. arXiv:2606.14252.
 - Bronfman, Z., Brezis, N., Moran, R., Tsetsos, K., Donner, T., & Usher, M. (2015). Decisions reduce sensitivity to subsequent information. *Proceedings of the Royal Society B*, 282(1810), 20150228. https://doi.org/10.1098/rspb.2015.0228
 - Bucher, D., Kraus, N., Blenninger, J., Lachner, M., Stein, J., & Linnhoff-Popien, C. (2024). Towards robust benchmarking of quantum optimization algorithms. arXiv:2405.07624.
+- Budroni, C., Fagundes, G., & Kleinmann, M. (2019). Memory cost of temporal correlations. *New Journal of Physics*, 21, 093018. https://doi.org/10.1088/1367-2630/ab3cb4
 - Busemeyer, J. R., & Bruza, P. D. (2012). *Quantum Models of Cognition and Decision*. Cambridge University Press.
 - Dolzhkov, E., Fuchs, F. G., & Theis, D. O. (2026). Per-shot evaluation of QAOA on Max-Cut: A black-box implementation comparison with Goemans-Williamson. arXiv:2604.08367.
 - Farhi, E., Goldstone, J., & Gutmann, S. (2014). A quantum approximate optimization algorithm. arXiv:1411.4028.
@@ -344,4 +378,5 @@ Figures: `python paper/figures.py`.
 - Pothos, E. M., & Busemeyer, J. R. (2013). Can quantum probability provide a new direction for cognitive modeling? *Behavioral and Brain Sciences*, 36(3), 255-274. https://doi.org/10.1017/S0140525X12001525
 - Sharma, M., & Lau, H. C. (2026). From circuits to hardware: Benchmarking standard and qubit-efficient quantum optimization on real hardware. arXiv:2607.11637.
 - Talluri, B., Urai, A., Tsetsos, K., Usher, M., & Donner, T. (2018). Confirmation bias through selective overweighting of choice-consistent evidence. *Current Biology*, 28(19), 3128-3135. https://doi.org/10.1016/j.cub.2018.07.052
+- Vieira, L. B., & Budroni, C. (2022). Temporal correlations in the simplest measurement sequences. *Quantum*, 6, 623. https://doi.org/10.22331/q-2022-01-18-623
 - Yearsley, J. M., & Pothos, E. M. (2016). Zeno's paradox in decision-making. *Proceedings of the Royal Society B*, 283(1828), 20160291. https://doi.org/10.1098/rspb.2016.0291 (accepted manuscript: https://openaccess.city.ac.uk/id/eprint/13724/)

@@ -1,0 +1,474 @@
+{
+ "fits": [
+  {
+   "experiment": 1,
+   "judgements": 12,
+   "people": 64,
+   "model": "classical, 3 states",
+   "k": 11,
+   "loglik": -141.8506766817676,
+   "hits": 1,
+   "starts": 120
+  },
+  {
+   "experiment": 1,
+   "judgements": 12,
+   "people": 64,
+   "model": "classical, 2 states",
+   "k": 5,
+   "loglik": -148.81999226578873,
+   "hits": 28,
+   "starts": 40
+  },
+  {
+   "experiment": 1,
+   "judgements": 12,
+   "people": 64,
+   "model": "classical, 1 state",
+   "k": 1,
+   "loglik": -386.2419162060313,
+   "hits": 4,
+   "starts": 4
+  },
+  {
+   "experiment": 1,
+   "judgements": 12,
+   "people": 64,
+   "model": "any qubit",
+   "k": 19,
+   "loglik": -148.1638980863138,
+   "hits": 9,
+   "starts": 9,
+   "bit_start": [
+    0.9344647347958293,
+    0.06553526520417086
+   ],
+   "bit_T": [
+    [
+     [
+      0.9544900060815034,
+      0.04025042099824513
+     ],
+     [
+      0.04582578332836572,
+      2.434564023256445e-193
+     ]
+    ],
+    [
+     [
+      0.005259572917575326,
+      2.6761134740790345e-12
+     ],
+     [
+      6.787165584520172e-37,
+      0.9541742166716343
+     ]
+    ]
+   ],
+   "gain": 0.656094179474934
+  },
+  {
+   "experiment": 2,
+   "judgements": 12,
+   "people": 73,
+   "model": "classical, 3 states",
+   "k": 11,
+   "loglik": -117.97219651218884,
+   "hits": 1,
+   "starts": 120
+  },
+  {
+   "experiment": 2,
+   "judgements": 12,
+   "people": 73,
+   "model": "classical, 2 states",
+   "k": 5,
+   "loglik": -119.41023818670823,
+   "hits": 25,
+   "starts": 40
+  },
+  {
+   "experiment": 2,
+   "judgements": 12,
+   "people": 73,
+   "model": "classical, 1 state",
+   "k": 1,
+   "loglik": -353.58428272482274,
+   "hits": 4,
+   "starts": 4
+  },
+  {
+   "experiment": 2,
+   "judgements": 12,
+   "people": 73,
+   "model": "any qubit",
+   "k": 19,
+   "loglik": -119.03152626453806,
+   "hits": 9,
+   "starts": 9,
+   "bit_start": [
+    0.9715703422308012,
+    0.02842965776919871
+   ],
+   "bit_T": [
+    [
+     [
+      0.9704160764569986,
+      0.027779994979681522
+     ],
+     [
+      0.035780905132767105,
+      3.2112582914817276e-28
+     ]
+    ],
+    [
+     [
+      0.0018039285633197823,
+      3.5577380634194955e-18
+     ],
+     [
+      3.6169657081084937e-35,
+      0.9642190948672329
+     ]
+    ]
+   ],
+   "gain": 0.3787119221701687
+  },
+  {
+   "experiment": 1,
+   "judgements": 6,
+   "people": 71,
+   "model": "classical, 3 states",
+   "k": 11,
+   "loglik": -94.9772591380671,
+   "hits": 10,
+   "starts": 120
+  },
+  {
+   "experiment": 1,
+   "judgements": 6,
+   "people": 71,
+   "model": "classical, 2 states",
+   "k": 5,
+   "loglik": -97.65540747062558,
+   "hits": 31,
+   "starts": 40
+  },
+  {
+   "experiment": 1,
+   "judgements": 6,
+   "people": 71,
+   "model": "classical, 1 state",
+   "k": 1,
+   "loglik": -191.93907497704572,
+   "hits": 4,
+   "starts": 4
+  },
+  {
+   "experiment": 1,
+   "judgements": 6,
+   "people": 71,
+   "model": "any qubit",
+   "k": 19,
+   "loglik": -96.18346155037234,
+   "hits": 9,
+   "starts": 9,
+   "bit_start": [
+    0.009644939280484578,
+    0.9903550607195154
+   ],
+   "bit_T": [
+    [
+     [
+      0.040595756096964794,
+      8.1952969675416e-18
+     ],
+     [
+      0.002127285654248775,
+      0.9376261735459994
+     ]
+    ],
+    [
+     [
+      0.9594042439030271,
+      8.020001330540486e-15
+     ],
+     [
+      0.06024654079975189,
+      1.8048173330578714e-23
+     ]
+    ]
+   ],
+   "gain": 1.4719459202532335
+  },
+  {
+   "experiment": 2,
+   "judgements": 6,
+   "people": 81,
+   "model": "classical, 3 states",
+   "k": 11,
+   "loglik": -112.92500627697754,
+   "hits": 10,
+   "starts": 120
+  },
+  {
+   "experiment": 2,
+   "judgements": 6,
+   "people": 81,
+   "model": "classical, 2 states",
+   "k": 5,
+   "loglik": -114.23375210019407,
+   "hits": 24,
+   "starts": 40
+  },
+  {
+   "experiment": 2,
+   "judgements": 6,
+   "people": 81,
+   "model": "classical, 1 state",
+   "k": 1,
+   "loglik": -241.52273657648774,
+   "hits": 4,
+   "starts": 4
+  },
+  {
+   "experiment": 2,
+   "judgements": 6,
+   "people": 81,
+   "model": "any qubit",
+   "k": 19,
+   "loglik": -113.54777308281687,
+   "hits": 9,
+   "starts": 9,
+   "bit_start": [
+    0.06308691720449888,
+    0.936913082795501
+   ],
+   "bit_T": [
+    [
+     [
+      1.321790222440829e-16,
+      0.021793729066833925
+     ],
+     [
+      0.06496045347709338,
+      0.9305914967555775
+     ]
+    ],
+    [
+     [
+      0.9782062709331659,
+      4.3332619182336154e-35
+     ],
+     [
+      3.040585394978617e-11,
+      0.004448049736923346
+     ]
+    ]
+   ],
+   "gain": 0.6859790173771927
+  },
+  {
+   "experiment": 1,
+   "judgements": 4,
+   "people": 70,
+   "model": "classical, 3 states",
+   "k": 11,
+   "loglik": -77.61653139788494,
+   "hits": 15,
+   "starts": 120
+  },
+  {
+   "experiment": 1,
+   "judgements": 4,
+   "people": 70,
+   "model": "classical, 2 states",
+   "k": 5,
+   "loglik": -79.99227775186141,
+   "hits": 34,
+   "starts": 40
+  },
+  {
+   "experiment": 1,
+   "judgements": 4,
+   "people": 70,
+   "model": "classical, 1 state",
+   "k": 1,
+   "loglik": -129.84340314943486,
+   "hits": 4,
+   "starts": 4
+  },
+  {
+   "experiment": 1,
+   "judgements": 4,
+   "people": 70,
+   "model": "any qubit",
+   "k": 19,
+   "loglik": -79.63816899931956,
+   "hits": 9,
+   "starts": 9,
+   "bit_start": [
+    1.0,
+    2.947049926153472e-17
+   ],
+   "bit_T": [
+    [
+     [
+      0.8817204300857878,
+      0.07542242709830017
+     ],
+     [
+      2.8419690396159785e-18,
+      3.238756206197813e-17
+     ]
+    ],
+    [
+     [
+      1.0142344886029634e-14,
+      0.04285714281590174
+     ],
+     [
+      1.2862290505314843e-17,
+      1.0
+     ]
+    ]
+   ],
+   "gain": 0.3541087525418476
+  },
+  {
+   "experiment": 2,
+   "judgements": 4,
+   "people": 95,
+   "model": "classical, 3 states",
+   "k": 11,
+   "loglik": -109.94193190061938,
+   "hits": 21,
+   "starts": 120
+  },
+  {
+   "experiment": 2,
+   "judgements": 4,
+   "people": 95,
+   "model": "classical, 2 states",
+   "k": 5,
+   "loglik": -114.40547190568292,
+   "hits": 32,
+   "starts": 40
+  },
+  {
+   "experiment": 2,
+   "judgements": 4,
+   "people": 95,
+   "model": "classical, 1 state",
+   "k": 1,
+   "loglik": -195.56820286299308,
+   "hits": 4,
+   "starts": 4
+  },
+  {
+   "experiment": 2,
+   "judgements": 4,
+   "people": 95,
+   "model": "any qubit",
+   "k": 19,
+   "loglik": -112.54887646622389,
+   "hits": 9,
+   "starts": 9,
+   "bit_start": [
+    0.9999999977637659,
+    2.236234156739389e-09
+   ],
+   "bit_T": [
+    [
+     [
+      0.89211618228765,
+      0.0026206618554143997
+     ],
+     [
+      1.8651983879277126e-14,
+      1.973799675883333e-16
+     ]
+    ],
+    [
+     [
+      5.149564723784927e-15,
+      0.1052631558569303
+     ],
+     [
+      2.4466173751190853e-13,
+      0.9999999999997364
+     ]
+    ]
+   ],
+   "gain": 1.8565954394590278
+  }
+ ],
+ "tests": [
+  {
+   "experiment": 1,
+   "judgements": 12,
+   "people": 64,
+   "gain": 0.656094179474934,
+   "null_95": 2.07149505253924,
+   "p": 0.7313432835820896,
+   "saturated": -117.31531659486389,
+   "distinct": 18,
+   "p_holm": 1.0
+  },
+  {
+   "experiment": 2,
+   "judgements": 12,
+   "people": 73,
+   "gain": 0.3787119221701687,
+   "null_95": 1.3900733859054568,
+   "p": 0.5522388059701493,
+   "saturated": -102.45312326328815,
+   "distinct": 16,
+   "p_holm": 1.0
+  },
+  {
+   "experiment": 1,
+   "judgements": 6,
+   "people": 71,
+   "gain": 1.4719459202532335,
+   "null_95": 1.4826859871336882,
+   "p": 0.06467661691542288,
+   "saturated": -89.86668618144112,
+   "distinct": 9,
+   "p_holm": 0.3233830845771144
+  },
+  {
+   "experiment": 2,
+   "judgements": 6,
+   "people": 81,
+   "gain": 0.6859790173771927,
+   "null_95": 2.0207959517071292,
+   "p": 0.5074626865671642,
+   "saturated": -108.45266549889197,
+   "distinct": 10,
+   "p_holm": 1.0
+  },
+  {
+   "experiment": 1,
+   "judgements": 4,
+   "people": 70,
+   "gain": 0.3541087525418476,
+   "null_95": 0.7379708036291898,
+   "p": 0.23880597014925373,
+   "saturated": -75.40828270941378,
+   "distinct": 5,
+   "p_holm": 0.9552238805970149
+  },
+  {
+   "experiment": 2,
+   "judgements": 4,
+   "people": 95,
+   "gain": 1.8565954394590278,
+   "null_95": 1.005974918337197,
+   "p": 0.009950248756218905,
+   "saturated": -108.36059076598907,
+   "distinct": 5,
+   "p_holm": 0.05970149253731343
+  }
+ ]
+}

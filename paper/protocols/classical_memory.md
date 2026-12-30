@@ -51,3 +51,10 @@ one test); the studies below use at most 3.
   makes the gain of the qubit look larger in the null samples too, and in the observed data d = 2 gets its full 40 starts. In the power study the critical value is the 95th percentile of the gain under the nearest
   d = 2 machine to the truth, from 100 samples of the same size; power is from 100 further samples. Sizes: 73 (the larger real group), 300 and 1,000 people, 12 judgements.
 - *Map:* rotation per step 0.05, 0.1, 0.2, 0.4, 0.8 and 1.2; error 0.01, 0.03, 0.1, 0.2, 0.3 and 0.4.
+
+## After the run
+
+- All stages ran once as planned. Nothing was changed after seeing results.
+- For three states and 12 judgements in both experiments only 1 of 120 starts found the best value. Two searches with 300 starts gave −141.81 instead of −141.85 (experiment 1) and the same value (experiment 2).
+- 80 further starts for the qubit found no better fit in any of the six groups. The classical fits and the exact distances were reproduced by separate code with a different algorithm (expectation-maximisation).
+- By the rule fixed above: experiment 2 is beyond the line of 1,000 people, experiment 1 is not. The class test rejects two states in no group after correction.

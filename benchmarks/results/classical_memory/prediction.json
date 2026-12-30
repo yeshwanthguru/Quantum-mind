@@ -1,0 +1,42 @@
+{
+ "people": 137,
+ "log_loss": {
+  "classical, 1 state": 4.828339197180072,
+  "classical, 2 states": 2.008406652361533,
+  "classical, 3 states": 2.058099864611424,
+  "any qubit": 2.005103377141865
+ },
+ "next_error": {
+  "classical, 1 state": 0.1798274717982747,
+  "classical, 2 states": 0.0391506303915063,
+  "classical, 3 states": 0.0391506303915063,
+  "any qubit": 0.0391506303915063,
+  "repeat the last answer": 0.0391506303915063
+ },
+ "tests": [
+  {
+   "first": "any qubit",
+   "second": "classical, 2 states",
+   "difference": -0.003303275219667958,
+   "se": 0.0038048463189380532,
+   "p": 0.3930303484825759,
+   "p_holm": 1.0
+  },
+  {
+   "first": "classical, 3 states",
+   "second": "classical, 2 states",
+   "difference": 0.049693212249890886,
+   "se": 0.05433862033012879,
+   "p": 0.47547622618869056,
+   "p_holm": 1.0
+  },
+  {
+   "first": "any qubit",
+   "second": "classical, 3 states",
+   "difference": -0.05299648746955885,
+   "se": 0.05407547105968113,
+   "p": 0.4741262936853157,
+   "p_holm": 1.0
+  }
+ ]
+}

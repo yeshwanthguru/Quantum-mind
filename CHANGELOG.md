@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.0 (unreleased)
+
+### Added
+
+- `benchmarks/classical_memory_benchmark.py`: could any classical mind with few internal states give the same answers as a quantum-like one? Over 12 questions two states come so close to the fitted qubit that 357 (experiment 1)
+  or 1,054 people (experiment 2) would be needed to tell them apart; the real groups have 64 and 73. In those people no gain of any qubit over two classical states is significant after correction, but the test has little power
+  for the fitted qubit (5% to 11%). Stronger evidence between questions would make the question decidable with few people. Paper, Section 3.6.
+
 ## 3.3.0 (2026-12-30)
 
 Includes everything listed under 3.2.0, which was never published: 3.1.0 was the last release on PyPI.

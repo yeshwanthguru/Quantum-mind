@@ -1,11 +1,11 @@
 # Progress log
 
-## Classical memory needed to imitate a quantum-like mind — in progress
+## Classical memory needed to imitate a quantum-like mind — done
 
 - Question: can any classical mind with few internal states, whatever asking does to it, give the same answers as a quantum-like one?
 - Done: protocol (`paper/protocols/classical_memory.md`, written before any human data were used) and method (`memory_cost`), tested against all published bounds that the protocol names.
-- Benchmark `benchmarks/classical_memory_benchmark.py`: exact stages (`fitted`, `map`) are stored; the stages on real people, power and prediction are running.
-- To do: independent check of the results, tests, paper section.
+- Run and checked: results in `benchmarks/results/classical_memory/`, separate code for the fits and exact distances, paper Section 3.6.
+- For a person: an experiment with much stronger evidence between questions, preregistered.
 
 ## Whole-library paper: judgement, asking, planning
 

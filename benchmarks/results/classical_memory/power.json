@@ -1,0 +1,86 @@
+[
+ {
+  "truth": "fitted qubit, exp. 1",
+  "people": 73,
+  "critical": 2.07096240856031,
+  "median_gain": 0.8453273470227032,
+  "rejected": 0.05
+ },
+ {
+  "truth": "fitted qubit, exp. 1",
+  "people": 300,
+  "critical": 3.324476947825525,
+  "median_gain": 2.3027176053252276,
+  "rejected": 0.16
+ },
+ {
+  "truth": "fitted qubit, exp. 1",
+  "people": 1000,
+  "critical": 5.835049488776133,
+  "median_gain": 5.13652916346075,
+  "rejected": 0.34
+ },
+ {
+  "truth": "fitted qubit, exp. 2",
+  "people": 73,
+  "critical": 1.5248993736337972,
+  "median_gain": 0.7084762262298341,
+  "rejected": 0.11
+ },
+ {
+  "truth": "fitted qubit, exp. 2",
+  "people": 300,
+  "critical": 2.90591639642437,
+  "median_gain": 1.7509119239619224,
+  "rejected": 0.14
+ },
+ {
+  "truth": "fitted qubit, exp. 2",
+  "people": 1000,
+  "critical": 4.496100565956158,
+  "median_gain": 3.507015378556275,
+  "rejected": 0.24
+ },
+ {
+  "truth": "qubit hardest to imitate",
+  "people": 73,
+  "critical": 9.173044254128115,
+  "median_gain": 73.46358580925596,
+  "rejected": 1.0
+ },
+ {
+  "truth": "qubit hardest to imitate",
+  "people": 300,
+  "critical": 11.864502888789456,
+  "median_gain": 300.80507065618076,
+  "rejected": 1.0
+ },
+ {
+  "truth": "qubit hardest to imitate",
+  "people": 1000,
+  "critical": 11.477751281708604,
+  "median_gain": 992.5883486736166,
+  "rejected": 1.0
+ },
+ {
+  "truth": "two classical states (level)",
+  "people": 73,
+  "critical": 1.9155756137163351,
+  "median_gain": 0.8755038714119507,
+  "rejected": 0.1
+ },
+ {
+  "truth": "two classical states (level)",
+  "people": 300,
+  "critical": 3.5801115445937395,
+  "median_gain": 1.4302139428755822,
+  "rejected": 0.03
+ },
+ {
+  "truth": "two classical states (level)",
+  "people": 1000,
+  "critical": 4.243704328070816,
+  "median_gain": 1.729302423686022,
+  "rejected": 0.01
+ }
+]
