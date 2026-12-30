@@ -43,3 +43,11 @@ one test); the studies below use at most 3.
 - If the fitted qubit is nearer than needs 1,000 people to tell from d = 2, its success in these data is not evidence of anything beyond two classical states.
 - If the class test rejects d = 2 but d = 3 predicts as well as the qubit, the extra is memory, not a quantum mechanism.
 - Only a qubit gain that survives d = 3 would be of interest, and would need a new experiment.
+
+## Details fixed before the first run on human data
+
+- *Prediction:* a machine fitted to few people can give probability 0 to answers it has not seen. Every predicted distribution is mixed with 1% of the uniform distribution over the sequences.
+- *Bootstrap and power:* both classes are refitted to every sample: d = 2 from 12 random starts and from the machine that made the sample, the qubit from the fitted d = 2 and 4 random starts. A missed optimum of d = 2
+  makes the gain of the qubit look larger in the null samples too, and in the observed data d = 2 gets its full 40 starts. In the power study the critical value is the 95th percentile of the gain under the nearest
+  d = 2 machine to the truth, from 100 samples of the same size; power is from 100 further samples. Sizes: 73 (the larger real group), 300 and 1,000 people, 12 judgements.
+- *Map:* rotation per step 0.05, 0.1, 0.2, 0.4, 0.8 and 1.2; error 0.01, 0.03, 0.1, 0.2, 0.3 and 0.4.

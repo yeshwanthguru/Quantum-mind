@@ -4,7 +4,8 @@
 
 - Question: can any classical mind with few internal states, whatever asking does to it, give the same answers as a quantum-like one?
 - Done: protocol (`paper/protocols/classical_memory.md`, written before any human data were used) and method (`memory_cost`), tested against all published bounds that the protocol names.
-- To do: benchmark (fitted qubit, map, real people, power, prediction), results, paper section.
+- Benchmark `benchmarks/classical_memory_benchmark.py`: exact stages (`fitted`, `map`) are stored; the stages on real people, power and prediction are running.
+- To do: independent check of the results, tests, paper section.
 
 ## Whole-library paper: judgement, asking, planning
 
