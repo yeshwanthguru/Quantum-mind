@@ -15,6 +15,19 @@
   "ask once halfway": 0.3166,
   "never ask": 0.20591397849462365
  },
+ "cost_with_training_ratings": {
+  "qubit": 0.18215392025089605,
+  "reset chain": 0.17778290770609317,
+  "Markov": 0.17979000896057348,
+  "commitment": 0.1786502464157706,
+  "qubit, no coherence": 0.18631348566308245,
+  "chain, no reset": 0.17844769265232974,
+  "equal average": 0.1782830869175627,
+  "Akaike average": 0.17778290770609317,
+  "model-free rule": 0.17802676971326165,
+  "ask once halfway": 0.3166,
+  "never ask": 0.20591397849462365
+ },
  "cost_by_experiment": {
   "qubit": [
    0.18455433182107608,

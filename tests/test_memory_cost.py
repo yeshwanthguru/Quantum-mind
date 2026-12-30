@@ -115,6 +115,7 @@ def test_simulated_answers_and_merged_rows():
     lambda: mc.QubitMachine.from_classical(mc.ClassicalMachine([1.0], np.full((2, 1, 1), 0.5))),
     lambda: mc.zeno_instrument(0.1, 0.7),
     lambda: mc.fit_machine([[0, 2]]),
+    lambda: mc.fit_machine([[0, 1]], states=0),
     lambda: mc.fit_machine([[0.9, 0.2]]),
     lambda: mc.fit_machine([[0, 1], [1, 1]], [1, float('nan')]),
     lambda: mc.fit_machine([[0, 1]], starts=0),

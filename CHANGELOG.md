@@ -10,7 +10,7 @@
   on human data is planned in `paper/protocols/classical_memory.md` and has not been run yet.
 - `quantum_mind.computing.fair_benchmark` and `benchmarks/qaoa_evaluation_choices_benchmark.py`: QAOA and classical solvers on four robot problems with the same
   number of evaluated candidates (simulated, 16 to 18 qubits), and how eleven common evaluation choices change the verdict. Penalty QAOA of depth 2 does worse than
-  random feasible plans with the planned 200 tuning trials, and about as well after 1000, except on grasps. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations.
+  random feasible plans with the planned 200 tuning trials; after 1000 it is within 0.03 of them, except on grasps. Constraint-preserving QAOA beats them, but annealing, randomised greedy or branch and bound match or beat it on each problem at 256 evaluations.
 - `quantum_mind.families.dynamics.zeno_reanalysis` and `benchmarks/zeno_reanalysis_benchmark.py`: the model of Yearsley & Pothos (2016)
   next to classical chains with the same options (misreport, discount, differences between people). On whole answer sequences the chains
   lead (by 43 AIC points over the better qubit, like for like, and in all 20 robustness cells). **On survival and up to the first "guilty" answer they do not:** the original model ties with a
@@ -32,10 +32,10 @@
   The three analyses that use these weights were run again: the rankings on whole sequences are unchanged, the lead of the chains is smaller
   (43 instead of 57 AIC points), and a projective strength of slowing is rejected less clearly in experiment 2 (p = 0.018 instead of 0.001).
 - **`DynamixelMotor.stop()` could report `stop_confirmed = True` with the torque still on.** If it interrupted another command and its own packet was lost,
-  the late reply to the other command passed for the acknowledgement. The torque is now read back. Found and tested in simulation: `stop()` at every line of the
+  the late reply to the other command passed for the acknowledgement. The torque is now read back, with a different length each time so that an old reply cannot pass. Found and tested in simulation: `stop()` at every line of the
   first and later commands, `read` and `enable`, on a simulated shared wire that loses colliding packets. **No real servo has been tested.**
 - `DynamixelMotor.stop()` could wait forever with a NaN or infinite `timeout`, or a serial port opened without one (the default of pyserial). Both are refused now,
-  and so is a `dxl_id` outside 0 to 252. A second Ctrl-C during `stop()`, or a port that fails during `enable()`, no longer leaves the torque on, and a
+  and so is a `dxl_id` outside 0 to 252. A second Ctrl-C during `stop()`, or a port that fails for a moment during `enable()`, no longer leaves the torque on, and a
   `stop()` during `enable()` makes it return False, as documented, instead of raising an error.
 - `SerialStandIn` (the simulated servo) could raise an `IndexError` when a signal handler called `stop()` in the middle of a packet.
 - `trained_qaoa` and `make_instance` refuse budgets and shapes that cannot work instead of failing inside; `rule_policy` accepts its times in any order.

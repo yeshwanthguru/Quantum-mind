@@ -182,7 +182,7 @@ class DynamixelMotor:
         self._lock = threading.RLock()                              # one transaction at a time on the bus
         # "Allowed" and "torque on" are stored as the stop count they belong to, so a stop() at any moment ends both at once
         self.stop_count = 0
-        self._allowed_at, self._torque_at = 0, -1
+        self._allowed_at, self._torque_at, self._checks = 0, -1, 0
         self.realtime = not getattr(port, 'simulated', False)
         self._last = dict(t=-1.0, enc=None, a_mems=None, a_q=None)
 
@@ -233,7 +233,7 @@ class DynamixelMotor:
         stops = self.stop_count if since is None else since
         if self.stop_count != stops:
             return False
-        self.stop_confirmed = False
+        self.stop_confirmed, self._torque_at = False, -1            # until the last packet of this method is acknowledged
         setup = [('torque_enable', 0),                              # the mode can only change with torque off
                  ('operating_mode', PWM_MODE), ('bus_watchdog', 0),  # 0 clears an earlier watchdog stop
                  ('goal_pwm', 0)]
@@ -296,7 +296,10 @@ class DynamixelMotor:
     def stop(self):
         """Torque off, then goal 0, each tried up to three times. Communication failures are counted, not raised.
         :attr:`stop_confirmed` says whether the torque was read back as off, and a hardware e-stop must cover the case that it was not.
-        An interrupt (a second Ctrl-C) in the middle starts the stop once more and is then passed on."""
+        An interrupt (a second Ctrl-C) in the middle starts the stop once more and is then passed on.
+
+        The first torque-off packet is sent at once. If the servo is silent, the call returns after nine waits for a reply, each about
+        ``timeout`` or the timeout of the port, whichever is longer: keep both short."""
         self.stop_count += 1                                        # before anything else: cancels enable() and write()
         try:
             self._torque_off()
@@ -306,20 +309,24 @@ class DynamixelMotor:
 
     def _torque_off(self):
         self.stop_confirmed = False
-        self.stop_confirmed = any(self._torque_is_off() for _ in range(3))      # first, and whatever happens to the other write
+        self._checks += 1
+        size = 5 + self._checks % 8                                 # see _torque_is_off
+        self.stop_confirmed = any(self._torque_is_off(size) for _ in range(3))  # first, and whatever happens to the other write
         self._try_write('goal_pwm', 0)
 
-    def _torque_is_off(self):
+    def _torque_is_off(self, size):
         """Switch the torque off and read it back. An acknowledgement alone proves nothing: if this runs in the middle of another
-        transaction, it can be the late reply to the interrupted packet while our own packet was lost."""
+        transaction, it can be the late reply to the interrupted packet while our own packet was lost.
+
+        ``size`` bytes are read from the torque register on: 5 to 12, changing with every stop. A reply has that length, so
+        a late or repeated reply to another read of this driver (1 or 4 bytes), or to the check of an earlier stop, does not pass for it."""
         self._try_write('torque_enable', 0, tries=1)
         try:
-            # Two bytes (torque and the LED after it): no other read of this driver has that length, so a late reply cannot pass for it
-            data = self._txn(READ, _le(ADDR['torque_enable'][0], 2) + _le(2, 2))
+            data = self._txn(READ, _le(ADDR['torque_enable'][0], 2) + _le(size, 2))
         except Exception:                                           # noqa: BLE001 - as in _try_write
             self.errors += 1
             return False
-        return len(data) == 2 and data[0] == 0
+        return len(data) == size and data[0] == 0
 
     def _try_write(self, name, value, tries=3):
         for _ in range(tries):

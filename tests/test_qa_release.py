@@ -233,6 +233,53 @@ def test_a_late_reply_does_not_confirm_a_stop():
     assert port.regs['torque_enable'] == 1 and not motor.stop_confirmed
 
 
+@pytest.mark.parametrize('earlier', ['read of one byte', 'check of the last stop'])
+def test_the_reply_to_an_earlier_read_does_not_confirm_a_stop(earlier):
+    """All packets of the stop are lost, and an old reply that says 0 arrives again and again."""
+    class Echo(SerialStandIn):
+        old, seen = None, b''
+
+        def write(self, data):
+            if self.old is not None:
+                self.out = bytearray(self.old)
+                return len(data)
+            n = super().write(data)
+            if data[7] == dynamixel.READ:
+                self.seen = bytes(self.out)
+            return n
+
+    port = Echo()
+    motor = DynamixelMotor(port, accel=port.accel)
+    if earlier == 'read of one byte':
+        assert motor.read_register('hardware_error') == 0
+    else:
+        motor.stop()
+        assert motor.stop_confirmed and motor.enable()
+    motor.write(0.5)
+    port.old = port.seen
+    motor.stop()
+    assert port.old and port.regs['torque_enable'] == 1 and not motor.stop_confirmed
+
+
+def test_a_failed_enable_does_not_leave_the_motor_marked_as_on():
+    port = SerialStandIn()
+    motor = DynamixelMotor(port, accel=port.accel)
+    motor.write(0.5)
+    write, calls = port.write, []
+
+    def fails_once(data):
+        calls.append(data)
+        if len(calls) == 3:
+            raise OSError
+        return write(data)
+    port.write = fails_once
+    with pytest.raises(OSError):
+        motor.enable()
+    assert port.regs['torque_enable'] == 0 and not motor.torque
+    motor.write(0.5)                                                  # not stopped by anyone, so the next command switches it on again
+    assert port.regs['torque_enable'] == 1 and port.regs['goal_pwm'] == 150
+
+
 @pytest.mark.parametrize('kw', [dict(timeout=NAN), dict(timeout=float('inf')), dict(timeout=0), dict(dxl_id=254), dict(dxl_id=-1)])
 def test_settings_with_which_a_stop_could_hang_or_go_astray_are_refused(kw):
     with pytest.raises(ValueError):

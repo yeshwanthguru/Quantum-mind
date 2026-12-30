@@ -25,7 +25,8 @@ Both are fitted by maximum likelihood with exact gradients and several starts. T
 
 *Added after the first version of the method, before any human data were used:* a review found that 8 starts often missed the best machine with 3 or 4 states, and that the first tests left
 those cases out. The default is now 40, 120 and 250 starts for 2, 3 and 4 states, and the tests cover every case named in 1. The search is still local, so each distance is an upper bound;
-the number of starts that found the best value is to be reported with it.
+the number of starts that found the best value is to be reported with it. For the distribution of a qubit, 4 states do not converge reliably even so (3.5% difference between seeds in
+one test); the studies below use at most 3.
 
 ## Studies
 

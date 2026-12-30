@@ -18,7 +18,7 @@ outcome, a classical chain with equally many parameters ties.
 *Asking:* for simulated people with parameters fitted to the real ones, a robot that plans its questions with the wrong one of these two models loses 0.003 to 0.004 of the cost of a serious
 error, against 0.002 to 0.003 with the right one; on held-out answers of 775 real people the two lead to decisions whose average cost is equivalent within our margin of 0.02 (difference 0.0043, 95% interval
 −0.0005 to 0.0093). *Planning:* in simulation with 256 evaluated plans
-per solver, depth-2 QAOA with a penalty does worse than random valid plans at the planned tuning effort, and about as well on three of four problems after five times that effort; QAOA that keeps the constraints does much better, but annealing or exact search matches or beats it on every problem, and exact search
+per solver, depth-2 QAOA with a penalty does worse than random valid plans at the planned tuning effort, and within 0.03 of them on three of four problems after five times that effort; QAOA that keeps the constraints does much better, but annealing or exact search matches or beats it on every problem, and exact search
 solves every instance (median time below 1 ms). We find no case here that needs a quantum explanation or a quantum computer. The choice of rival, outcome and
 accounting shaped the verdict in each test.
 

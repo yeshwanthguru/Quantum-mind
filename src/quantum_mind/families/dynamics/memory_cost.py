@@ -271,7 +271,8 @@ def _objective(kind, d, seqs, w, r):
 _PATH = ['einsum_path', (0, 1), (0, 2), (0, 1)]
 
 
-#: Random starts by number of classical states. In the hardest cases tested, 1 start in 7 (2 states), 30 (3) and 65 (4) found the best.
+#: Random starts by number of classical states. For 2 and 3 states several of them found the best machine in all cases tested. With 4 states
+#: this holds for the published sequences, but not for the distribution of a qubit, where often only one start does.
 _STARTS = {1: 4, 2: 40, 3: 120, 4: 250}
 
 
@@ -306,6 +307,8 @@ def fit_machine(seqs, weights=None, states=2, quantum=False, starts=None, init=(
     starts : int, optional
         Random starts. The likelihood has many local maxima, more with more states, so the default is 40, 120 and 250 for two, three and
         four classical states (400 above) and 8 for a qubit. :attr:`MachineFit.hits` counts the starts that found the best value.
+        **With four or more states the result is not reliably the best machine** (in one test, 3.5% between seeds). For sequences
+        of 12 answers the default takes about half a minute with two states and three minutes with three.
     init : iterable of machines
         Further starting points. A classical machine with two states is accepted by a qubit.
     """
@@ -314,6 +317,8 @@ def fit_machine(seqs, weights=None, states=2, quantum=False, starts=None, init=(
     if len(w) != len(seqs) or not np.all(np.isfinite(w)) or np.any(w < 0) or w.sum() <= 0 or np.any((seqs != 0) & (seqs != 1)):
         raise ValueError('need sequences of 0 and 1 with finite, non-negative weights')
     seqs = seqs.astype(int)
+    if states < 1:
+        raise ValueError('need at least one state')
     if starts is None:
         starts = 8 if quantum else _STARTS.get(int(states), 400)
     seqs, inv = np.unique(seqs, axis=0, return_inverse=True)

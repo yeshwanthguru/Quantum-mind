@@ -359,7 +359,9 @@ def real(F):
     held = [(3 - e, e) for e in (1, 2)]                                                  # (fitted to, tested on)
     parts = [commitments(F['%d/full' % a], counts[a], people[b], EVIDENCE_STRENGTH[b]) for a, b in held]
     cost = {p: np.concatenate([x[p] for x in parts]) for p in PLANNERS}
+    other = [commitments(F['%d/full' % a], counts[a], people[b], EVIDENCE_STRENGTH[a]) for a, b in held]  # sensitivity: ratings of the training experiment
     out: dict = {'source': ZENO_CITATION, 'people': len(cost['qubit']), 'threshold': THRESHOLD, 'cost': {p: float(v.mean()) for p, v in cost.items()},
+                 'cost_with_training_ratings': {p: float(np.concatenate([x[p] for x in other]).mean()) for p in PLANNERS},
                  'cost_by_experiment': {p: [float(x[p].mean()) for x in parts] for p in PLANNERS},
                  'tests': _tests({p: v.mean(1) for p, v in cost.items()}, 'reset chain', SPAN)}
     for p, t in out['tests'].items():
