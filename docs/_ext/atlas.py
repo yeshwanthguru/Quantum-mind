@@ -150,7 +150,8 @@ PAGES['quantum_like'] = ('Quantum-like families',
     M('Repeated judgements (quantum Zeno)', ['quantum_mind.families.dynamics.models.ZenoJudgement',
                                               'quantum_mind.families.dynamics.models.PartialZenoJudgement'],
       'Evidence rotates a belief qubit by θ/J between J judgements, each of which (fully or partly) collapses it; more '
-      'judgements, fewer switches. Tested on real data (Yearsley & Pothos, 2016): the projective version is rejected and the '
+      'judgements, fewer switches. Tested on real data (Yearsley & Pothos, 2016): the projective version '
+      'without misreports or a discount of evidence is rejected and the '
       'partial-collapse version ties a classical commitment model.',
       '''flowchart LR
     s0["belief: initial answer"]:::hum --> R["evidence rotates by θ/J"]:::op --> Q{"judgement"}:::op
@@ -162,8 +163,8 @@ PAGES['quantum_like'] = ('Quantum-like families',
     M('Repeated judgements, whole sequences', ['quantum_mind.families.dynamics.paths.WeakMeasurementQubit',
                                                 'quantum_mind.families.dynamics.paths.BoundedRotationQubit'],
       'The probability of every answer a person gives, on any question schedule. An unsharp measurement partly collapses the '
-      'belief qubit at each answer. On real data (Yearsley & Pothos, 2016) two classical chains of answers fit better in both '
-      'experiments; whether questions slow the switch depends on the assumed discount of evidence.',
+      'belief qubit at each answer. On real data (Yearsley & Pothos, 2016) two classical chains of answers fit whole '
+      'sequences better in both experiments, but tie with the qubit on how many people never switch; whether questions slow the switch depends on the assumed discount of evidence.',
       '''flowchart LR
     s0["belief: initial answer"]:::hum --> R["evidence rotates the qubit<br/>angle differs between people"]:::op
     R --> K["unsharp judgement<br/>K(yes), K(no), error ε"]:::op

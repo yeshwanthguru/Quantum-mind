@@ -118,7 +118,8 @@ better; thread 1 connects to Qiskit instead), and I limited the scope to AI, mac
 Models from the literature are implemented from their papers and cited; the {doc}`model atlas <atlas/index>` labels each as
 published, extended or unique, and the unique ones are my own designs.
 
-I do not claim a quantum computational advantage (QAOA does no better than random sampling on the problems I tested), quantum
+I do not claim a quantum computational advantage (QAOA with a penalty does no better than random valid plans on the problems I
+tested; QAOA that keeps the constraints does, but classical solvers match or beat it with 256 evaluations each), quantum
 sensing hardware, or results with real people and robots, and COBRA's gain is modest and shown only on synthetic data. I want to
 run a pilot study with a real robot, make COBRA's training more reliable, run threads 1 and 2 on quantum hardware and measured
 sensor data, and see others replicate the results. If a claim does not hold, please open an issue.

@@ -85,7 +85,8 @@
   them better, and I limited the scope to AI, machine learning, vision, robotics and embodied AI. Models from the literature are
   implemented from their papers and cited in the <a href="docs/atlas/index.html">model atlas</a>, which labels each as published,
   extended or unique; the unique ones are my own designs.</p>
-  <p class="note">I do not claim a quantum computational advantage (QAOA does no better than random sampling on the problems I tested),
+  <p class="note">I do not claim a quantum computational advantage (QAOA with a penalty does no better than random valid plans on the problems
+  I tested; QAOA that keeps the constraints does, but classical solvers match or beat it with 256 evaluations each),
   quantum sensing hardware, or results with real people and robots, and COBRA's gain is modest and shown only on synthetic data. Next:
   a pilot study with a real robot, more reliable training, runs on hardware and measured sensor data for threads 1 and 2, and
   independent replication. If a claim does not hold, please <a href="{{REPO}}/issues">open an issue</a>.</p>
@@ -97,7 +98,7 @@
   kernels) and quantum-inspired optimisers are left to Qiskit, PennyLane and dedicated optimisation libraries; thread 1 connects to
   Qiskit's QAOA instead of re-implementing it. New: <code>quantum_mind.computing</code>, <code>quantum_mind.sensing</code> and COBRA.</p>
   <div class="grid3">
-    <a class="card" href="docs/tutorials/15_quantum_computing_for_robots.html"><h3>Quantum computing for robots</h3><p>Robot problems as QUBOs, classical baselines and QAOA. On the problems tested, QAOA does no better than random sampling.</p></a>
+    <a class="card" href="docs/tutorials/15_quantum_computing_for_robots.html"><h3>Quantum computing for robots</h3><p>Robot problems as QUBOs, classical baselines and QAOA. On the problems of this tutorial, QAOA with a penalty does no better than random sampling.</p></a>
     <a class="card" href="docs/tutorials/16_quantum_sensing.html"><h3>Quantum sensing for robots</h3><p>A quantum accelerometer fused with a MEMS sensor in simulation: large gains without fixes, and none once its bias is as large.</p></a>
     <a class="card" href="docs/user_guide/belief.html"><h3>COBRA belief filter</h3><p>A density-matrix belief whose measurement basis is rotated by the previous frame, with an online mode for robots and two built-in classical limits for ablation.</p></a>
     <a class="card" href="docs/tutorials/04_ask_or_act.html"><h3>Robot decision layer</h3><p>Ask or act with hazard levels, calibration and conformal sets, an orchestration gate, a value-of-information question planner and trust-aware hand-over.</p></a>

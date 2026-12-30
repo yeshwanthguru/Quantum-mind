@@ -223,9 +223,9 @@ How much classical memory does it take to imitate a quantum-like mind?
   - `next_yes(self, seqs)`: Probability that the next answer is 1 after each of the given sequences.
   - `probs(self, seqs)`: Probability of each answer sequence (rows of 0 and 1).
   - `simulate(self, n, L, rng=None)`: Answers of ``n`` simulated people to ``L`` questions.
-- `fit_machine(seqs, weights=None, states=2, quantum=False, starts=8, init=(), seed=0, maxiter=2000)`: The machine that makes the given sequences most likely.
-- `imitation(target, L, states=2, starts=8, seed=0, power=0.9)`: How well can a classical machine with ``states`` states imitate ``target`` over ``L`` questions?
-- **class `MachineFit(machine: 'Any', loglik: 'float', starts: 'int', spread: 'float' = nan) -> None`**: Result of :func:`fit_machine`. ``loglik`` is the weighted sum of log-probabilities; ``spread`` the gap between the two best starts.
+- `fit_machine(seqs, weights=None, states=2, quantum=False, starts=None, init=(), seed=0, maxiter=2000)`: The machine that makes the given sequences most likely, as far as a local search from many starts can find it.
+- `imitation(target, L, states=2, starts=None, seed=0, power=0.9)`: How well can a classical machine with ``states`` states imitate ``target`` over ``L`` questions?
+- **class `MachineFit(machine: 'Any', loglik: 'float', starts: 'int', spread: 'float' = nan, hits: 'int' = 1) -> None`**: Result of :func:`fit_machine`.
 - `one_tick(L)`: The sequence ``0...01`` as a one-row array.
 - **class `QubitMachine(rho, K)`**: Any two-level quantum system asked the same yes/no question repeatedly.
 - `zeno_instrument(angle, eps, coherence=1.0)`: The quantum Zeno model of judgement as a machine: rotate by ``angle``, then an unsharp judgement with error ``eps``.
@@ -645,7 +645,7 @@ Embodied AI: a tiny vision-language-action (VLA) prototype for one motor, as a f
   - `ping(self)`: True if the servo answers.
   - `read(self)`: Latest telemetry. If the servo does not answer, the previous reading is returned with its old time stamp, so the runtime sees stale telemetry and the safety watchdog can trip. A hardware fault reported by the servo raises :class:`DynamixelHardwareFault`, which makes the runtime stop.
   - `read_register(self, name)`:
-  - `stop(self)`: Torque off, then goal 0, each tried up to three times. Never raises: failures are counted, :attr:`stop_confirmed` says whether the servo acknowledged, and a hardware e-stop must cover the case that it did not.
+  - `stop(self)`: Torque off, then goal 0, each tried up to three times. Communication failures are counted, not raised. :attr:`stop_confirmed` says whether the torque was read back as off, and a hardware e-stop must cover the case that it was not. An interrupt (a second Ctrl-C) in the middle starts the stop once more and is then passed on.
   - `write(self, u)`: Send the command as goal PWM. A lost or corrupt reply is counted, not raised: one bad packet must not end the loop, and persistent loss shows up as stale telemetry, which the safety watchdog catches. A command that the servo refuses is raised. Ignored after :meth:`stop` until :meth:`enable`.
   - `write_register(self, name, value)`:
 - `expert_command(target, theta, omega, kp=3.0, kd=1.0)`: Saturated PD command toward ``target`` (used as the demonstrator; it sees the true target).
@@ -791,7 +791,7 @@ Equal-budget comparison of QAOA variants and classical solvers on robot problems
   - `uniform_bits(self)`: Probability of every feasible plan under uniformly random bit strings (sums to the feasible fraction).
   - `uniform_feasible(self)`: Uniform distribution over the feasible plans.
   - `violation_table(self)`: Violation term of all ``2**n`` bit strings (0 exactly on the feasible ones).
-- `make_instance(family, shape, seed, balance=0.3)`: Random instance of a robot problem (simulated data).
+- `make_instance(family, shape, seed, balance=0.3, _redraws=20)`: Random instance of a robot problem (simulated data).
 - `qaoa_x_probabilities(inst, gammas, betas, multiplier=1.0, phase_from=None, dtype=<class 'numpy.complex128'>, full=False)`: Probability of every feasible plan (or of all bit strings with ``full``) after penalty QAOA; see :func:`qaoa_x_state`.
 - `qaoa_xy_probabilities(inst, gammas, betas, phase_from=None)`: Probability of every feasible plan after constraint-preserving QAOA; see :func:`qaoa_xy_state`.
 - `randomised_greedy(inst, budget, temperature, runs=200, seed=0, price=None)`: Best of repeated constructions with softmax choices at ``temperature`` (units of ``inst.scale``); loss of every run.

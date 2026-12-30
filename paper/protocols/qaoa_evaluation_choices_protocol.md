@@ -135,3 +135,6 @@ D6 (post hoc, after the full run). "Optimum proven within B nodes" judges branch
 It is replaced in the comparison by "optimal plan held after B nodes", and both are tabulated. Because C11 shows that the price of a candidate can
 decide the comparison, the effort to the optimum is also given in cost coefficients read.
 QAOA-X is also compared with random feasible plans, and with itself after the larger tuning effort of D5b.
+
+D7 (wording only, found in a review after the run). The text above says that the cost angle is divided by the root-mean-square size of the cost terms. The code, in
+tuning and in every reported run, divides by the root of their summed squares, as its documentation says. No result changes.

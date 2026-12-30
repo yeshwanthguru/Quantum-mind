@@ -223,7 +223,8 @@ What I chose to build, and not to build:
   belief filter, the robot decision layer, the environments and the circuits for the families; the robot problems, the
   baselines and the sensing study are labelled as what they are.
 
-What I do not claim: no quantum computational advantage (QAOA does no better than random sampling on the problems I tested);
+What I do not claim: no quantum computational advantage (QAOA with a penalty does no better than random valid plans on the problems I
+tested; QAOA that keeps the constraints does, but classical solvers match or beat it with 256 evaluations each);
 no quantum-sensing hardware; no results with real people or a real robot yet; and COBRA's gain over a Bayes filter is modest,
 shown only on synthetic data built to contain a context effect, it loses with little data and on a control task, and an
 incoherent ablation does as well, so the gain is not due to coherence. I would

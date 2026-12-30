@@ -5,7 +5,8 @@
 ### Added
 
 - `quantum_mind.families.dynamics.memory_cost`: the nearest classical machine with `d` internal states, or the nearest qubit, to a set of repeated answers, and
-  how many people it takes to tell a quantum-like model from its best classical imitation. Checked against published bounds (Vieira & Budroni, 2022). The study
+  how many people it takes to tell a quantum-like model from its best classical imitation. Checked against published bounds (Vieira & Budroni, 2022) for 1 to 4 states. The search is local
+  from many starts, so a distance is an upper bound; the fit reports how many starts found it. The study
   on human data is planned in `paper/protocols/classical_memory.md` and has not been run yet.
 - `quantum_mind.computing.fair_benchmark` and `benchmarks/qaoa_evaluation_choices_benchmark.py`: QAOA and classical solvers on four robot problems with the same
   number of evaluated candidates (simulated, 16 to 18 qubits), and how eleven common evaluation choices change the verdict. Penalty QAOA of depth 2 does worse than
@@ -13,7 +14,8 @@
 - `quantum_mind.families.dynamics.zeno_reanalysis` and `benchmarks/zeno_reanalysis_benchmark.py`: the model of Yearsley & Pothos (2016)
   next to classical chains with the same options (misreport, discount, differences between people). On whole answer sequences the chains
   lead (by 43 AIC points over the better qubit, like for like, and in all 20 robustness cells). **On survival and up to the first "guilty" answer they do not:** the original model ties with a
-  classical chain of equal size. Whether a projective-strength slowing is rejected depends on the outcome and on allowing misreports, so the
+  classical chain of equal size when misreports and a discount are allowed (without either, the chain leads there too). The planned primary test, prediction of new
+  people, is not significant (Holm p = 0.21). Whether a projective-strength slowing is rejected depends on the outcome and on allowing misreports, so the
   earlier statement in the 3.2.0 notes and manuscript was too general. The formulas follow the accepted manuscript, whose Bayes factors are reproduced from
   the published parameters. Its eq. 3 leaves out an interference term of order sqrt(eps), so what was tested is close to a classical hidden Markov chain.
 - `quantum_mind.applications.ask_planning`: when to ask and when to act, planned exactly with any model of repeated judgements, and the cost of
@@ -28,8 +30,14 @@
   reading order. It now holds block means in reading order, which agree with the published Table S1; the ratings by column are in `EVIDENCE_RATING`.
   The three analyses that use these weights were run again: the rankings on whole sequences are unchanged, the lead of the chains is smaller
   (43 instead of 57 AIC points), and a projective strength of slowing is rejected less clearly in experiment 2 (p = 0.018 instead of 0.001).
-- `SerialStandIn` (the simulated servo) could raise an `IndexError` when a signal handler called `stop()` in the middle of a packet. The driver was not
-  affected: a new test stops it at every line of a command and checks that the torque is off.
+- **`DynamixelMotor.stop()` could report `stop_confirmed = True` with the torque still on.** If it interrupted another command and its own packet was lost,
+  the late reply to the other command passed for the acknowledgement. The torque is now read back. Found and tested in simulation: `stop()` at every line of the
+  first and later commands, `read` and `enable`, on a simulated shared wire that loses colliding packets. **No real servo has been tested.**
+- `DynamixelMotor.stop()` could wait forever with a NaN or infinite `timeout`, or a serial port opened without one (the default of pyserial). Both are refused now,
+  and so is a `dxl_id` outside 0 to 252. A second Ctrl-C during `stop()`, or a port that fails during `enable()`, no longer leaves the torque on, and a
+  `stop()` during `enable()` makes it return False, as documented, instead of raising an error.
+- `SerialStandIn` (the simulated servo) could raise an `IndexError` when a signal handler called `stop()` in the middle of a packet.
+- `trained_qaoa` and `make_instance` refuse budgets and shapes that cannot work instead of failing inside; `rule_policy` accepts its times in any order.
 
 ## 3.2.0 (2026-12-28)
 
@@ -103,10 +111,10 @@ matrices in `Circuit`, cycles in `BayesNet`, invalid environment actions, and co
 - Path-level models of repeated judgements (`quantum_mind.families.dynamics.paths`): the likelihood of a person's whole answer
   sequence on any question schedule, for a weak-measurement qubit and six rivals, with a model-free test of whether answering
   changes people. On the real data of Yearsley & Pothos (2016) two classical chains of answers fit better than the qubit
-  in both experiments (AIC lead 25 and 18 at equal size); person-level prediction tests are not significant after correction.
+  in both experiments (AIC lead 25 and 18 at equal size; corrected in 3.3.0, first given as 31 and 27); person-level prediction tests are not significant after correction.
 - Study designs that tell such models apart (`quantum_mind.study.discrimination`), with a bound on what any other design could
   reach. Simulated: last answers alone cannot separate the best classical and quantum-like models at any feasible sample; whole
-  sequences need about 75-135 people and the optimised schedule about 40-65.
+  sequences need about 85-140 people and the optimised schedule about 40-70 (corrected in 3.3.0, first given as 75-135 and 40-65).
 - `quantum_mind.applications.reactive_asking`: value of a question split into information and change of the person, with
   the change estimated from a randomised ask / no-ask trial. Simulated: with a small effect it only pays from about 400 people.
 - `quantum_mind.evaluation.order_contextuality`: the Contextuality-by-Default diagnostic for two questions in two orders, with a

@@ -12,12 +12,14 @@ robot's decision. The tests use the open-source library Quantum Mind, which aims
 *Judgement:* we re-analyse public data in which 940 people judged guilt 1 to 12 times, reported as a quantum Zeno effect. We reproduce the
 published result, and show that its formula leaves out a leading interference term: what was tested is almost exactly a classical
 hidden Markov chain. The stated quantum model, computed exactly, predicts the main outcome less well, though still better than the published rival. On whole
-answer sequences, which the original model was not meant to cover beyond the first "guilty", a classical chain leads the better quantum model by 43 AIC points. On the published
+answer sequences, which the original model was not meant to cover beyond the first "guilty", a classical chain leads the better quantum model by 43 AIC points in total (clearly in
+the first experiment, uncertainly in the second), but the planned main test, prediction of new people, is not significant. On the published
 outcome, a classical chain with equally many parameters ties.
 *Asking:* for simulated people with parameters fitted to the real ones, a robot that plans its questions with the wrong one of these two models loses 0.003 to 0.004 of the cost of a serious
-error, against 0.002 to 0.003 with the right one; on held-out answers of 775 real people the two lead to decisions of equivalent average cost. *Planning:* in simulation with 256 evaluated plans
+error, against 0.002 to 0.003 with the right one; on held-out answers of 775 real people the two lead to decisions whose average cost is equivalent within a margin of 0.02 set in advance (difference 0.0043, 95% interval
+−0.0005 to 0.0093). *Planning:* in simulation with 256 evaluated plans
 per solver, depth-2 QAOA with a penalty does worse than random valid plans; QAOA that keeps the constraints does much better, but annealing or exact search matches or beats it on every problem, and exact search
-solves every instance in under a millisecond at the median. We find no case here that needs a quantum explanation or a quantum computer. The choice of rival, outcome and
+solves every instance (median time below 1 ms). We find no case here that needs a quantum explanation or a quantum computer. The choice of rival, outcome and
 accounting shaped the verdict in each test.
 
 ## 1. Introduction
@@ -89,7 +91,9 @@ $\epsilon$ that is kept; at the published $\epsilon = 0.03$, $\sqrt{\epsilon} = 
 $\epsilon$: a classical hidden Markov chain. Eq. 3 consists of its two leading terms when $\epsilon$ and $\sin^2 B_i$ are both small; at the published parameters
 the two survival curves differ by less than 0.002.
 
-**Table 2.** Published tests at the published parameters (real data). Bayes factors against eq. 4, computed as in the article.
+**Table 2.** Published tests at the published parameters (real data). Bayes factors against eq. 4, computed as in the article. "Exact" means their eq. S5
+without the approximation for small $\epsilon$ and small angles. Like the article, it keeps only the share $1-\epsilon$ whose first "innocent" was meant,
+and drops the rest; the likelihood fits below start everyone in $|I\rangle$ instead.
 
 | | Exp. 1, six schedules | Exp. 2, six schedules | Exp. 1, after each of 12 | Exp. 2, after each of 12 |
 |---|---|---|---|---|
@@ -135,15 +139,17 @@ All may have a discount; all but the accumulators may have misreport. Fits are b
 - **Whole sequences favour the classical chains**, in all 20 robustness checks (evidence weights, misreport, discount form, exclusions, leaving out any group). The smallest margin is 12.8, without the 12-judgement group. The
   result is not a choice among variants: the worst of 16 chain variants (AIC 2357.0) is ahead of the best of 12 qubit variants (2370.8).
 - Resampling people, the lead over the better qubit is 27.5 (95% interval 11.1 to 54.9) in experiment 1 and 15.5 (−0.6 to 39.0) in experiment 2.
+  For Markov switching the lead is uncertain in both (intervals −2.6 to 50.2 and −17.7 to 32.1).
 - **On the published outcome there is no such lead.** The qubit fits no better but uses fewer parameters, and a classical chain with the same number of parameters ties with it.
+  This holds with misreport and a discount allowed. Without misreport the chain leads on survival too, by 5 to 27 points, and without a discount by 14.
   We added this chain after seeing that the qubit's lead equalled its smaller number of parameters. It is the small-angle form of the full-collapse qubit, so a tie is expected: the point is that a classical reading exists.
 - **The qubit beats the other classical models**: the accumulators (summed AIC 2406 or more, without misreport) and the sequence version of the published rival (2381 at best), against 2371.
 - **Interference helps the qubit on whole sequences**, by 37.6 points at equal parameters, but not enough to reach the chains.
 - The difference arises after the first "guilty". A rotation must carry people who said "guilty" back toward "innocent" as they read more evidence of guilt. The authors excluded this
   part on purpose: their unitary dynamics were meant for states far from "guilty". Our result shows a limit of that model, not an error in their use of it.
 
-*Prediction.* For the other experiment, the qubit (stated model, with differences between people) loses 0.024 nats per person to the reset chain (SE 0.009, Holm p = 0.047, borderline), and 0.021 for new people of the
-same experiment (Holm p = 0.21). Against Markov switching neither difference survives correction (Holm p ≥ 0.69).
+*Prediction.* Our planned primary comparison was the prediction of new people of the same experiment. There the qubit (stated model, with differences between people) loses 0.021 nats per person to the reset chain, which is not
+significant after correction (Holm p = 0.21). For the other experiment it loses 0.024 (SE 0.009, Holm p = 0.047, borderline). Under the decision rule of our plan, the earlier conclusion that the chains fit better is *weakened*: it holds for whole sequences only. Against Markov switching neither difference survives correction (Holm p ≥ 0.69).
 
 *Strength of slowing.* The answer depends on the assumptions. On whole sequences the projective value $k = 2$ is rejected in experiment 1 in all four analyses (p < 10⁻⁵), and in experiment 2 only weakly once a discount is allowed (p = 0.018 and 0.034).
 No slowing ($k = 1$) is not rejected in experiment 1 (p = 0.09 to 0.25), and in experiment 2 only with a discount (p = 0.005 and 0.003). Up to the first "guilty", with both discount and misreport, $k = 2$ is compatible with the data (p = 0.92 and 0.88) and
@@ -206,7 +212,7 @@ Each model was fitted to one experiment and committed, answer by answer, for the
 |---|---|---|---|---|
 | Reset chain | 0.1778 | | | |
 | Qubit | 0.1821 | +0.0043 (−0.0005 to 0.0093) | 0.49 | yes |
-| Qubit without coherence (ablation) | 0.1860 | +0.0082 (0.0028 to 0.0139) | 0.031 | yes |
+| Qubit without coherence (ablation) | 0.1863 | +0.0085 (0.0030 to 0.0144) | 0.030 | yes |
 | Markov switching | 0.1798 | +0.0020 (0.0004 to 0.0036) | 0.13 | yes |
 | Rule learnt without a model | 0.1780 | +0.0002 (−0.0019 to 0.0025) | 1.00 | yes |
 | Never ask | 0.2059 | +0.0281 (0.0208 to 0.0356) | 0.001 | no |
@@ -214,6 +220,9 @@ Each model was fitted to one experiment and committed, answer by answer, for the
 
 The qubit's decisions cost the same as the chain's within 0.02, although they differ in 12% of cases; the interval does not support equivalence within 0.005. With refitting, the 95% intervals are −0.0015 to 0.0090 for the qubit and −0.0037 to 0.0040 for Markov switching. On a schedule that was recorded, the rule without a model is as good as any model. Whether and when to ask matters more than the model: the two fixed rules are the only ones that are
 not equivalent.
+
+*If the robot also chooses the number of questions* (planned as secondary, with low power expected), the point estimate favours the qubit: its average cost is 0.1426 against 0.1497 for the reset chain, a difference of −0.0072 (95% interval
+−0.0149 to 0.0011). The rule without a model does worse than the chain here (+0.0142, 0.0014 to 0.0268).
 
 *When could the model matter?* With hand-set simulated people, a model that ignores the effect of asking loses up to 0.13 in single situations, and the qubit up to 0.22 when asking speeds the change instead of slowing it. With few people to learn from, the simple Markov model does best: with 30 simulated people its regret is 0.004 to 0.006, against 0.019 to
 0.020 for the true family.
@@ -226,7 +235,7 @@ not equivalent.
 
 Four robot problems with 16 to 18 qubits and 729 to 1,820 valid plans: task allocation (3 robots, 6 tasks), grasp selection (4 of 16), slot scheduling (6 robots, 3 slots), and choosing when to use a quantum accelerometer (4 of 16 slots). Every solver has 256
 evaluations: one circuit shot, one annealing move or one branch-and-bound node counts as one, and training shots are charged. Every tuned solver had 200 tuning trials on 8 separate instances. We report the chance of returning an exact optimum over 30
-test instances, from exact simulation. QAOA with a penalty mixes over all bit strings; the constraint-preserving version (Hadfield et al., 2019) starts from and stays in the valid plans. The protocol was fixed before the test instances were run; six deviations are listed in it. All QAOA rows
+test instances, from exact simulation. QAOA with a penalty mixes over all bit strings; the constraint-preserving version (Hadfield et al., 2019) starts from and stays in the valid plans. The protocol was fixed before the test instances were run; seven deviations are listed in it. All QAOA rows
 use depth 2; depths 1 and 3 are in the stored results.
 
 ### 5.2 Results
@@ -245,7 +254,7 @@ use depth 2; depths 1 and 3 are in the stored results.
 
 ![Chance of the best plan against budget](figures/budget.png)
 
-**Figure 3.** Chance of the best plan against the number of evaluated plans. Parameters were tuned for 256 evaluations.
+**Figure 3.** Chance of the best plan against the number of evaluated plans. Parameters were tuned for 256 evaluations. Branch and bound and the priced greedy method, which match or beat QAOA in some cases at small budgets, are not drawn.
 
 - *QAOA with a penalty* beat uniformly random bit strings in every problem, the planned test (+0.05 to +0.75), but was worse than random valid plans (−0.08 to −0.20; comparison added after the run). With depth 3, or five times the tuning, it was about level with random valid plans except on grasps.
 - *QAOA that keeps the constraints* was far better than random valid plans on three problems (+0.04 on slots, where random plans already reach 0.96), and better than its own ablation with random angles. Against annealing on valid plans it was ahead on grasps (+0.11 [0.08, 0.15]), behind on the sensor problem (−0.24 [−0.32, −0.16]) and within 0.02 on the others.
@@ -257,7 +266,7 @@ use depth 2; depths 1 and 3 are in the stored results.
 
 ### 5.3 How evaluation choices change the verdict
 
-**Table 7.** Change in the apparent lead of QAOA when one choice is changed (positive flatters QAOA; intervals in the stored results; † not significant after Holm correction).
+**Table 7.** Change in the apparent lead of QAOA when one choice is changed: 6 of the 11 choices studied, the rest are in the stored results (positive flatters QAOA; intervals in the stored results; † not significant after Holm correction).
 
 | Choice | Allocation | Grasps | Slots | Sensor |
 |---|---|---|---|---|
@@ -266,7 +275,7 @@ use depth 2; depths 1 and 3 are in the stored results.
 | One default penalty for all solvers | +0.42 | +0.02 | +0.49 | +0.17 |
 | Best of ten repeats | +0.35 | +0.56 | +0.00† | +0.41 |
 | Circuit cost not priced (32 evaluations) | +0.47 | +0.95 | +0.42 | +0.18 |
-| Only the final read-out scored | −0.22 | −0.07 | −0.02 | −0.18 |
+| Only the final read-out scored | −0.22 | −0.07 | −0.02† | −0.18 |
 
 The second row includes the default annealer of our own library, which found almost no optimum at this budget. An approximation ratio on the penalised energy range gave penalty QAOA 0.86 to 0.97, but uniformly random bits scored 0.75 to 0.86. Not every suspicion was confirmed: reporting only valid
 runs, which we expected to flatter, changed nothing for the best of 256 shots (for a single shot it hides 0.28 to 0.53 of the loss, a post hoc result). Unequal effort (Bucher et al., 2024), random controls (Sharma and Lau, 2026) and per-shot reporting (Dolzhkov et al., 2026) have been studied before, mostly on other problems; constraint-preserving QAOA has been
@@ -297,7 +306,7 @@ make. In these data, restoring the interference made the main published predicti
 ## 7. Conclusion
 
 In three tests, quantum-like and quantum methods were often competent and never necessary. A published quantum Zeno effect in judgement is reproduced, but its formula is in effect a classical chain; a robot barely suffers from choosing the wrong model of the person; and constraint-preserving QAOA beats random plans, but at 256 evaluations not
-the best classical method; with 32 evaluations it leads on two of four small problems if a circuit is priced as one evaluation. We suggest that claims of either kind report a strong classical rival, more than one outcome, the full cost of the method, and the effect on the decision.
+the best classical method; with 32 evaluations it leads on two of four small problems if a circuit is priced as one evaluation, though not significantly over exact search. We suggest that claims of either kind report a strong classical rival, more than one outcome, the full cost of the method, and the effect on the decision.
 
 ## Data and code
 

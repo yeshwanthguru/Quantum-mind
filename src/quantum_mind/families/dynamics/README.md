@@ -52,7 +52,7 @@ Outcome order for beliefs: answer sequences in `itertools.product((1, 0), repeat
 zeno_design = {'J=1': 1, 'J=4': 4, 'J=12': 12}       # number of judgements; outcome [switched, did not switch]
 ```
 Real data for the judgement models ship with the package: `quantum_mind.data.zeno_judgements` (Yearsley & Pothos,
-2016, CC0); results in `benchmarks/results/zeno_judgement/`. The projective model is rejected there; the
+2016, CC0); results in `benchmarks/results/zeno_judgement/`. The projective model (without misreports or a discount) is rejected there; the
 partial-collapse model ties the classical commitment model.
 
 ## Quick start

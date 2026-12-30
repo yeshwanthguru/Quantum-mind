@@ -32,7 +32,7 @@ Item 1 can change the conclusion of the paper, so nothing is submitted before it
 
 | Item | Needs |
 |---|---|
-| Replication with the optimised question schedule. Simulation suggests about 40-65 people to separate the two best models; plan for more. | Ethics approval, participants, items 1 and 5 |
+| Replication with the optimised question schedule. Simulation suggests about 40-70 people to separate the two best models; plan for more. | Ethics approval, participants, items 1 and 5 |
 | First servo test, using item 8 | X-series servo, IMU on the horn, hardware emergency stop |
 | ROS 2 nodes on a real system | ROS 2 machine and an arm controller |
 | Sensor validation | Raw static IMU recording and a trajectory with position fixes |

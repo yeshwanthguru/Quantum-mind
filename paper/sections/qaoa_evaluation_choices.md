@@ -43,7 +43,7 @@ applies every cost term twice. A randomised greedy method charged in the same wa
 | random bit strings, not feasible plans, as the null | +0.30 [0.30, 0.30] | +0.13 [0.13, 0.13] | +0.93 [0.92, 0.95] | +0.14 [0.13, 0.15] |
 | best of ten repeats | +0.35 [0.30, 0.40] | +0.56 [0.48, 0.62] | +0.00 [0.00, 0.01] | +0.41 [0.31, 0.49] |
 | circuit cost not priced (32 evaluations) | +0.47 [0.35, 0.59] | +0.95 [0.87, 0.99] | +0.42 [0.32, 0.53] | +0.18 [0.11, 0.25] |
-| only the final read-out scored | -0.22 [-0.26, -0.18] | -0.07 [-0.10, -0.04] | -0.02 [-0.03, -0.01] | -0.18 [-0.23, -0.13] |
+| only the final read-out scored | -0.22 [-0.26, -0.18] | -0.07 [-0.10, -0.04] | -0.02 [-0.03, -0.01] (not significant after Holm correction, p = 0.61) | -0.18 [-0.23, -0.13] |
 
 An approximation ratio measured on the penalised energy range gave QAOA-X 0.86 to 0.97, but uniformly random bits scored 0.75 to 0.86. On slot scheduling, random feasible
 plans alone reached 0.96, so a high success rate there shows nothing. Reporting only feasible runs, which we expected to matter, changed nothing for

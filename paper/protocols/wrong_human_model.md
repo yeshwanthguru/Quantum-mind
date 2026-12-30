@@ -1,6 +1,6 @@
 # Protocol: what does a robot lose by planning with the wrong human model?
 
-Fixed before any decision result was computed. Known beforehand: the published fits and AIC values of the path models (manuscript 5.2), the
+Fixed before any decision result was computed. Known beforehand: the published fits and AIC values of the path models (manuscript 3.3), the
 group sizes, and the run time of the fits. The data had therefore been seen; only the decision analysis is new. Changes made after the first run are listed at the end.
 
 ## Question
@@ -58,6 +58,9 @@ Seeds are fixed. No parameter, threshold or cost is changed after seeing results
 2. **Two exploratory rows**, marked with an asterisk: a rule that asks once at piece 10 and commits to the answer, because the learnt rule could only copy schedules present in the data; and the lowest cost that
    the class of the learnt rule can reach when the person is known. They are not part of the planned comparisons.
 3. A table of regret by error and delay cost was added to answer "in which situations".
+4. **Evidence order.** The evidence strengths had followed the spreadsheet's alphabetical columns instead of the reading order. All stages were run again with the corrected order.
+5. **One more optimiser fault, found in a review.** The full-data fits had not used the added starting points of item 1. One of the twelve was at a local optimum: the qubit without
+   coherence in experiment 2 (AIC 1274.3, now 1270.2). That model has the qubit's starting points now, the full-data fits use all of them, and every stage was run again.
 
 The model set, costs, threshold, seeds, tests and decision rules did not change.
 

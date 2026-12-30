@@ -3,7 +3,7 @@
 ## Classical memory needed to imitate a quantum-like mind — in progress
 
 - Question: can any classical mind with few internal states, whatever asking does to it, give the same answers as a quantum-like one?
-- Done: protocol (`paper/protocols/classical_memory.md`, written before any human data were used) and method (`memory_cost`), tested against published bounds.
+- Done: protocol (`paper/protocols/classical_memory.md`, written before any human data were used) and method (`memory_cost`), tested against all published bounds that the protocol names.
 - To do: benchmark (fitted qubit, map, real people, power, prediction), results, paper section.
 
 ## Whole-library paper: judgement, asking, planning
@@ -22,7 +22,7 @@
 
 Built after a literature check of six ideas. None was new in its broad form; the open gap was an analysis of the public Zeno data
 with strong classical rivals, and designs that separate such models. Constraint-preserving QAOA mixers and quantum-like residuals on
-a classical backbone were **not** built: close work already exists.
+a classical backbone were **not** built at that time: close work already exists. (Constraint-preserving mixers were added later, as a rival in the equal-budget study above.)
 
 - Built: path models, disturbance test, optimal designs, reactive asking, contextuality diagnostic, manuscript draft
   (`paper/manuscript.md`).
@@ -57,7 +57,7 @@ annotations. Final check on the last commit: `ruff` clean, `docs/make_api.py --c
 **What was measured (as reported; no quantum advantage is claimed anywhere)**
 
 - Real data, quantum-like models:
-  - Repeated judgements (940 people): asking more often did reduce switching. The projective Zeno model fits far worse
+  - Repeated judgements (940 people): asking more often did reduce switching. The projective Zeno model (no misreports, no discount) fits far worse
     than the classical baseline. The partial-collapse version ties a classical commitment model of equal size.
   - Question order (96 people): no detectable order effect. The Bayes model is best.
   - Dialogue intents (MultiWOZ): COBRA uses context but loses to matched-capacity classical models.
