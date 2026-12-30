@@ -20,6 +20,7 @@ from quantum_mind.chat import ChatError, ChatSession, OllamaBackend, ScriptedBac
 from quantum_mind.chat.cli import command, main as chat_main
 from quantum_mind.core import fit
 from quantum_mind.embodied import ControlRuntime, DynamixelMotor, SafetyLayer, SerialStandIn, SimulatedHardware
+from quantum_mind.embodied import dynamixel
 from quantum_mind.embodied.brain import Mode, ollama_generate
 from quantum_mind.embodied.runtime import SafetyLimits
 from quantum_mind.evaluation.metrics import brier_score
@@ -119,36 +120,171 @@ def test_stop_from_a_signal_handler():
         signal.signal(signal.SIGALRM, old)
 
 
-def test_stop_at_every_line_of_a_command():
-    """A signal handler can run between any two lines. Stop at each line in turn that the first command executes."""
-    n, stopped = 0, True
-    while stopped:
-        port = SerialStandIn()
-        motor = DynamixelMotor(port, accel=port.accel, timeout=0.005)
-        lines, stopped = 0, False
+class HalfDuplexLine(SerialStandIn):
+    """One shared wire in simulated time: a reply comes 0.3 ms after its packet, and whatever is sent before it has arrived is lost.
 
-        def trace(frame, event, arg, n=n, motor=motor):
-            nonlocal lines, stopped
-            if not frame.f_code.co_filename.endswith('dynamixel.py'):
-                return None
-            if event == 'line':
-                if lines == n:
-                    stopped = True
-                    motor.stop()                                      # tracing is off inside the trace function, so this runs once
-                lines += 1
-            return trace
+    That collisions lose the packet is an assumption about the bus; it is the unfavourable case.
+    """
+    now, due, pending, collisions = 0.0, 0.0, b'', 0
 
-        old = sys.gettrace()
-        sys.settrace(trace)
-        try:
+    def monotonic(self):
+        return self.now
+
+    def _arrive(self):
+        if self.pending and self.now >= self.due:
+            self.out, self.pending = self.out + self.pending, b''
+
+    def write(self, data):
+        self._arrive()
+        if self.pending:
+            self.collisions += 1
+            return len(data)
+        before, self.out = self.out, bytearray()
+        super().write(data)
+        self.out, self.pending, self.due = before, bytes(self.out), self.now + 3e-4
+        return len(data)
+
+    def reset_input_buffer(self):
+        self._arrive()
+        super().reset_input_buffer()
+
+    def read(self, n=1):
+        self._arrive()
+        if not self.out:
+            self.now += 1e-4
+        return super().read(n)
+
+
+class InstantLine(HalfDuplexLine):
+    """Replies at once, in simulated time."""
+
+    def write(self, data):
+        return SerialStandIn.write(self, data)
+
+
+def stop_at_line(line, action, n, monkeypatch):
+    """Run ``action`` and stop at its ``n``-th line in the driver (never if None). Returns the port, the motor and the number of lines.
+
+    Pure functions on bytes are not entered: a stop inside them is the same as a stop at the line that calls them.
+    """
+    port = line()
+    monkeypatch.setattr(dynamixel, 'time', port)                      # no wall clock: a slow computer cannot change the result
+    motor = DynamixelMotor(port, accel=port.accel, timeout=0.005)
+    if action != 'first write':
+        motor.write(0.5)
+        assert port.regs['torque_enable'] == 1
+    if action == 'enable':
+        motor.stop()
+    lines = 0
+
+    def trace(frame, event, arg):
+        nonlocal lines
+        code = frame.f_code
+        if not code.co_filename.endswith('dynamixel.py') or code.co_name in ('crc16', '_stuff', '_unstuff', '_le'):
+            return None
+        if event == 'line':
+            if lines == n:
+                motor.stop()                                          # tracing is off inside the trace function, so this runs once
+                assert motor.stop_confirmed and port.regs['torque_enable'] == 0, 'stop() returned with the torque on (line event %d)' % n
+            lines += 1
+        return trace
+
+    old = sys.gettrace()
+    sys.settrace(trace)
+    try:
+        dict(read=motor.read, enable=motor.enable).get(action, lambda: motor.write(0.5))()
+    finally:
+        sys.settrace(old)
+    return port, motor, lines
+
+
+@pytest.mark.parametrize('line', [InstantLine, HalfDuplexLine])
+@pytest.mark.parametrize('action', ['first write', 'steady write', 'read', 'enable'])
+def test_stop_at_every_line(line, action, monkeypatch):
+    """A signal handler can run between any two lines. Stop at each line in turn that the action executes."""
+    port, motor, total = stop_at_line(line, action, None, monkeypatch)
+    assert total > 50 and port.regs['torque_enable'] == 1 and motor.errors == 0
+    collisions = 0
+    for n in range(action == 'enable', total):                        # before its first line, the stop simply came before enable()
+        port, motor, lines = stop_at_line(line, action, n, monkeypatch)
+        assert lines > n and motor.stop_count == (2 if action == 'enable' else 1), 'no stop at line event %d' % n
+        motor.write(0.5)
+        assert port.regs['torque_enable'] == 0, 'torque is on after a stop at line event %d' % n
+        collisions += port.collisions
+    assert (collisions > 0) == (line is HalfDuplexLine)
+
+
+def test_a_late_reply_does_not_confirm_a_stop():
+    """The torque-off packet is lost every time, and each time another packet's acknowledgement arrives instead."""
+    class Deaf(SerialStandIn):
+        deaf = False
+
+        def write(self, data):
+            if self.deaf:
+                self._reply()
+                return len(data)
+            return super().write(data)
+
+    port = Deaf()
+    motor = DynamixelMotor(port, accel=port.accel)
+    motor.write(0.5)
+    port.deaf = True
+    motor.stop()
+    assert port.regs['torque_enable'] == 1 and not motor.stop_confirmed
+
+
+@pytest.mark.parametrize('kw', [dict(timeout=NAN), dict(timeout=float('inf')), dict(timeout=0), dict(dxl_id=254), dict(dxl_id=-1)])
+def test_settings_with_which_a_stop_could_hang_or_go_astray_are_refused(kw):
+    with pytest.raises(ValueError):
+        DynamixelMotor(SerialStandIn(), **kw)
+
+
+def test_a_port_that_blocks_forever_is_refused():
+    port = SerialStandIn()
+    port.timeout = None                                               # the default of pyserial
+    with pytest.raises(ValueError, match='timeout'):
+        DynamixelMotor(port)
+
+
+@pytest.mark.parametrize('error', [KeyboardInterrupt, OSError])
+def test_an_interrupt_or_a_port_failure_leaves_the_torque_off(error):
+    class Fails(SerialStandIn):
+        fail_at = None
+
+        def write(self, data):
+            n = super().write(data)
+            if self.fail_at is not None:
+                self.fail_at -= 1
+                if self.fail_at < 0:
+                    self.fail_at = None
+                    raise error
+            return n
+
+        def reset_input_buffer(self):
+            super().reset_input_buffer()
+            if self.fail_at == 0 and self.in_stop:                    # before the torque-off packet is sent
+                self.fail_at = None
+                raise error
+    Fails.in_stop = False
+
+    for k in range(6):                                                # the first write: five settings, then torque on
+        port = Fails()
+        motor = DynamixelMotor(port, accel=port.accel)
+        port.fail_at = k
+        with pytest.raises(error):
             motor.write(0.5)
-        finally:
-            sys.settrace(old)
-        if stopped:
-            motor.write(0.5)
-            assert port.regs['torque_enable'] == 0, 'torque is on after a stop at line event %d' % n
-        n += 1
-    assert n > 100 and port.regs['torque_enable'] == 1                # the last pass ran to the end without a stop
+        assert port.regs['torque_enable'] == 0
+
+    port = Fails()
+    motor = DynamixelMotor(port, accel=port.accel)
+    motor.write(0.5)
+    port.fail_at, port.in_stop = 0, True
+    if error is KeyboardInterrupt:
+        with pytest.raises(error):
+            motor.stop()
+    else:
+        motor.stop()
+    assert port.regs['torque_enable'] == 0 and motor.stop_confirmed
 
 
 def test_a_stop_from_outside_latches_the_runtime_until_a_person_releases_it():

@@ -88,7 +88,7 @@ def _read_packet(port, timeout=0.05):
     """Read one packet from ``port``; returns ``(id, instruction, params)``."""
     buf, t0 = bytearray(), time.monotonic()
     while True:
-        if time.monotonic() - t0 > timeout:                         # also when a noisy line keeps sending bytes
+        if not time.monotonic() - t0 <= timeout:                    # also when a noisy line keeps sending bytes, or timeout is NaN
             raise DynamixelError('timeout waiting for a packet')
         chunk = port.read(1)
         if chunk:
@@ -133,9 +133,10 @@ class DynamixelMotor:
     Parameters
     ----------
     port
-        Any object with ``write(bytes)`` and ``read(n) -> bytes`` (for example ``serial.Serial``).
+        Any object with ``write(bytes)`` and ``read(n) -> bytes`` (for example ``serial.Serial``). ``read`` must return after a short
+        time without data: a pyserial port needs a ``timeout``, and one without it is refused, because :meth:`stop` could wait forever.
     dxl_id : int
-        Servo ID.
+        Servo ID (0 to 252).
     accel : callable, optional
         Returns the acceleration of the moving part in m/s^2 (an IMU on the horn); without it ``a_mems`` is None.
     center, half_range : int
@@ -147,11 +148,13 @@ class DynamixelMotor:
     bus_watchdog : float or None
         Seconds without any packet after which the **servo itself** stops (register 98, firmware 38 or later), so that a
         killed program or a pulled cable cannot leave the motor running. None switches it off.
+    timeout : float
+        Seconds to wait for each reply (finite and positive).
 
     Attributes
     ----------
     stop_confirmed : bool
-        Whether the servo acknowledged the last :meth:`stop`. If False, use the hardware emergency stop.
+        Whether the torque was read back as off after the last :meth:`stop`. If False, use the hardware emergency stop.
     stop_count : int
         Number of calls of :meth:`stop`. It lets a caller see that somebody else stopped the motor.
 
@@ -161,6 +164,12 @@ class DynamixelMotor:
     def __init__(self, port, dxl_id=1, accel=None, center=2048, half_range=1024, pwm_limit=300, clock=time.monotonic,
                  timeout=0.05, bus_watchdog=0.5):
         self.port, self.id, self.accel, self.clock, self.timeout = port, int(dxl_id), accel, clock, timeout
+        if not 0 <= self.id <= 252:
+            raise ValueError('dxl_id must be between 0 and 252')
+        if not 0 < timeout < np.inf:                                # stop() could wait forever
+            raise ValueError('timeout must be finite and positive')
+        if getattr(port, 'timeout', 0) is None:
+            raise ValueError('the port blocks until data arrive, so stop() could wait forever: open it with a timeout, for example 0.02 s')
         self.center, self.half_range, self.pwm_limit = int(center), float(half_range), int(pwm_limit)
         if not 1 <= self.pwm_limit <= 885:
             raise ValueError('pwm_limit must be between 1 and 885')
@@ -237,6 +246,12 @@ class DynamixelMotor:
                         return False
                     self.write_register(name, value)
             self._allowed_at = self._torque_at = stops
+        except DynamixelError:                                      # a lost reply: the goal is still 0 and the caller may try again
+            if self.stop_count == stops:                            # otherwise the stop took the reply, and it wins
+                raise
+        except BaseException:                                       # the port failed or the program is being interrupted
+            self._torque_off()
+            raise
         finally:
             if self.stop_count != stops:                            # stopped by a signal handler inside the last packet
                 self._torque_off()
@@ -279,14 +294,32 @@ class DynamixelMotor:
             self.errors += 1
 
     def stop(self):
-        """Torque off, then goal 0, each tried up to three times. Never raises: failures are counted, :attr:`stop_confirmed`
-        says whether the servo acknowledged, and a hardware e-stop must cover the case that it did not."""
+        """Torque off, then goal 0, each tried up to three times. Communication failures are counted, not raised.
+        :attr:`stop_confirmed` says whether the torque was read back as off, and a hardware e-stop must cover the case that it was not.
+        An interrupt (a second Ctrl-C) in the middle starts the stop once more and is then passed on."""
         self.stop_count += 1                                        # before anything else: cancels enable() and write()
-        self._torque_off()
+        try:
+            self._torque_off()
+        except BaseException:
+            self._torque_off()
+            raise
 
     def _torque_off(self):
-        self.stop_confirmed = self._try_write('torque_enable', 0)   # first, and whatever happens to the other write
+        self.stop_confirmed = False
+        self.stop_confirmed = any(self._torque_is_off() for _ in range(3))      # first, and whatever happens to the other write
         self._try_write('goal_pwm', 0)
+
+    def _torque_is_off(self):
+        """Switch the torque off and read it back. An acknowledgement alone proves nothing: if this runs in the middle of another
+        transaction, it can be the late reply to the interrupted packet while our own packet was lost."""
+        self._try_write('torque_enable', 0, tries=1)
+        try:
+            # Two bytes (torque and the LED after it): no other read of this driver has that length, so a late reply cannot pass for it
+            data = self._txn(READ, _le(ADDR['torque_enable'][0], 2) + _le(2, 2))
+        except Exception:                                           # noqa: BLE001 - as in _try_write
+            self.errors += 1
+            return False
+        return len(data) == 2 and data[0] == 0
 
     def _try_write(self, name, value, tries=3):
         for _ in range(tries):

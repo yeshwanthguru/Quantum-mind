@@ -109,5 +109,5 @@ Neither has been run on a real servo, and neither replaces a hardware emergency 
 
 `ControlRuntime.run` always ends with the motor stopped (`hold=True` opts out), and after `stop()` the driver ignores commands until
 `enable()`. The driver also arms the servo's own bus watchdog (register 98, firmware 38 or later; `bus_watchdog=None` switches it off),
-so the servo stops by itself if the program dies. `motor.stop_confirmed` tells whether the servo acknowledged the last stop. A
+so the servo stops by itself if the program dies. `motor.stop_confirmed` tells whether the torque was read back as off after the last stop. A
 `LocalLLMBrain` is run in the background, so a slow model cannot delay the emergency stop.
